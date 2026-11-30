@@ -1,0 +1,17 @@
+services:
+  api:
+    build: ./server
+    ports:
+      - "127.0.0.1:4000:4000"
+    environment:
+      NODE_ENV: development
+      DATABASE: sqlite
+      EMAIL_MODE: development
+      ALLOWED_ORIGINS: http://localhost:8082,http://127.0.0.1:8082
+    volumes:
+      - results-data:/app/data
+      - results-backups:/app/backups
+    restart: unless-stopped
+volumes:
+  results-data:
+  results-backups:

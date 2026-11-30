@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "Saint Jean Results",
+    "slug": "saint-jean-results",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "android": { "package": "org.institutsaintjean.results" },
+    "ios": { "bundleIdentifier": "org.institutsaintjean.results", "supportsTablet": true },
+    "web": { "bundler": "metro" }
+  }
+}
