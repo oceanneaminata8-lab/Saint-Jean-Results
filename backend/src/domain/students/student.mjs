@@ -1,0 +1,38 @@
+// Students bounded context — Student record, enrolment and academic status (FR2, FR12).
+export const ENROLMENT_STATUSES = Object.freeze(["ACTIVE", "SUSPENDED", "WITHDRAWN"]);
+export const PUBLICATION = Object.freeze({ DRAFT: "DRAFT", PUBLISHED: "PUBLISHED" });
+
+// FR2: only an ACTIVE official record can register.
+export const canRegister = (student) => student?.enrolmentStatus === "ACTIVE";
+
+// FR12: IF statusPublication = PUBLISHED THEN display enrolment status.
+export const visibleEnrolmentStatus = (student) =>
+  student.statusPublication === PUBLICATION.PUBLISHED ? student.enrolmentStatus : null;
+
+// A change of enrolment status hides it again until it is re-published.
+export function enrolmentChanges(student, nextStatus) {
+  return nextStatus === student.enrolmentStatus
+    ? { enrolmentStatus: nextStatus }
+    : { enrolmentStatus: nextStatus, statusPublication: PUBLICATION.DRAFT };
+}
+
+// joinedYearId: the year the student entered the cohort (later than the cohort's
+// admission year for a student admitted directly into L2/L3). Earlier years of the
+// cohort are never opened or ranked for this student.
+export function newStudentRecord({ id, matricule, email, name, firstName, lastName, programId, batchId, level, courseIds, joinedYearId }) {
+  return {
+    _id: id,
+    matricule,
+    email,
+    name,
+    firstName: firstName ?? null,
+    lastName: lastName ?? null,
+    joinedYearId,
+    programId,
+    batchId,
+    level,
+    enrolmentStatus: "ACTIVE",
+    statusPublication: PUBLICATION.PUBLISHED,
+    courseIds,
+  };
+}

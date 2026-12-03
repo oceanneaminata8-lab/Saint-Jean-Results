@@ -1,0 +1,29 @@
+{
+  "name": "saint-jean-results-backend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/main.mjs",
+    "seed": "node --env-file-if-exists=.env src/interfaces/cli/seed.mjs",
+    "backup": "node --env-file-if-exists=.env src/interfaces/cli/backup.mjs",
+    "restore": "node --env-file-if-exists=.env src/interfaces/cli/restore.mjs",
+    "bootstrap-admin": "node --env-file-if-exists=.env src/interfaces/cli/bootstrap-admin.mjs",
+    "wait-db": "node --env-file-if-exists=.env src/interfaces/cli/wait-db.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs",
+    "test:domain": "node --test tests/domain.test.mjs",
+    "mail:test": "node --env-file-if-exists=.env src/interfaces/cli/mail-test.mjs"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongodb": "^6.15.0",
+    "nodemailer": "^7.0.0",
+    "pdfkit": "^0.17.2"
+  },
+  "engines": {
+    "node": ">=24.14.0"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^10.4.3"
+  }
+}

@@ -1,38 +1,20 @@
 {
   "name": "saint-jean-results",
-  "version": "1.0.0",
-  "main": "index.ts",
-  "dependencies": {
-    "@expo/vector-icons": "^15.0.2",
-    "expo": "~58.0.26",
-    "expo-file-system": "~58.0.14",
-    "expo-secure-store": "~58.0.3",
-    "expo-sharing": "~58.0.23",
-    "expo-status-bar": "~58.0.5",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
-    "react-native": "0.88.1",
-    "react-native-safe-area-context": "~5.11.1",
-    "react-native-web": "~0.21.4"
-  },
-  "devDependencies": {
-    "@types/react": "~19.3.0",
-    "prettier": "^3.5.3",
-    "typescript": "~6.0.3"
-  },
+  "private": true,
+  "description": "Saint Jean Results Publishing — backend (Node.js/Express/MongoDB) and frontend (React Native/Expo)",
   "scripts": {
-    "start": "expo start",
-    "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test tests/*.test.mjs",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
-    "web": "expo start --web",
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
     "dev": "node scripts/dev.mjs",
-    "api": "npm --prefix server start",
-    "api:seed": "npm --prefix server run seed",
-    "test:api": "npm --prefix server test",
-    "backup": "npm --prefix server run backup",
-    "format": "prettier --write App.tsx DemoApp.tsx src server/src server/tests tests scripts"
+    "db:up": "docker compose up -d mongodb",
+    "db:down": "docker compose stop mongodb",
+    "backend": "npm --prefix backend start",
+    "seed": "npm --prefix backend run seed",
+    "frontend": "npm --prefix frontend start",
+    "android": "npm --prefix frontend run android",
+    "web": "npm --prefix frontend run web",
+    "test": "npm --prefix backend test && npm --prefix frontend test",
+    "typecheck": "npm --prefix frontend run typecheck",
+    "backup": "npm --prefix backend run backup"
   },
-  "private": true
+  "engines": { "node": ">=24.14.0" }
 }

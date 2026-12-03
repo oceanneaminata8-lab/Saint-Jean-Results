@@ -1,139 +1,279 @@
 # Saint Jean Results
 
-React Native / Expo results portal with an Express API and persistent local database. The connected app is the default entry point. It uses the supplied Saint Jean logo and the study-office photograph for the landing page.
+Results publishing system for Institut Universitaire Saint Jean, built from the
+Technical Requirements Specification (TRS) of the INP3286 project:
+
+| Tier (TRS Table 6) | Folder | Technology |
+| --- | --- | --- |
+| Presentation | [`frontend/`](frontend/) | React Native (Expo), TypeScript, React Navigation |
+| Application | [`backend/`](backend/) | Node.js REST API (Express), JWT, RBAC |
+| Data | MongoDB | Replica set (transactions), `$jsonSchema` validators, indexes |
+
+```
+Saint-Jean-Results/
+├── backend/                 Node.js REST API — Domain-Driven Design
+├── frontend/                React Native mobile app (Android first)
+├── compose.yaml             MongoDB replica set (+ optional API container)
+├── scripts/dev.mjs          one command: MongoDB → seed → API → Expo
+└── package.json             orchestration scripts
+```
 
 ## Run locally
 
-Requires Node.js **24.14 or later**. On Windows PowerShell, use `npm.cmd` if execution policy blocks `npm.ps1`.
+Requires **Node.js 24.14+** and **Docker Desktop**. On Windows PowerShell use `npm.cmd`.
 
 ```powershell
-cd saint-jean-results
-npm.cmd install
-npm.cmd --prefix server install
-npm.cmd run dev
+npm.cmd run install:all     # installs backend and frontend
+npm.cmd run dev             # MongoDB (Docker) → seed if empty → API → Expo
 ```
 
-Open **http://localhost:8082**. The API runs at **http://127.0.0.1:4000**. The development command seeds fictional records only when the database has no user accounts, then starts the API and Expo. Existing running services are reused. It does not reset saved records.
+Expo shows a QR code: scan it with **Expo Go** on an Android phone on the same Wi-Fi.
+The dev script detects your PC's LAN address and passes it to the app
+(`EXPO_PUBLIC_API_URL`). Press `a` for an Android emulator or `w` for a web preview.
+If the phone cannot connect, allow Node.js through the Windows firewall on port 4000.
 
-To start the services separately:
+MongoDB runs in Docker on **127.0.0.1:27018** (27018 avoids clashing with a locally
+installed MongoDB service on 27017). Separate commands:
 
 ```powershell
-npm.cmd run api:seed
-npm.cmd run api
-# In a second terminal:
-npm.cmd run web -- --port 8082
+npm.cmd run db:up           # start MongoDB only
+npm.cmd run seed            # fictional data, only into an empty database
+npm.cmd run backend         # API on http://127.0.0.1:4000
+npm.cmd run frontend        # Expo
+npm.cmd test                # backend (38 tests) + frontend (12 tests)
 ```
 
-On Sign in, expand **Local test accounts** to fill the form. This helper is present only in development; choosing it does not bypass authentication.
+### A resilient database connection
 
-| Role | Email | Fictional password |
+- The API retries the first connection with exponential backoff, keeps heartbeats every 5 s,
+  retries reads and writes, and answers **503 `DATABASE_UNAVAILABLE`** (with `Retry-After`)
+  instead of crashing while MongoDB is unreachable. The app retries GET requests on 503.
+- `GET /api/health` reports the connection state (`database.connected`, last heartbeat).
+- `npm.cmd run dev` supervises the API and restarts it if it exits; the Docker database has `restart: always`.
+- To use the **MongoDB service installed on Windows** (port 27017) instead of Docker, run once in an
+  administrator PowerShell: `powershell -ExecutionPolicy Bypass -File scriptssetup-local-mongodb.ps1`
+  (add `-MigrateFromDocker` to copy the Docker data). It turns the service into a single-node replica set
+  (transactions require one), sets it to start automatically and restart on failure, and writes
+  `MONGODB_URI` into `backend/.env`.
+
+### Fictional test accounts
+
+| Role | Email | Password |
 | --- | --- | --- |
-| Student | amina.ndi@institutsaintjean.org | Student123! |
-| Second student | daniel.foba@institutsaintjean.org | Student123! |
-| Teacher | paul.meka@institutsaintjean.org | Teacher123! |
-| Results Officer | results@institutsaintjean.org | Officer123! |
-| Administrator | admin@institutsaintjean.org | Admin123! |
+| Student — cohort 2024, now L3 | amina.ndi@saintjeaningenieur.org | Student123! |
+| Second student — cohort 2024, L3 | daniel.foba@saintjeaningenieur.org | Student123! |
+| Student — cohort 2025, now L2 | brice.nkoulou@saintjeaningenieur.org | Student123! |
+| Teacher (INP3286, INP3205, INP2133) | paul.meka@saintjeaningenieur.org | Teacher123! |
+| Results Officer | results@saintjeaningenieur.org | Officer123! |
+| Course Administrator | courses@saintjeaningenieur.org | Course123! |
+| Administrator | admin@saintjeaningenieur.org | Admin123! |
 
-Try student registration with **ISJ26-SE-0144** and **sarah.etame@institutsaintjean.org**. The student exists in the fictional institutional register but initially has no user account. Kevin Abena, ISJ26-SE-0145 / kevin.abena@institutsaintjean.org, is another registration record. Each successful registration can be completed only once.
+Registration test: matricule **ISJ24-LP-0144**, email **sarah.etame@saintjeaningenieur.org**.
+In development the verification code is shown in the app (no real email is sent).
 
-## What is connected
+### Institutional emails and student records
 
-- Passwords are salted and hashed with scrypt. Web sessions use HttpOnly, SameSite cookies; native session tokens use Expo SecureStore. Sessions expire and are revoked when an account is disabled or a password is reset.
-- Registration checks the official matricule/email pair. Verification and recovery codes expire, have attempt limits and can be consumed only once. Staff invitations are issued by an administrator and require email verification before the owner chooses a password.
-- Server-side roles and course assignments protect all operations. Students receive only their own published marks, final results and positions. Changing the client interface cannot grant API access.
-- Teachers can enter partial drafts, resume saved work and submit a complete assessment list. Empty, out-of-range and conflicting updates are rejected.
-- Results officers review submissions, return them with a reason, validate and publish marks. Publication creates private in-app notifications and queues an email notice.
-- Submitted marks require a single-use, mark-specific, teacher-specific administrator grant before a teacher can correct them. Grants expire after 24 hours. Officers can correct directly; all changes preserve the previous value and invalidate affected final results and rankings.
-- Final calculations use configurable assessment weights, course credits and the complete enrolled batch. Missing required marks block calculation. Finals require validation before publication. Competition ranking gives tied averages shared positions, for example 1, 1, 3. Students see only their own published position.
-- Administrators import real student records from CSV, manage account access, edit enrolment and course assignments, and consult read-only audit records. Accounts are never deleted. Changes and their audit entries are committed atomically.
-- Students download a private PDF statement containing only their published results and can report suspected mark errors. Officers respond to those enquiries; the student receives the response in notifications.
-- Records persist in SQLite on this computer. The MongoDB adapter uses transactions and requires a replica set or Atlas.
+- **Students**: exactly `firstname.lastname@saintjeaningenieur.org` (lower case; compound names joined
+  with hyphens, accents removed — *Jean Paul Mbarga Ékotto* → `jean-paul.mbarga-ekotto@…`). Enforced by the API,
+  the app and the MongoDB validator of `students`.
+- **Staff**: any `@saintjeaningenieur.org` address.
+- The Administrator adds a student (first name, last name, matricule, year of admission) under
+  *Accounts → Students → ＋ Add*, or imports a CSV (`matricule,firstName,lastName[,email,intake,…]`).
+  The email is derived from the names. The record is visible immediately, assigned to its batch, and enrolled in the courses offered to that batch,
+  and the student creates the account with *Create account* (matricule + email + verification code).
+- Staff invited as **Administrators** must be assigned one or more programmes. Their student lists, student edits,
+  account access changes, batches, course rosters and programme documents are restricted to those programmes.
+  The original bootstrap administrator remains unrestricted until an administrator assigns it a programme scope.
 
-## Try the complete workflow
+### Roles added for course management and attestations
 
-1. Sign in as Teacher. Open Software engineering → CA 2. Enter marks for the four enrolled students, save drafts and submit the list.
-2. Sign out. Sign in as Results Officer, open the submitted assessment, review it, validate it, then confirm publication.
-3. Sign in as Amina. The published CA 2 and its notification are now visible. Daniel can see only his own mark.
-4. As Teacher, select a submitted or published mark, give a reason and request correction permission.
-5. As Administrator, open Correction authorisations and grant the request. As Teacher, use the grant to correct that mark; it must be reviewed and published again.
-6. As Officer, calculate final marks using weights totalling 100%, validate and publish the finals, calculate batch positions and publish them. The seed batch contains four enrolled students; the live app uses that actual count, not the reference screenshot’s 84.
+| Action | Who |
+| --- | --- |
+| Create / edit / delete teaching units and courses of the programme; open, edit, delete course offerings; assign batches and teachers; weights | **Course Administrator**, Administrator (programme-scoped) |
+| Make the programme available to students; publish an immutable programme snapshot for an academic year; download that year's PDF | Administrator (programme-scoped; students see published programmes) |
+| Issue attestations of rank for a class after a complete semester | Results Officer, Administrator |
+| Sign attestations of rank | Administrator (administrative body) |
+| Download own signed attestation | Student (*Academic status*) |
 
-The initial example weights are CA 1 **30%**, CA 2 **0%**, normal session **70%**. The institution must confirm its official formula, ranking precision and academic rules before real publication. Zero-weight assessments are not required by the formula. Enrolment status and account access are independent.
+A course offering with marks cannot be deleted (409). Programme changes apply to the current and
+future years only. Each attestation has a reference `SJI-RA-…` and an HMAC seal; anyone can check it at
+`GET /api/attestations/verify/:reference`. A later correction of the semester supersedes it until reissued.
 
-## Local email inbox
+## The programme
 
-Local mode does **not send real email**. Verification responses show a clearly labelled development code on the verification page. Administrators can also open the Development email inbox. Messages persist in the local database. Production configuration never returns development codes.
+The official **Professional Bachelor's Degree (Licence Professionnelle)** of Saint Jean Ingénieur —
+Computer Engineering · Computer Systems and Networks · option *Application Designer-Developer for
+the Digital Economy*, version of 02/07/2019 — is stored as the curriculum
+([`curriculum/lp-adde-2019.mjs`](backend/src/infrastructure/database/curriculum/lp-adde-2019.mjs)):
+6 semesters, 25 teaching units (TU/UE, with credits), 56 courses (with coefficient and hours
+CM/TD/TP/TI, and the keywords of the course descriptions). Every semester totals 30 credits.
 
-For real email, copy `server/.env.example` to `server/.env` and configure `EMAIL_MODE=smtp`, SMTP host/port/credentials and `EMAIL_FROM`. SMTP and cloud services have not been connected or tested against an institutional account.
+The cohorts admitted in **2024–2025** and **2025–2026** follow it. A cohort's level follows its year
+of admission, and each year it takes the two curriculum semesters of that level:
 
-## CSV student import
+| Cohort (promotion) | 2024–2025 | 2025–2026 | 2026–2027 | 2027–2028 |
+| --- | --- | --- | --- | --- |
+| LP-ADDE-2024 | L1 · S1, S2 | L2 · S3, S4 | L3 · S5, S6 | graduated |
+| LP-ADDE-2025 | — | L1 · S1, S2 | L2 · S3, S4 | L3 · S5, S6 |
 
-Administrator → Student accounts → Import official student CSV. A web file picker and a paste field are provided. Required headers are `matricule,name,email`; optional headers are `programme,level,batch,courseIds`. Separate multiple course codes with semicolons. Quoted commas, escaped quotes, BOM and CRLF are supported. A failed record rolls back the entire import.
+Administrator → Academic setup → **Open this year's courses from the programme** creates each
+cohort's course offerings for the selected year (idempotent) and enrols the cohort's students.
+Each offering records its batch roster and assigned teachers. Administrators can filter student records by
+programme, level and batch; changing an offering's batch roster synchronizes enrolment, and a batch with
+recorded marks cannot be removed from that course.
 
-```csv
-matricule,name,email,programme,level,batch,courseIds
-ISJ26-SE-0190,Example Student,example.student@institutsaintjean.org,Software engineering,3,SE-L3,INP3286;INP3224
+In *Academic setup*, publish a programme snapshot for the selected academic year. Each publication
+captures programme metadata and curriculum as an immutable revision; later edits do not change older
+snapshots. Students and staff can select and download available year-specific programme PDFs in the
+**Programme** tab. The visual programme-PDF and transcript layouts will be updated to match the
+institutional reference documents when supplied.
+
+Final results follow LMD rules: a course mark combines its assessments with the approved weights;
+a **TU average** weights its courses by **coefficient**; the **semester average** weights the TUs by
+**credits**; a TU is validated, and its credits earned, at **10/20**. The pass mark and the
+absence of compensation between TUs must be confirmed by the institution.
+
+Points to check in the source document (the teaching grid was used as the reference):
+INP1052 and INP1062 printed row totals (180 h, 150 h) differ from the sum of their hours (150 h,
+135 h); INP1092 is "Logic for Computer Science" in the grid but "Boolean Algebra" in the descriptions;
+STP2033/STP2031 and INP3235/INP3236 have different codes in the grid and the descriptions; STP2025
+(120 h TI) is not counted in the S5 total; LP321 "Java EE and .NET Technology" has no .NET course
+(INP3256 .NET is in S5); TU titles of LP213–LP214 and LP315 differ between the grid and the descriptions.
+
+## Backend — Domain-Driven Design
+
+```
+backend/src/
+├── domain/                 Pure business rules (no database, no HTTP)
+│   ├── identity/           roles + RBAC matrix (Table 5), account, verification codes
+│   ├── academic/           academic year → semesters, programme curriculum & cohorts, course → assessments
+│   ├── students/           student record, enrolment & status visibility (FR12)
+│   ├── marks/              Mark aggregate and state machine (Fig. 8, Appendix A2)
+│   ├── authorisations/     mark-modification authorisation (FR17)
+│   ├── results/            final mark calculation, TU averages and credits (FR11)
+│   └── ranking/            competition ranking 1, 1, 3 (FR13)
+├── application/            Use cases per bounded context (orchestrate domain + repositories)
+│   ├── identity/           auth.service (UC1, UC2, FR3), users.service (FR4)
+│   ├── academic/           academic.service (FR5), courses.service (FR6)
+│   ├── students/           records, CSV import, the student's own results
+│   ├── marks/              marks.service (UC7, UC10, FR14), authorisations.service
+│   ├── results/            results.service (FR11), ranking.service (FR13)
+│   └── communication/      enquiries
+├── infrastructure/
+│   ├── database/
+│   │   ├── schema/         one file per bounded context: validators + indexes
+│   │   ├── repositories/   one repository per collection
+│   │   ├── connection.mjs  MongoClient + withTransaction (NFR5)
+│   │   └── curriculum/         the official programme data (lp-adde-2019.mjs)
+│   ├── security/           scrypt hashing, tokens, JWT
+│   ├── mail/               SMTP / development outbox worker
+│   ├── pdf/                student statement
+│   └── backup/             JSON backup / restore
+├── interfaces/
+│   ├── http/               Express app, middleware (authenticate, authorize, validate), routes
+│   └── cli/                development seed, backup, restore, bootstrap-admin, wait-db
+├── config/env.mjs
+├── container.mjs           composition root (context + repositories)
+└── main.mjs                server entry point
 ```
 
-Adding an institutional record does not create a shared password. The student completes registration and email verification. For staff, use the Staff tab → Add and choose the assigned role. Invited staff select Activate staff invitation on the sign-in page.
+The dependency rule points inwards: `interfaces → application → domain`, and
+`application → infrastructure` only through repositories. Domain rules have their
+own unit tests (`backend/tests/domain.test.mjs`) that run without a database.
 
-## Storage and backups
+### Security model
 
-Local records live in `server/data/results.sqlite`. The local authentication secret is generated in `server/data/auth-secret`. These directories, environment files and backups are excluded from Git. Do not delete them to restart the app; doing so discards records or verification state.
+- **JWT** access tokens (15 min) + rotating refresh tokens (30 days, stored hashed).
+  Each request reloads the account, so disabling it, resetting or changing the
+  password revokes access immediately (`tokenVersion`, FR4).
+- **RBAC** in one table ([`domain/identity/roles.mjs`](backend/src/domain/identity/roles.mjs)) enforced by `authorize()` (Table 5).
+- Students' identity always comes from the token, never from the request (Fig. 7).
+- Input validation everywhere; request bodies/queries with `$` or `.` keys are rejected (NoSQL injection, NFR3).
+- Passwords: salted scrypt. Rate-limited login and verification. HTTPS enforced in production.
 
-The API writes a backup at startup and once per UTC day while it remains running. Backups are private JSON snapshots in `server/backups`; expired sessions and verification grants are omitted. Backups are not automatically deleted.
+### REST API (TRS Table 15)
 
-```powershell
-npm.cmd run backup
+| Method | Endpoint | Role |
+| --- | --- | --- |
+| POST | `/api/auth/register` · `/verify` · `/activate` · `/login` · `/refresh` · `/logout` · `/forgot-password` · `/invitation` | Public |
+| GET | `/api/students/me/results?year=&semester=` · `/me/status` · `/me/position` · `/me/statement.pdf` | Student |
+| GET | `/api/marks/sheet?courseId=&assessmentId=` · `/api/marks?status=` | Teacher (assigned) · Officer |
+| POST | `/api/marks` · `/api/marks/submit` | Teacher (assigned course) |
+| PATCH | `/api/marks/:id` | Officer; Teacher only with an authorisation |
+| PATCH | `/api/marks/validate` · `/return` · `/publish` | Results Officer |
+| POST | `/api/marks/:id/modification-requests` | Teacher |
+| GET / PATCH | `/api/modification-authorisations[/:id]` | Administrator (Teacher: own) |
+| POST | `/api/results/compute` · `/validate` · `/publish` · `/api/rankings/compute` · `/publish` | Results Officer |
+| GET / POST / PATCH | `/api/years` · `/semesters` · `/programs` · `/batches` · `/courses` · `/students` · `/students/import` | Administrator (student/programme access is scoped; no DELETE) |
+| PATCH | `/api/users/:id/disable` · `/enable` · `/users/:id/programs` | Administrator |
+| GET | `/api/audit-logs` | Administrator |
+| POST / PATCH / DELETE | `/api/programs/:id/teaching-units` · `/api/teaching-units/:id[/courses[/:code]]` · `/api/courses[/:id]` · `/api/programs/:id/offerings` | Course Administrator, Administrator |
+| GET | `/api/teachers` | Course Administrator, Administrator |
+| PATCH · GET / POST | `/api/programs/:id/publication` · `/api/programs/:id/programme.pdf` · `/api/programs/:id/versions` | Administrator · signed-in users |
+| GET | `/api/programme-versions/:id` · `/api/programme-versions/:id/programme.pdf` | Signed-in users (programme access checked) |
+| GET / POST / PATCH | `/api/attestations` · `/issue` · `/sign` · `/:id/pdf` · `/api/students/me/attestations` | Officer / Administrator (sign) · Student (own) |
+| GET | `/api/attestations/verify/:reference` | Public |
+
+## MongoDB data model
+
+Defined in [`backend/src/infrastructure/database/schema/`](backend/src/infrastructure/database/schema/).
+Every collection has a strict `$jsonSchema` validator (with a description per field)
+and the indexes of TRS Table 14. Every document has a string `_id`, `createdAt` and
+`updatedAt` (set by the repositories). References are `…Id` fields holding the
+target `_id`.
+
+| Context | Collection | Key fields | Indexes / constraints |
+| --- | --- | --- | --- |
+| Identity | `users` | email, passwordHash, role, status, studentId, managedProgramIds[], tokenVersion | unique email; unique studentId; never deleted |
+| | `verificationChallenges` | email, purpose, codeHash, attempts, expiresAt | TTL purge |
+| | `refreshTokens` | _id = hash, userId, tokenVersion | TTL expiry |
+| | `rateLimits` | count, resetAt | TTL |
+| Academic | `academicYears` | label `2026–2027`, startDate, endDate, current | unique label |
+| | `semesters` | yearId, number 1–2, current | unique (yearId, number) |
+| | `programs` | status DRAFT / PUBLISHED, publishedAt, code, name, degree, track, field, major, specialization, option, version, durationYears, intakes[] | unique code, name |
+| | `programmeVersions` | programId, academicYearId, yearLabel, revision, programSnapshot, semesters, current, publishedAt, publishedBy | unique (programId, academicYearId, revision); historical revisions retained |
+| | `teachingUnits` | programId, code, title, credits, curriculumSemester (S1–S6), level, courses[{code, title, coefficient, hours, keywords}] | unique (programId, code) |
+| | `batches` (cohorts) | label `LP-ADDE-2024`, programId, yearId = year of admission | unique label; unique (programId, yearId) |
+| | `courses` (offerings) | _id `INP3286-2026`, code, title, coefficient, hours, maxScore, semesterId, level, curriculumSemester, teachingUnit{id, code, title, credits}, batchIds[], teacherIds[] | unique (code, semesterId) |
+| | `assessments` | courseId, type CA / NORMAL_SESSION, label, weight | weights per course = 100 % |
+| Students | `students` | matricule, email (firstname.lastname@saintjeaningenieur.org), firstName, lastName, joinedYearId, programId, batchId, enrolmentStatus, statusPublication, courseIds[] | unique matricule; unique email |
+| Marks | `marks` | studentId, courseId, assessmentId, semesterId, score, status, version | unique (student, course, assessment); index (studentId, academicYearId, semesterId, status) |
+| | `markModificationAuthorisations` | markId, requestedBy, decision, expiresAt, used, active | one active per mark (partial unique) |
+| Results | `finalResults` | _id = studentId:semesterId, teachingUnits[{average, validated, creditsEarned}], finalAverage, creditsEarned/creditsTotal, inputs[], status, position, rankingStatus | index (semesterId, batchId, finalAverage) |
+| | `rankAttestations` | reference, studentId, semesterId, batchId, finalResultId, snapshot{position, total, average, credits…}, status PENDING_SIGNATURE / SIGNED / SUPERSEDED, signature, signedBy, signatoryTitle | unique reference; one current per (student, semester) |
+| Audit | `auditLogs` | userId, role, action, resourceId, oldValue, newValue, timestamp | append-only (repository has no update/delete) |
+| Communication | `notifications` · `enquiries` · `mailOutbox` | | |
+
+Every write of a use case (for example a mark change and its audit entry) runs
+in one MongoDB transaction (NFR5). Marks use optimistic concurrency (`version`).
+
+## Frontend — React Native
+
+```
+frontend/
+├── App.tsx                 providers + navigation
+└── src/
+    ├── app/navigation/     root stack, role bottom tabs, route types
+    ├── core/               api client (JWT + refresh), endpoints, session, academic period, data hooks
+    ├── domain/             API types, mark rules, CSV parser
+    ├── ui/                 design system (cards, fields, buttons, screen layout)
+    └── features/
+        ├── auth/           welcome, sign in, register / reset / invitation, code, password
+        ├── student/        home, CA results, course detail, normal session, final, status & position, report issue
+        ├── teacher/        assigned courses, mark entry
+        ├── officer/        approval queue, review, publish, final marks, batch positions, enquiries
+        ├── admin/          overview, accounts, academic setup, audit trail, development inbox
+        └── shared/         profile, change password, notifications, correct mark, authorisations
 ```
 
-Restore into an **empty database only**, from the server directory:
+The refresh token is stored in the Android keystore (`expo-secure-store`).
 
-```powershell
-cd server
-node --env-file-if-exists=.env src/restore.mjs backups/your-backup.json
-```
+## Storage, backups, production
 
-Restore refuses to overwrite existing records. Users sign in again after restoration. Backups contain confidential institutional records and password hashes and must remain in protected storage.
-
-## Android and other devices
-
-For an Android emulator, the API defaults to `http://10.0.2.2:4000/api`. For a physical phone on the same network, set `EXPO_PUBLIC_API_URL` in the app environment to your computer’s LAN address and set `HOST=0.0.0.0` in `server/.env`, then restart both services. Use a compatible Expo Go version. PDF download/sharing and SecureStore are wired for native platforms but have not been tested on a physical device.
-
-`eas.json` includes an internal APK profile and a production Android app-bundle profile. Building with EAS requires your Expo account and a reachable API URL. No APK has been built or store submission performed.
-
-## MongoDB and hosting
-
-Local SQLite is the selected working mode. To use MongoDB, set `DATABASE=mongodb` and `MONGODB_URI` in `server/.env`. The adapter needs multi-document transactions, so use a replica set or Atlas. MongoDB connectivity has not been exercised against a running instance here.
-
-Docker files are provided:
-
-```powershell
-docker compose up --build -d
-docker compose exec api node src/seed-cli.mjs
-# Optional local MongoDB replica set:
-docker compose -f compose.yaml -f compose.mongo.yaml up --build -d
-```
-
-The Docker deployment configuration has not been run here. The API is bound to localhost on the host by default. For real hosting, configure HTTPS, the allowed frontend origin, production SMTP, MongoDB, a 32+ character `AUTH_SECRET`, protected backups and the official academic rules. Production startup refuses the development database or test-email mode. Use `server/src/bootstrap-admin.mjs` with `BOOTSTRAP_ADMIN_EMAIL`, `BOOTSTRAP_ADMIN_NAME` and `BOOTSTRAP_ADMIN_PASSWORD` to create the first administrator in an empty production database; remove the bootstrap password afterwards. Fictional seeding is disabled in production. Nothing has been published to a public server.
-
-## Checks and project structure
-
-```powershell
-npm.cmd run typecheck
-npm.cmd test
-npm.cmd run test:api
-npx.cmd expo export --platform web
-```
-
-Tests cover privacy, ownership, role and assignment checks, batch publication, score validation, atomic rollback, conflicting writes, correction authorisations, expiry and reuse, verification/recovery, disabled sessions, staff invitations, ranking ties, SQLite persistence, immutable audit history, HTTP cookies/CORS/CSRF, PDF responses and CSV parsing.
-
-- `App.tsx`: defaults to the connected application.
-- `src/ConnectedApp.tsx`: session lifecycle, authentication and app shell.
-- `src/LiveWorkspace.tsx`: connected student, teacher, officer and administrator screens.
-- `src/LandingPage.tsx`: the supplied photographic landing-page design.
-- `src/api.ts`: typed API client, SecureStore sessions and PDF download/sharing.
-- `server/src/`: API routes, business rules, persistent adapters, email and backup services.
-- `DemoApp.tsx`, `src/ReferenceScreens.tsx`, `src/StaffScreens.tsx`: original design-comparison fixtures. Development URLs `?screen=1` through `?screen=24` open these fixtures; they do not operate on the database. The default URL uses the real API.
-
-TypeScript, frontend/domain tests, backend integration tests and the production web export have been exercised. Browser pixel-level inspection was unavailable because computer-use approval timed out. The photo and logo were inspected directly. The app is ready for local testing with fictional data; institutional records, production infrastructure and final academic approval remain separate setup steps.
+- Daily backups at start-up and every day into `backend/backups` (`npm.cmd run backup`).
+  Restore into an **empty** database only: `npm.cmd --prefix backend run restore -- backups/file.json`.
+- Production: `NODE_ENV=production`, MongoDB Atlas or a replica set, SMTP, `AUTH_SECRET` (32+ chars),
+  HTTPS reverse proxy (`TRUST_PROXY_HOPS`). Create the first administrator with
+  `npm.cmd --prefix backend run bootstrap-admin` (see `backend/.env.example`). Fictional seeding is refused in production.
+- Android builds: `frontend/eas.json` (internal APK and Play Store bundle profiles). Not built or published yet.
+- The final-mark weights (CA 1 30 %, CA 2 0 %, Normal session 70 %) are examples; the institution must confirm its official formula.
