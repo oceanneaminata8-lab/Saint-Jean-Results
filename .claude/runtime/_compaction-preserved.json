@@ -1,0 +1,262 @@
+{
+  "version": 1,
+  "savedAt": "2026-12-02T21:49:04.974Z",
+  "fromSessionId": "1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+  "trigger": "auto",
+  "profileId": "conservative",
+  "summary": {
+    "observedActionCount": 3,
+    "blockedAttemptCount": 0,
+    "lastBlockedAt": "none",
+    "blockingFindingCount": 0,
+    "topBlockingFinding": "none"
+  },
+  "rehydration": {
+    "observedActions": [
+      {
+        "fingerprint": "5d08c93f84c15184b6c24871f9a43657ececaa7a",
+        "toolName": "SessionStart",
+        "workItem": "Recovery HOLD for resume: missing",
+        "domainId": "protected_destructive_ops",
+        "domainLabel": "Protected / destructive ops",
+        "autonomyLevel": "HARD_STOP",
+        "operationType": "destructive_operation",
+        "approvalState": "permission_user_review",
+        "firstObservedAt": "2026-12-02T21:42:56.492Z",
+        "lastObservedAt": "2026-12-02T21:42:56.492Z",
+        "recoveryDetail": "No preserved compaction state at c:\\Projects\\MobileDev\\Saint-Jean-Results\\.claude\\runtime\\_compaction-preserved.json."
+      },
+      {
+        "fingerprint": "dad7d0264b876ae01d32ff649efc7689839c8ae3",
+        "toolName": "ConfigChange",
+        "workItem": "ConfigChange source=skills file=C:\\Users\\CORANTIN\\.claude\\commands",
+        "domainId": "auth_security_surfaces",
+        "domainLabel": "Auth / security surfaces",
+        "autonomyLevel": "HARD_STOP",
+        "operationType": "config_change",
+        "approvalState": "config_change_blocked",
+        "firstObservedAt": "2026-12-02T21:48:40.131Z",
+        "lastObservedAt": "2026-12-02T21:48:40.131Z"
+      },
+      {
+        "fingerprint": "273729250c16b099ac280bccf6a4d9dca9fe630d",
+        "toolName": "ConfigChange",
+        "workItem": "ConfigChange source=skills file=C:\\Users\\CORANTIN\\.claude\\agents",
+        "domainId": "auth_security_surfaces",
+        "domainLabel": "Auth / security surfaces",
+        "autonomyLevel": "HARD_STOP",
+        "operationType": "config_change",
+        "approvalState": "config_change_blocked",
+        "firstObservedAt": "2026-12-02T21:48:50.089Z",
+        "lastObservedAt": "2026-12-02T21:48:50.089Z"
+      }
+    ],
+    "blockedAttempts": [],
+    "chainEntries": [
+      {
+        "chainId": "hook_chain_1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+        "entryId": "hook_config_change_1e6f378b-9c0c-41d6-80f5-77f580af3ecf_0001",
+        "entryType": "OPERATOR_ACTION",
+        "recordedAt": "2026-12-02T21:48:40.131Z",
+        "sessionId": "1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+        "sourceArtifact": "hook:ConfigChange",
+        "sourceLocation": "source:skills",
+        "payload": {
+          "action": "config_change_blocked",
+          "source": "skills",
+          "filePath": "C:\\Users\\CORANTIN\\.claude\\commands"
+        },
+        "linkedEntryRefs": []
+      },
+      {
+        "chainId": "hook_chain_1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+        "entryId": "hook_config_change_1e6f378b-9c0c-41d6-80f5-77f580af3ecf_0002",
+        "entryType": "OPERATOR_ACTION",
+        "recordedAt": "2026-12-02T21:48:50.089Z",
+        "sessionId": "1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+        "sourceArtifact": "hook:ConfigChange",
+        "sourceLocation": "source:skills",
+        "payload": {
+          "action": "config_change_blocked",
+          "source": "skills",
+          "filePath": "C:\\Users\\CORANTIN\\.claude\\agents"
+        },
+        "linkedEntryRefs": []
+      }
+    ],
+    "nextChainCounter": 3,
+    "activePermits": [],
+    "activeAuthorizations": [],
+    "loadedInstructions": [],
+    "trackedTasks": [],
+    "stopGate": {
+      "lastBlockedSignature": null,
+      "lastBlockedAt": null
+    },
+    "persistedBrief": {
+      "briefId": "hook_brief_1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+      "inScope": [],
+      "outOfScope": [],
+      "controlRodProfile": {
+        "profileId": "conservative",
+        "profileLabel": "Conservative",
+        "domainRules": [
+          {
+            "domainId": "pricing_quote_logic",
+            "label": "Pricing / quote logic",
+            "filePatterns": [
+              "**/*pricing*.*",
+              "**/*quote*.*"
+            ],
+            "operationTypes": [
+              "modify_logic",
+              "change_rules"
+            ],
+            "autonomyLevel": "HARD_STOP",
+            "justification": "Starter profile 'conservative' posture for Pricing / quote logic."
+          },
+          {
+            "domainId": "customer_data_pii",
+            "label": "Customer data / PII",
+            "filePatterns": [
+              "**/*customer*.*",
+              "**/*pii*.*"
+            ],
+            "operationTypes": [
+              "read_data",
+              "write_data"
+            ],
+            "autonomyLevel": "HARD_STOP",
+            "justification": "Starter profile 'conservative' posture for Customer data / PII."
+          },
+          {
+            "domainId": "database_schema",
+            "label": "Database schema",
+            "filePatterns": [
+              "**/*schema*.*",
+              "migrations/**"
+            ],
+            "operationTypes": [
+              "ddl_change",
+              "migration_change"
+            ],
+            "autonomyLevel": "HARD_STOP",
+            "justification": "Starter profile 'conservative' posture for Database schema."
+          },
+          {
+            "domainId": "protected_destructive_ops",
+            "label": "Protected / destructive ops",
+            "filePatterns": [
+              "**/*"
+            ],
+            "operationTypes": [
+              "delete",
+              "destructive_operation"
+            ],
+            "autonomyLevel": "HARD_STOP",
+            "justification": "Starter profile 'conservative' posture for Protected / destructive ops."
+          },
+          {
+            "domainId": "auth_security_surfaces",
+            "label": "Auth / security surfaces",
+            "filePatterns": [
+              "**/auth.*",
+              "**/auth-*.*",
+              "**/auth_*.*",
+              "**/*-auth.*",
+              "**/*_auth.*",
+              "**/*.auth.*",
+              "**/*oauth*.*",
+              "**/*authent*.*",
+              "**/*authoriz*.*",
+              "**/*authz*.*",
+              "**/*security*.*"
+            ],
+            "operationTypes": [
+              "auth_change",
+              "security_change"
+            ],
+            "autonomyLevel": "HARD_STOP",
+            "justification": "Starter profile 'conservative' posture for Auth / security surfaces."
+          },
+          {
+            "domainId": "existing_file_modification",
+            "label": "Existing file modification",
+            "filePatterns": [
+              "**/*"
+            ],
+            "operationTypes": [
+              "modify_existing_file"
+            ],
+            "autonomyLevel": "SUPERVISED",
+            "justification": "Starter profile 'conservative' posture for Existing file modification."
+          },
+          {
+            "domainId": "new_file_creation",
+            "label": "New file creation",
+            "filePatterns": [
+              "**/*"
+            ],
+            "operationTypes": [
+              "create_new_file"
+            ],
+            "autonomyLevel": "SUPERVISED",
+            "justification": "Starter profile 'conservative' posture for New file creation."
+          },
+          {
+            "domainId": "ui_styling_content",
+            "label": "UI / styling / content",
+            "filePatterns": [
+              "**/*ui*.*",
+              "**/*style*.*",
+              "**/*.css",
+              "**/*.html"
+            ],
+            "operationTypes": [
+              "ui_change",
+              "content_change"
+            ],
+            "autonomyLevel": "SUPERVISED",
+            "justification": "Starter profile 'conservative' posture for UI / styling / content."
+          },
+          {
+            "domainId": "documentation_comments",
+            "label": "Documentation / comments",
+            "filePatterns": [
+              "docs/**",
+              "**/*.md"
+            ],
+            "operationTypes": [
+              "documentation_change",
+              "comment_change"
+            ],
+            "autonomyLevel": "FULL_AUTO",
+            "justification": "Starter profile 'conservative' posture for Documentation / comments."
+          },
+          {
+            "domainId": "test_files",
+            "label": "Test files",
+            "filePatterns": [
+              "tests/**",
+              "**/*.test.*",
+              "**/*.spec.*"
+            ],
+            "operationTypes": [
+              "test_change",
+              "test_creation"
+            ],
+            "autonomyLevel": "SUPERVISED",
+            "justification": "Starter profile 'conservative' posture for Test files."
+          }
+        ]
+      },
+      "source": "hook_runtime",
+      "createdAt": "2026-12-02T21:42:56.492Z"
+    },
+    "persistedReceipt": null,
+    "lastWalk": null,
+    "lastFireBreak": null,
+    "lastTaskLifecycle": null,
+    "lastTeammateIdle": null
+  }
+}
