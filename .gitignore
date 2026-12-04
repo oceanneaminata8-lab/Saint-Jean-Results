@@ -42,7 +42,11 @@ yarn-error.*
 
 # Backend secrets and records
 .env
-server/.env
-server/data/
-server/backups/
-server/node_modules/
+backend/.env
+backend/data/
+backend/backups/
+backend/node_modules/
+# Skipper — machine-local artifacts (hook scratch + derived index), never commit
+.claude/.skipper-*
+.skipper/*
+!.skipper/receipts/

@@ -1,0 +1,281 @@
+// Types of the REST API (server/src/modules/*). Roles and states follow the TRS.
+export type Role = "STUDENT" | "TEACHER" | "RESULTS_OFFICER" | "COURSE_ADMIN" | "ADMIN";
+export const ROLE_LABEL: Record<Role, string> = {
+  STUDENT: "Student",
+  TEACHER: "Teacher",
+  RESULTS_OFFICER: "Results Officer",
+  COURSE_ADMIN: "Course Administrator",
+  ADMIN: "Administrator",
+};
+export type Stage = "DRAFT" | "SUBMITTED" | "VALIDATED" | "PUBLISHED";
+
+export type User = {
+  id: string;
+  name: string;
+  email: string;
+  role: Role;
+  status: "ACTIVE" | "DISABLED";
+  studentId: string | null;
+  managedProgramIds?: string[] | null;
+  verified: boolean;
+  invitationActive?: boolean;
+};
+export type Notification = { id: string; title: string; body: string; read: boolean; createdAt: string };
+export type Me = {
+  user: User;
+  student: { id: string; matricule: string; batchId: string; programId: string; level: number } | null;
+  notifications: Notification[];
+  emailMode: string;
+};
+export type Session = { accessToken: string; refreshToken: string; expiresIn: number; user: User };
+
+export type Year = { id: string; label: string; current: boolean };
+export type Semester = { id: string; yearId: string; number: number; name: string; current: boolean };
+export type Program = {
+  id: string;
+  code: string;
+  name: string;
+  degree: string;
+  track?: string;
+  field?: string;
+  major?: string;
+  specialization?: string;
+  option?: string;
+  version?: string;
+  supervision?: string;
+  scientificResponsibility?: string;
+  durationYears: number;
+  intakes: string[];
+  status: "DRAFT" | "PUBLISHED";
+  publishedAt?: string | null;
+};
+export type Hours = { cm: number | null; td: number | null; tp: number | null; ti: number | null; total: number | null };
+export type CurriculumCourse = { code: string; title: string; coefficient: number; hours: Hours | null; keywords?: string[] };
+export type TeachingUnit = {
+  id: string;
+  programId: string;
+  code: string;
+  title: string;
+  credits: number;
+  curriculumSemester: number;
+  level: number;
+  courses: CurriculumCourse[];
+};
+export type TeachingUnitRef = { id: string; code: string; title: string; credits: number };
+export type Curriculum = {
+  program: Program;
+  semesters: { curriculumSemester: number; level: number; credits: number; hours: Hours; teachingUnits: TeachingUnit[] }[];
+};
+export type ProgrammeVersion = {
+  id: string;
+  programId: string;
+  academicYearId: string;
+  yearLabel: string;
+  revision: number;
+  current: boolean;
+  publishedAt: string;
+};
+export type ProgrammeVersionCurriculum = Curriculum & {
+  id: string;
+  academicYearId: string;
+  academicYearLabel: string;
+  revision: number;
+};
+export type Batch = { id: string; label: string; programId: string; yearId: string };
+export type Academic = {
+  years: Year[];
+  semesters: Semester[];
+  programs: Program[];
+  batches: Batch[];
+  current: { yearId: string | null; semesterId: string | null };
+};
+
+export type Assessment = {
+  id: string;
+  courseId: string;
+  type: "CA" | "NORMAL_SESSION";
+  label: string;
+  weight: number;
+  order: number;
+};
+export type Course = {
+  id: string;
+  code: string;
+  title: string;
+  coefficient: number;
+  maxScore: number;
+  hours: Hours | null;
+  level: number;
+  curriculumSemester: number;
+  teachingUnit: TeachingUnitRef;
+  semesterId: string;
+  academicYearId: string;
+  programId: string;
+  teacherIds: string[];
+  batchIds?: string[];
+  assessments: Assessment[];
+};
+export type Mark = {
+  id: string;
+  studentId: string;
+  courseId: string;
+  assessmentId: string;
+  academicYearId: string;
+  semesterId: string;
+  score: number | null;
+  status: Stage;
+  everSubmitted: boolean;
+  version: number;
+  updatedAt: string;
+  returnReason?: string;
+};
+export type ResultMark = {
+  id: string;
+  courseId: string;
+  courseCode: string;
+  courseTitle: string;
+  coefficient: number;
+  teachingUnit: TeachingUnitRef;
+  curriculumSemester: number;
+  assessmentId: string;
+  assessmentLabel: string;
+  assessmentType: "CA" | "NORMAL_SESSION";
+  semesterId: string;
+  score: number;
+  maxScore: number;
+  status: Stage;
+  version: number;
+};
+export type Final = {
+  id: string;
+  yearId: string;
+  semesterId: string;
+  batchId: string;
+  finalAverage: number;
+  courses: { courseId: string; code: string; title: string; coefficient: number; teachingUnitId: string | null; score: number }[];
+  teachingUnits: (TeachingUnitRef & { average: number; validated: boolean; creditsEarned: number; courses: Final["courses"] })[];
+  creditsEarned: number;
+  creditsTotal: number;
+  status: "DRAFT" | "VALIDATED" | "PUBLISHED";
+  computedAt: string;
+};
+export type OfficerFinal = Final & {
+  studentId: string;
+  student: { id: string; matricule: string; name: string };
+  position: number | null;
+  total: number | null;
+  rankingStatus: "NONE" | "DRAFT" | "VALIDATED" | "PUBLISHED";
+};
+export type MyResults = { marks: ResultMark[]; finals: Final[] };
+export type Position = { semesterId: string; batchId: string; position: number; total: number; finalAverage: number };
+export type StudentStatus = {
+  matricule: string;
+  name: string;
+  email: string;
+  programId: string | null;
+  programCode: string;
+  program: string;
+  degree: string;
+  level: number | null;
+  intake: string | null;
+  programmeCompleted?: boolean;
+  batch: string;
+  currentCurriculumSemester: number | null;
+  statusPublication: "DRAFT" | "PUBLISHED";
+  enrolmentStatus: string | null;
+};
+export type StudentRecord = {
+  id: string;
+  matricule: string;
+  name: string;
+  email?: string;
+  programId?: string;
+  batchId: string;
+  level?: number;
+  enrolmentStatus: "ACTIVE" | "SUSPENDED" | "WITHDRAWN";
+  statusPublication?: "DRAFT" | "PUBLISHED";
+  courseIds: string[];
+  accountId?: string | null;
+  accountStatus?: "ACTIVE" | "DISABLED" | "NOT_REGISTERED";
+};
+export type SheetRow = { student: { id: string; matricule: string; name: string }; mark: Mark | null; authorised: boolean };
+export type Sheet = { course: Course; assessment: Assessment; rows: SheetRow[] };
+export type Authorisation = {
+  id: string;
+  markId: string;
+  requestedBy: string;
+  requestedName: string;
+  reason: string;
+  decision: "PENDING" | "GRANTED" | "DENIED";
+  expiresAt: string | null;
+  used: boolean;
+  expired: boolean;
+  origin: "TEACHER_REQUEST" | "RETURNED_BY_OFFICER";
+  createdAt: string;
+  mark?: {
+    id: string;
+    score: number | null;
+    status: Stage;
+    version: number;
+    courseId: string;
+    assessmentId: string;
+    assessment?: string;
+    student?: { id: string; matricule: string; name: string };
+    course?: { id: string; code: string; title: string };
+  };
+};
+export type Enquiry = {
+  id: string;
+  studentId: string;
+  markId: string;
+  message: string;
+  status: "OPEN" | "RESOLVED";
+  response?: string;
+  createdAt: string;
+  student?: { id: string; matricule: string; name: string };
+};
+export type AuditLog = {
+  id: string;
+  userId: string;
+  userName: string;
+  role: string;
+  action: string;
+  resourceId: string;
+  oldValue: unknown;
+  newValue: unknown;
+  timestamp: string;
+  result: string;
+};
+export type Mail = { id: string; to: string; subject: string; body: string; status: string; createdAt: string };
+export type Challenge = { challengeId: string; message: string; developmentCode?: string };
+export type Purpose = "register" | "reset" | "invite";
+
+export type Attestation = {
+  id: string;
+  reference: string;
+  studentId: string;
+  batchId: string;
+  semesterId: string;
+  status: "PENDING_SIGNATURE" | "SIGNED" | "SUPERSEDED";
+  upToDate: boolean;
+  snapshot: {
+    name: string;
+    matricule: string;
+    programme: string;
+    degree: string;
+    cohort: string;
+    level: number;
+    yearLabel: string;
+    semesterName: string;
+    curriculumSemester: number;
+    position: number;
+    total: number;
+    finalAverage: number;
+    creditsEarned: number;
+    creditsTotal: number;
+  };
+  issuedAt: string;
+  signedByName: string | null;
+  signatoryTitle: string | null;
+  signedAt: string | null;
+};

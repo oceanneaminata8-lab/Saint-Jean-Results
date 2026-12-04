@@ -1,17 +1,44 @@
+# Local stack: MongoDB single-node replica set (required for transactions, NFR5)
+# and the REST API. Start only the database for development:
+#   docker compose up -d mongodb
+# Or the complete stack:
+#   docker compose up --build -d
 services:
+  mongodb:
+    image: mongo:8.0
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    ports:
+      - "127.0.0.1:27018:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "mongosh --quiet --eval 'try { if (rs.status().ok) quit(0); } catch (e) { rs.initiate({_id:\"rs0\",members:[{_id:0,host:\"127.0.0.1:27017\"}]}); quit(1); }'",
+        ]
+      interval: 5s
+      timeout: 10s
+      retries: 20
+    restart: always
   api:
-    build: ./server
+    build: ./backend
+    profiles: ["api"]
     ports:
       - "127.0.0.1:4000:4000"
     environment:
       NODE_ENV: development
-      DATABASE: sqlite
       EMAIL_MODE: development
-      ALLOWED_ORIGINS: http://localhost:8082,http://127.0.0.1:8082
+      MONGODB_URI: mongodb://mongodb:27017/?replicaSet=rs0&directConnection=true
+      ALLOWED_ORIGINS: http://localhost:8081,http://127.0.0.1:8081
     volumes:
       - results-data:/app/data
       - results-backups:/app/backups
-    restart: unless-stopped
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    restart: always
 volumes:
+  mongo-data:
   results-data:
   results-backups:

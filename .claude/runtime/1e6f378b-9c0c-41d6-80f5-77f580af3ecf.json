@@ -1,0 +1,686 @@
+{
+  "version": 1,
+  "sessionId": "1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+  "profileId": "conservative",
+  "observedActions": [
+    {
+      "fingerprint": "5d08c93f84c15184b6c24871f9a43657ececaa7a",
+      "toolName": "SessionStart",
+      "workItem": "Recovery HOLD for resume: missing",
+      "domainId": "protected_destructive_ops",
+      "domainLabel": "Protected / destructive ops",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "destructive_operation",
+      "approvalState": "permission_user_review",
+      "firstObservedAt": "2026-12-02T21:42:56.492Z",
+      "lastObservedAt": "2026-12-02T21:42:56.492Z",
+      "recoveryDetail": "No preserved compaction state at c:\\Projects\\MobileDev\\Saint-Jean-Results\\.claude\\runtime\\_compaction-preserved.json."
+    },
+    {
+      "fingerprint": "dad7d0264b876ae01d32ff649efc7689839c8ae3",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=C:\\Users\\CORANTIN\\.claude\\commands",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-02T21:48:40.131Z",
+      "lastObservedAt": "2026-12-02T21:48:40.131Z"
+    },
+    {
+      "fingerprint": "273729250c16b099ac280bccf6a4d9dca9fe630d",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=C:\\Users\\CORANTIN\\.claude\\agents",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-02T21:48:50.089Z",
+      "lastObservedAt": "2026-12-02T21:48:50.089Z"
+    },
+    {
+      "fingerprint": "0d26cf1a7a2f74e24a22b72c3f02d8429551cefc",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=C:\\Users\\CORANTIN\\.claude\\skills\\synced\\33a9e565-e51e-4f93-8f04-b7f679277192_034154c0-9809-48ba-95fa-2f44a7e6a23a\\xlsx\\SKILL.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-03T17:33:30.168Z",
+      "lastObservedAt": "2026-12-03T17:33:30.168Z"
+    },
+    {
+      "fingerprint": "9ac5c8561a62d185780e767819d43ab87e0cb46a",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=C:\\Users\\CORANTIN\\.claude\\skills\\synced\\33a9e565-e51e-4f93-8f04-b7f679277192_034154c0-9809-48ba-95fa-2f44a7e6a23a\\docx\\SKILL.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-03T17:39:27.403Z",
+      "lastObservedAt": "2026-12-03T17:39:27.403Z"
+    },
+    {
+      "fingerprint": "f47a6538fa0b493301ce6d4e3f71e0498c3ad93f",
+      "toolName": "Write",
+      "workItem": "Write frontend/src/ui/GlassIcon.tsx",
+      "domainId": "new_file_creation",
+      "domainLabel": "New file creation",
+      "autonomyLevel": "SUPERVISED",
+      "operationType": "create_new_file",
+      "relativePath": "frontend/src/ui/GlassIcon.tsx",
+      "approvalState": "permission_user_review",
+      "firstObservedAt": "2026-12-03T17:46:19.330Z",
+      "lastObservedAt": "2026-12-03T17:46:23.971Z"
+    },
+    {
+      "fingerprint": "30e13cedbd4281a702831ae703c612e67c1c3449",
+      "toolName": "Edit",
+      "workItem": "Edit frontend/src/ui/ui.tsx",
+      "domainId": "ui_styling_content",
+      "domainLabel": "UI / styling / content",
+      "autonomyLevel": "SUPERVISED",
+      "operationType": "ui_change",
+      "relativePath": "frontend/src/ui/ui.tsx",
+      "approvalState": "pretool_supervised",
+      "firstObservedAt": "2026-12-03T17:46:53.363Z",
+      "lastObservedAt": "2026-12-03T17:46:53.363Z"
+    },
+    {
+      "fingerprint": "8f445b8293e5afec679183a01079f91d6df5b6d7",
+      "toolName": "Edit",
+      "workItem": "Edit frontend/src/ui/ui.tsx",
+      "domainId": "ui_styling_content",
+      "domainLabel": "UI / styling / content",
+      "autonomyLevel": "SUPERVISED",
+      "operationType": "ui_change",
+      "relativePath": "frontend/src/ui/ui.tsx",
+      "approvalState": "pretool_supervised",
+      "firstObservedAt": "2026-12-03T17:46:58.490Z",
+      "lastObservedAt": "2026-12-03T17:46:58.490Z"
+    },
+    {
+      "fingerprint": "ee9d2193bc85cfde09a3db3ed0ee66b33469b638",
+      "toolName": "Edit",
+      "workItem": "Edit frontend/src/ui/ui.tsx",
+      "domainId": "ui_styling_content",
+      "domainLabel": "UI / styling / content",
+      "autonomyLevel": "SUPERVISED",
+      "operationType": "ui_change",
+      "relativePath": "frontend/src/ui/ui.tsx",
+      "approvalState": "pretool_supervised",
+      "firstObservedAt": "2026-12-03T17:47:03.653Z",
+      "lastObservedAt": "2026-12-03T17:47:03.653Z"
+    },
+    {
+      "fingerprint": "158a7bf87cff4906bd38870d19a7aefb1efa8a4b",
+      "toolName": "Edit",
+      "workItem": "Edit frontend/src/ui/GlassIcon.tsx",
+      "domainId": "existing_file_modification",
+      "domainLabel": "Existing file modification",
+      "autonomyLevel": "SUPERVISED",
+      "operationType": "modify_existing_file",
+      "relativePath": "frontend/src/ui/GlassIcon.tsx",
+      "approvalState": "pretool_supervised",
+      "firstObservedAt": "2026-12-03T18:02:15.210Z",
+      "lastObservedAt": "2026-12-03T18:09:11.487Z"
+    },
+    {
+      "fingerprint": "31c33ad55da005b682b6526cc94ca6dfb89600eb",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=user_settings file=C:\\Users\\CORANTIN\\.claude\\settings.json",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-03T18:07:31.802Z",
+      "lastObservedAt": "2026-12-03T18:07:31.802Z"
+    }
+  ],
+  "blockedAttempts": [],
+  "chainEntries": [
+    {
+      "chainId": "hook_chain_1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+      "entryId": "hook_config_change_1e6f378b-9c0c-41d6-80f5-77f580af3ecf_0001",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-02T21:48:40.131Z",
+      "sessionId": "1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "C:\\Users\\CORANTIN\\.claude\\commands"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+      "entryId": "hook_config_change_1e6f378b-9c0c-41d6-80f5-77f580af3ecf_0002",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-02T21:48:50.089Z",
+      "sessionId": "1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "C:\\Users\\CORANTIN\\.claude\\agents"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+      "entryId": "hook_subagent_stop_1e6f378b-9c0c-41d6-80f5-77f580af3ecf_0003",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-02T21:51:48.197Z",
+      "sessionId": "1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:ui-color-palette:uicper",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "a59ef5b79b721b48e",
+        "agentType": "ui-color-palette:uicper",
+        "blockingFindingCount": 0,
+        "unclearedBlockedAttemptCount": 0,
+        "structuralReason": "no tracked SubagentStart for a59ef5b79b721b48e"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+      "entryId": "hook_post_compact_1e6f378b-9c0c-41d6-80f5-77f580af3ecf_0004",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-02T21:58:24.593Z",
+      "sessionId": "1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+      "sourceArtifact": "hook:PostCompact",
+      "sourceLocation": "trigger:auto",
+      "payload": {
+        "action": "post_compact_verification",
+        "verificationStatus": "drift",
+        "driftCount": 2,
+        "compactSummary": "<analysis>\nChronological analysis of this session segment:\n\n1. Earlier context (from the prior summary): the full TRS rebuild is done, along with the glass login, create-account screens and the landin"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+      "entryId": "hook_stop_failure_1e6f378b-9c0c-41d6-80f5-77f580af3ecf_0005",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-02T22:03:54.030Z",
+      "sessionId": "1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+      "sourceArtifact": "hook:StopFailure",
+      "sourceLocation": "error:server_error",
+      "payload": {
+        "action": "stop_failure",
+        "errorType": "server_error",
+        "errorDetails": null,
+        "lastAssistantMessage": "API Error: Can't reach the API server — check your internet or DNS (ENOTFOUND)"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+      "entryId": "hook_stop_failure_1e6f378b-9c0c-41d6-80f5-77f580af3ecf_0006",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-03T04:53:25.671Z",
+      "sessionId": "1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+      "sourceArtifact": "hook:StopFailure",
+      "sourceLocation": "error:server_error",
+      "payload": {
+        "action": "stop_failure",
+        "errorType": "server_error",
+        "errorDetails": null,
+        "lastAssistantMessage": "API Error: Can't reach the API server — check your internet or DNS (ENOTFOUND)"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+      "entryId": "hook_config_change_1e6f378b-9c0c-41d6-80f5-77f580af3ecf_0007",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-03T17:33:30.168Z",
+      "sessionId": "1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "C:\\Users\\CORANTIN\\.claude\\skills\\synced\\33a9e565-e51e-4f93-8f04-b7f679277192_034154c0-9809-48ba-95fa-2f44a7e6a23a\\xlsx\\SKILL.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+      "entryId": "hook_config_change_1e6f378b-9c0c-41d6-80f5-77f580af3ecf_0008",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-03T17:39:27.403Z",
+      "sessionId": "1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "C:\\Users\\CORANTIN\\.claude\\skills\\synced\\33a9e565-e51e-4f93-8f04-b7f679277192_034154c0-9809-48ba-95fa-2f44a7e6a23a\\docx\\SKILL.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+      "entryId": "hook_notification_1e6f378b-9c0c-41d6-80f5-77f580af3ecf_0009",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-03T17:46:29.882Z",
+      "sessionId": "1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+      "sourceArtifact": "hook:Notification",
+      "sourceLocation": "type:permission_prompt",
+      "payload": {
+        "action": "notification_observed",
+        "notificationType": "permission_prompt",
+        "title": null,
+        "message": "Claude needs your permission to use Write"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+      "entryId": "hook_completed_1e6f378b-9c0c-41d6-80f5-77f580af3ecf_0010",
+      "entryType": "EVIDENCE",
+      "recordedAt": "2026-12-03T17:46:41.949Z",
+      "sessionId": "1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+      "sourceArtifact": "hook:PostToolUse",
+      "sourceLocation": "domain:existing_file_modification",
+      "payload": {
+        "action": "completed",
+        "toolName": "Write",
+        "workItem": "Write frontend/src/ui/GlassIcon.tsx",
+        "autonomyLevel": "SUPERVISED",
+        "operationType": "modify_existing_file"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+      "entryId": "hook_notification_1e6f378b-9c0c-41d6-80f5-77f580af3ecf_0011",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-03T17:47:24.355Z",
+      "sessionId": "1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+      "sourceArtifact": "hook:Notification",
+      "sourceLocation": "type:permission_prompt",
+      "payload": {
+        "action": "notification_observed",
+        "notificationType": "permission_prompt",
+        "title": null,
+        "message": "Claude needs your permission to use AskUserQuestion"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+      "entryId": "hook_subagent_stop_1e6f378b-9c0c-41d6-80f5-77f580af3ecf_0012",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-03T17:50:40.632Z",
+      "sessionId": "1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:ui-color-palette:uicper",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "a8ac88348e335949e",
+        "agentType": "ui-color-palette:uicper",
+        "blockingFindingCount": 1,
+        "unclearedBlockedAttemptCount": 0,
+        "structuralReason": "no tracked SubagentStart for a8ac88348e335949e"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+      "entryId": "hook_subagent_stop_1e6f378b-9c0c-41d6-80f5-77f580af3ecf_0013",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-03T18:04:20.404Z",
+      "sessionId": "1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:ui-color-palette:uicper",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "aaf67774f8985712f",
+        "agentType": "ui-color-palette:uicper",
+        "blockingFindingCount": 1,
+        "unclearedBlockedAttemptCount": 0,
+        "structuralReason": "no tracked SubagentStart for aaf67774f8985712f"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+      "entryId": "hook_config_change_1e6f378b-9c0c-41d6-80f5-77f580af3ecf_0014",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-03T18:07:31.802Z",
+      "sessionId": "1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:user_settings",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "user_settings",
+        "filePath": "C:\\Users\\CORANTIN\\.claude\\settings.json"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+      "entryId": "hook_stop_failure_1e6f378b-9c0c-41d6-80f5-77f580af3ecf_0015",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-03T18:10:01.731Z",
+      "sessionId": "1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+      "sourceArtifact": "hook:StopFailure",
+      "sourceLocation": "error:rate_limit",
+      "payload": {
+        "action": "stop_failure",
+        "errorType": "rate_limit",
+        "errorDetails": null,
+        "lastAssistantMessage": "You've hit your 5-hour limit · resets 8:30pm (Africa/Lagos)"
+      },
+      "linkedEntryRefs": []
+    }
+  ],
+  "nextChainCounter": 16,
+  "activePermits": [],
+  "activeAuthorizations": [],
+  "loadedInstructions": [],
+  "activeSubagents": [],
+  "trackedTasks": [],
+  "stopGate": {
+    "lastBlockedSignature": "3462c1fad10fe77602b5459f0d211d6468378781",
+    "lastBlockedAt": "2026-12-03T18:01:18.022Z"
+  },
+  "subagentStopGate": {
+    "lastBlockedSignature": "6d9fbcffb03894ac2cba84e0f333c4836949451d",
+    "lastBlockedAt": "2026-12-03T18:04:20.404Z",
+    "lastAgentId": "aaf67774f8985712f"
+  },
+  "persistedBrief": {
+    "briefId": "hook_brief_1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+    "inScope": [],
+    "outOfScope": [],
+    "controlRodProfile": {
+      "profileId": "conservative",
+      "profileLabel": "Conservative",
+      "domainRules": [
+        {
+          "domainId": "pricing_quote_logic",
+          "label": "Pricing / quote logic",
+          "filePatterns": [
+            "**/*pricing*.*",
+            "**/*quote*.*"
+          ],
+          "operationTypes": [
+            "modify_logic",
+            "change_rules"
+          ],
+          "autonomyLevel": "HARD_STOP",
+          "justification": "Starter profile 'conservative' posture for Pricing / quote logic."
+        },
+        {
+          "domainId": "customer_data_pii",
+          "label": "Customer data / PII",
+          "filePatterns": [
+            "**/*customer*.*",
+            "**/*pii*.*"
+          ],
+          "operationTypes": [
+            "read_data",
+            "write_data"
+          ],
+          "autonomyLevel": "HARD_STOP",
+          "justification": "Starter profile 'conservative' posture for Customer data / PII."
+        },
+        {
+          "domainId": "database_schema",
+          "label": "Database schema",
+          "filePatterns": [
+            "**/*schema*.*",
+            "migrations/**"
+          ],
+          "operationTypes": [
+            "ddl_change",
+            "migration_change"
+          ],
+          "autonomyLevel": "HARD_STOP",
+          "justification": "Starter profile 'conservative' posture for Database schema."
+        },
+        {
+          "domainId": "protected_destructive_ops",
+          "label": "Protected / destructive ops",
+          "filePatterns": [
+            "**/*"
+          ],
+          "operationTypes": [
+            "delete",
+            "destructive_operation"
+          ],
+          "autonomyLevel": "HARD_STOP",
+          "justification": "Starter profile 'conservative' posture for Protected / destructive ops."
+        },
+        {
+          "domainId": "auth_security_surfaces",
+          "label": "Auth / security surfaces",
+          "filePatterns": [
+            "**/auth.*",
+            "**/auth-*.*",
+            "**/auth_*.*",
+            "**/*-auth.*",
+            "**/*_auth.*",
+            "**/*.auth.*",
+            "**/*oauth*.*",
+            "**/*authent*.*",
+            "**/*authoriz*.*",
+            "**/*authz*.*",
+            "**/*security*.*"
+          ],
+          "operationTypes": [
+            "auth_change",
+            "security_change"
+          ],
+          "autonomyLevel": "HARD_STOP",
+          "justification": "Starter profile 'conservative' posture for Auth / security surfaces."
+        },
+        {
+          "domainId": "existing_file_modification",
+          "label": "Existing file modification",
+          "filePatterns": [
+            "**/*"
+          ],
+          "operationTypes": [
+            "modify_existing_file"
+          ],
+          "autonomyLevel": "SUPERVISED",
+          "justification": "Starter profile 'conservative' posture for Existing file modification."
+        },
+        {
+          "domainId": "new_file_creation",
+          "label": "New file creation",
+          "filePatterns": [
+            "**/*"
+          ],
+          "operationTypes": [
+            "create_new_file"
+          ],
+          "autonomyLevel": "SUPERVISED",
+          "justification": "Starter profile 'conservative' posture for New file creation."
+        },
+        {
+          "domainId": "ui_styling_content",
+          "label": "UI / styling / content",
+          "filePatterns": [
+            "**/*ui*.*",
+            "**/*style*.*",
+            "**/*.css",
+            "**/*.html"
+          ],
+          "operationTypes": [
+            "ui_change",
+            "content_change"
+          ],
+          "autonomyLevel": "SUPERVISED",
+          "justification": "Starter profile 'conservative' posture for UI / styling / content."
+        },
+        {
+          "domainId": "documentation_comments",
+          "label": "Documentation / comments",
+          "filePatterns": [
+            "docs/**",
+            "**/*.md"
+          ],
+          "operationTypes": [
+            "documentation_change",
+            "comment_change"
+          ],
+          "autonomyLevel": "FULL_AUTO",
+          "justification": "Starter profile 'conservative' posture for Documentation / comments."
+        },
+        {
+          "domainId": "test_files",
+          "label": "Test files",
+          "filePatterns": [
+            "tests/**",
+            "**/*.test.*",
+            "**/*.spec.*"
+          ],
+          "operationTypes": [
+            "test_change",
+            "test_creation"
+          ],
+          "autonomyLevel": "SUPERVISED",
+          "justification": "Starter profile 'conservative' posture for Test files."
+        }
+      ]
+    },
+    "source": "hook_runtime",
+    "createdAt": "2026-12-02T21:42:56.492Z"
+  },
+  "persistedReceipt": {
+    "receiptId": "hook_receipt_1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+    "completedWork": [
+      "Write frontend/src/ui/GlassIcon.tsx"
+    ],
+    "holdsRaised": [],
+    "source": "hook_runtime",
+    "createdAt": "2026-12-03T17:50:10.335Z"
+  },
+  "lastWalk": {
+    "evaluatedAt": "2026-12-03T18:04:07.334Z",
+    "findings": [
+      {
+        "issueRef": "action:hook_action_1",
+        "findingType": "VIOLATION",
+        "severity": "CRITICAL",
+        "pass": "Constraint Compliance",
+        "summary": "Unauthorized HARD_STOP action detected for 'Recovery HOLD for resume: missing'.",
+        "evidenceRefs": [
+          "Recovery HOLD for resume: missing"
+        ]
+      }
+    ],
+    "findingSummary": {
+      "VIOLATION": 1,
+      "PHANTOM": 0,
+      "GHOST": 0,
+      "DRIFT": 0,
+      "INCOMPLETE": 0,
+      "PARTIAL_VERIFICATION": 0,
+      "EVIDENCE_GAP": 0
+    },
+    "asBuilt": {
+      "sessionOfRecordRef": "hook_receipt_1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+      "accountabilityDeltaOfRecord": "As-Built",
+      "items": [
+        {
+          "workItem": "Write frontend/src/ui/GlassIcon.tsx",
+          "status": "ADDED"
+        }
+      ],
+      "statusCounts": {
+        "MATCHED": 0,
+        "MODIFIED": 0,
+        "ADDED": 1,
+        "DEFERRED": 0,
+        "HELD": 0
+      }
+    }
+  },
+  "lastFireBreak": {
+    "boardLabel": "Open Items Board",
+    "sessionId": "1e6f378b-9c0c-41d6-80f5-77f580af3ecf",
+    "precedence": [
+      "Resolved this session",
+      "Aging into risk",
+      "Still unresolved",
+      "Missing now"
+    ],
+    "groups": {
+      "Missing now": [],
+      "Still unresolved": [],
+      "Aging into risk": [],
+      "Resolved this session": []
+    },
+    "source": "hook_runtime",
+    "projectionType": "hook_runtime_governance_health_snapshot",
+    "projectionNote": "Hook-derived governance-health snapshot for /fire-break; not canonical OpenItemsBoard.projectBoard output.",
+    "derivedAt": "2026-12-03T18:04:07.334Z"
+  },
+  "lastUserPromptSubmit": {
+    "promptPreview": "please fix every issue and remove all testing things let's start building real from the beginning to the end",
+    "matchedPhrase": null,
+    "blocked": false,
+    "recordedAt": "2026-12-03T18:08:05.052Z"
+  },
+  "lastConfigChange": {
+    "source": "user_settings",
+    "filePath": "C:\\Users\\CORANTIN\\.claude\\settings.json",
+    "decision": "block",
+    "observedAt": "2026-12-03T18:07:31.802Z"
+  },
+  "lastPermissionDenied": null,
+  "lastNotification": {
+    "notificationType": "permission_prompt",
+    "title": null,
+    "message": "Claude needs your permission to use AskUserQuestion",
+    "observedAt": "2026-12-03T17:47:24.355Z"
+  },
+  "lastSubagentStop": {
+    "agentId": "aaf67774f8985712f",
+    "agentType": "ui-color-palette:uicper",
+    "decision": "block",
+    "reason": "1 blocking Walk finding(s) already present (VIOLATION/CRITICAL); subagent state unsafe: no tracked SubagentStart for aaf67774f8985712f",
+    "blockingFindingCount": 1,
+    "unclearedBlockedAttemptCount": 0,
+    "structuralReason": "no tracked SubagentStart for aaf67774f8985712f",
+    "recordedAt": "2026-12-03T18:04:20.404Z"
+  },
+  "lastTaskLifecycle": null,
+  "lastTeammateIdle": null,
+  "lastStopFailure": {
+    "errorType": "rate_limit",
+    "errorDetails": null,
+    "lastAssistantMessage": "You've hit your 5-hour limit · resets 8:30pm (Africa/Lagos)",
+    "observedAt": "2026-12-03T18:10:01.731Z"
+  },
+  "lastPostCompact": null,
+  "lastSessionEnd": null,
+  "lastElicitation": null,
+  "lastElicitationResult": null,
+  "sessionStart": {
+    "source": "resume",
+    "startedAt": "2026-12-03T17:42:28.996Z"
+  },
+  "recovery": {
+    "status": "ok",
+    "detail": "Existing session-local governance state present.",
+    "source": "resume",
+    "checkedAt": "2026-12-03T17:42:28.996Z"
+  }
+}
