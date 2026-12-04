@@ -11,7 +11,7 @@ const RESEND_SECONDS = 60;
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
 export function VerifyCodeScreen({ navigation, route }: ScreenProps<"VerifyCode">) {
-  const { purpose, email, matricule } = route.params;
+  const { purpose, email, matricule, batchYear } = route.params;
   const [challenge, setChallenge] = useState(route.params.challenge);
   const [code, setCode] = useState("");
   const [info, setInfo] = useState("");
@@ -64,7 +64,7 @@ export function VerifyCodeScreen({ navigation, route }: ScreenProps<"VerifyCode"
         disabled={busy || wait > 0}
         onPress={() =>
           run(async () => {
-            setChallenge(await auth.requestCode(purpose, email, matricule));
+            setChallenge(await auth.requestCode(purpose, email, matricule, batchYear));
             setCode("");
             setWait(RESEND_SECONDS);
             setInfo("A new code is on its way. Only the latest code works.");
@@ -72,13 +72,6 @@ export function VerifyCodeScreen({ navigation, route }: ScreenProps<"VerifyCode"
         }
       />
 
-      {!!challenge.developmentCode && (
-        <GlassCard icon="flask-outline" tone="dev" title="Development inbox" text={`No real email is sent in local mode. Your code is ${challenge.developmentCode}.`}>
-          <Text style={{ fontSize: 14, fontWeight: "600", color: glass.link }} onPress={() => setCode(challenge.developmentCode ?? "")}>
-            Tap to fill the code
-          </Text>
-        </GlassCard>
-      )}
       <GlassCard
         icon="help-circle-outline"
         title="No code yet?"

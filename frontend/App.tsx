@@ -1,4 +1,4 @@
-// Saint Jean Results — React Native (Expo) client. Presentation tier of the
+// Saint Jean Results. React Native (Expo) presentation tier of the
 // three-tier architecture (TRS Table 6, Figure 10).
 import React from "react";
 import { StatusBar } from "expo-status-bar";

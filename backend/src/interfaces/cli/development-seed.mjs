@@ -113,9 +113,49 @@ export async function seed(ctx) {
     // Course offerings of every year, opened from the curriculum (and students enrolled).
     for (const label of YEARS) await openOfferingsInSession(ctx, session, SYSTEM, PROGRAM, await r.years.findById(yearId(label), o));
     await r.courses.updateMany({ _id: { $in: TEACHER_COURSES } }, { $set: { teacherIds: ["teacher"] } }, o);
+    // The development dataset represents sample courses with plans that have
+    // already passed the teacher-proposal and administrator-approval flow.
+    const seededAt = ctx.now();
+    const seededCourses = await r.courses.find({}, o);
+    for (const course of seededCourses) {
+      const slots = await r.assessments.findForCourses([course._id], o);
+      for (const assessment of slots) {
+        const method = assessment.type === "NORMAL_SESSION"
+          ? "Final examination"
+          : assessment.type === "MEDIAN"
+            ? "Course medians"
+            : "In-class assessment";
+        const procedure = "Fictional development plan: supervised assessment, scored against the published course criteria.";
+        const weight = assessment.type === "NORMAL_SESSION"
+          ? 70
+          : course.level === 3 || assessment.label === "CA 1"
+            ? 30
+            : 0;
+        await r.assessments.updateById(
+          assessment._id,
+          {
+            method,
+            procedure,
+            weight,
+            proposal: {
+              method,
+              procedure,
+              weight,
+              proposedBy: "teacher",
+              proposedAt: seededAt,
+              status: "APPROVED",
+              reviewedBy: "admin",
+              reviewedAt: seededAt,
+              reviewReason: null,
+            },
+          },
+          o,
+        );
+      }
+    }
 
-    // Published CA 1 and Normal session marks for past semesters and the current
-    // semester; CA 2 (weight 0 %) and semester 2 of 2026–2027 are left to enter.
+    // Published continuous-assessment / Medians and Normal Session marks for
+    // past semesters and the current semester; zero-weight CA 2 slots are left open.
     const publishedSemesters = [...SEED_IDS.pastSemesters, SEED_IDS.semester1];
     const courses = await r.courses.find({ semesterId: { $in: publishedSemesters } }, { ...o, sort: { _id: 1 } });
     const assessments = await r.assessments.findForCourses(courses.map((c) => c._id), o);

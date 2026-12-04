@@ -69,18 +69,37 @@ npm.cmd test                # backend (38 tests) + frontend (12 tests)
 | Administrator | admin@saintjeaningenieur.org | Admin123! |
 
 Registration test: matricule **ISJ24-LP-0144**, email **sarah.etame@saintjeaningenieur.org**.
-In development the verification code is shown in the app (no real email is sent).
+In development the verification code is shown in the app (no real email is sent). For real OTP delivery,
+configure Gmail SMTP in `backend/.env`:
+
+1. Use a Gmail or Google Workspace mailbox that is authorized to send from the address you choose.
+   Enable 2-Step Verification and create an App Password; do not use your normal Google password.
+2. Copy `backend/.env.example` to `backend/.env`, then set `EMAIL_MODE=smtp`,
+   `EMAIL_FROM`, `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=587`, `SMTP_USER` to the mailbox address,
+   and `SMTP_PASSWORD` to the App Password. Keep `SMTP_SECURE=false` (STARTTLS on port 587).
+3. From `backend`, run `npm run mail:test -- recipient@example.com` and confirm the message arrives.
+   Then restart the backend and test account registration or password reset from the app.
+
+The backend sends OTPs through SMTP and stops exposing development codes when SMTP mode is selected.
+Provider sending limits and Gmail account eligibility apply; SMTP credentials must stay local and must
+never be committed or shared in chat.
 
 ### Institutional emails and student records
 
 - **Students**: exactly `firstname.lastname@saintjeaningenieur.org` (lower case; compound names joined
   with hyphens, accents removed — *Jean Paul Mbarga Ékotto* → `jean-paul.mbarga-ekotto@…`). Enforced by the API,
   the app and the MongoDB validator of `students`.
+- New student matricules follow the admission academic year: `YYYYLNNN` (for example
+  `2425L001` for a student admitted in 2024–2025). The year portion must match the selected intake.
+  Administrators can create an admission batch first, then add student records as students arrive; imports
+  also create a missing cohort automatically.
 - **Staff**: any `@saintjeaningenieur.org` address.
 - The Administrator adds a student (first name, last name, matricule, year of admission) under
   *Accounts → Students → ＋ Add*, or imports a CSV (`matricule,firstName,lastName[,email,intake,…]`).
   The email is derived from the names. The record is visible immediately, assigned to its batch, and enrolled in the courses offered to that batch,
-  and the student creates the account with *Create account* (matricule + email + verification code).
+  and the student creates the account with *Create account* by entering the admission batch year,
+  matricule and institutional email from that record. The API checks that the year matches the official batch
+  before sending the verification code.
 - Staff invited as **Administrators** must be assigned one or more programmes. Their student lists, student edits,
   account access changes, batches, course rosters and programme documents are restricted to those programmes.
   The original bootstrap administrator remains unrestricted until an administrator assigns it a programme scope.
@@ -98,6 +117,10 @@ In development the verification code is shown in the app (no real email is sent)
 A course offering with marks cannot be deleted (409). Programme changes apply to the current and
 future years only. Each attestation has a reference `SJI-RA-…` and an HMAC seal; anyone can check it at
 `GET /api/attestations/verify/:reference`. A later correction of the semester supersedes it until reissued.
+Teachers can request permission for an individual submitted mark only in courses assigned to them. The
+request is emailed to active administrators responsible for that programme; an administrator must enter
+an explanation when granting or denying it. The teacher receives the decision by email. A grant permits
+one correction for that mark within 24 hours.
 
 ## The programme
 
@@ -116,11 +139,27 @@ of admission, and each year it takes the two curriculum semesters of that level:
 | LP-ADDE-2024 | L1 · S1, S2 | L2 · S3, S4 | L3 · S5, S6 | graduated |
 | LP-ADDE-2025 | — | L1 · S1, S2 | L2 · S3, S4 | L3 · S5, S6 |
 
-Administrator → Academic setup → **Open this year's courses from the programme** creates each
-cohort's course offerings for the selected year (idempotent) and enrols the cohort's students.
-Each offering records its batch roster and assigned teachers. Administrators can filter student records by
-programme, level and batch; changing an offering's batch roster synchronizes enrolment, and a batch with
-recorded marks cannot be removed from that course.
+In **Courses**, administrators choose the admission batch year, programme/class (field and language),
+study level, then semester 1 or 2. The academic year follows the cohort's progression: for example,
+the 2024–2025 intake is Level 1 in 2024–2025 and Level 2 in 2025–2026. The screen lists offerings
+only after that class path is selected; an offering can be opened from its official curriculum,
+teachers can be assigned, and students are enrolled automatically. Teachers submit evaluation
+methods, procedures and weights for administrator approval. Level 1 and 2 use CA 1, CA 2 and
+Normal Session; new Level 3 offerings use one Medians and one Normal Session assessment, with no
+preset weights until approval. Existing Level 3 offerings with CA records retain their original
+labels and marks; they are not automatically migrated.
+Final calculation is blocked until each offering has a complete, approved plan. Students see
+published results across their enrolled levels, grouped by batch and academic level; profile photos
+are available on the administrator's scoped student and staff lists.
+The optional whole-year initializer is clearly marked because it creates offerings for every level,
+semester and batch in the programme, not only the selected class. Administrators
+open student rosters by admission batch, then narrow by the programme's Anglophone or Francophone
+class, academic year and field.
+Set a programme's language class in *Academic setup*; unassigned programmes remain clearly marked until
+configured. Student matricules can be edited with intake-year validation. A registered student's email
+remains tied to its verified login identity; unregistered student records can have their email updated.
+Changing an offering's batch roster synchronizes enrolment, and a batch with recorded marks cannot be
+removed from that course.
 
 In *Academic setup*, publish a programme snapshot for the selected academic year. Each publication
 captures programme metadata and curriculum as an immutable revision; later edits do not change older
@@ -209,7 +248,7 @@ own unit tests (`backend/tests/domain.test.mjs`) that run without a database.
 | GET | `/api/audit-logs` | Administrator |
 | POST / PATCH / DELETE | `/api/programs/:id/teaching-units` · `/api/teaching-units/:id[/courses[/:code]]` · `/api/courses[/:id]` · `/api/programs/:id/offerings` | Course Administrator, Administrator |
 | GET | `/api/teachers` | Course Administrator, Administrator |
-| PATCH · GET / POST | `/api/programs/:id/publication` · `/api/programs/:id/programme.pdf` · `/api/programs/:id/versions` | Administrator · signed-in users |
+| PATCH · GET / POST | `/api/programs/:id/publication` · `/api/programs/:id/language` · `/api/programs/:id/programme.pdf` · `/api/programs/:id/versions` | Administrator · signed-in users |
 | GET | `/api/programme-versions/:id` · `/api/programme-versions/:id/programme.pdf` | Signed-in users (programme access checked) |
 | GET / POST / PATCH | `/api/attestations` · `/issue` · `/sign` · `/:id/pdf` · `/api/students/me/attestations` | Officer / Administrator (sign) · Student (own) |
 | GET | `/api/attestations/verify/:reference` | Public |
@@ -230,7 +269,7 @@ target `_id`.
 | | `rateLimits` | count, resetAt | TTL |
 | Academic | `academicYears` | label `2026–2027`, startDate, endDate, current | unique label |
 | | `semesters` | yearId, number 1–2, current | unique (yearId, number) |
-| | `programs` | status DRAFT / PUBLISHED, publishedAt, code, name, degree, track, field, major, specialization, option, version, durationYears, intakes[] | unique code, name |
+| | `programs` | status DRAFT / PUBLISHED, publishedAt, language class, code, name, degree, track, field, major, specialization, option, version, durationYears, intakes[] | unique code, name |
 | | `programmeVersions` | programId, academicYearId, yearLabel, revision, programSnapshot, semesters, current, publishedAt, publishedBy | unique (programId, academicYearId, revision); historical revisions retained |
 | | `teachingUnits` | programId, code, title, credits, curriculumSemester (S1–S6), level, courses[{code, title, coefficient, hours, keywords}] | unique (programId, code) |
 | | `batches` (cohorts) | label `LP-ADDE-2024`, programId, yearId = year of admission | unique label; unique (programId, yearId) |

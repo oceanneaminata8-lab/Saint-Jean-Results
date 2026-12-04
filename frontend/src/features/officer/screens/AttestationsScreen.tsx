@@ -28,7 +28,7 @@ export function AttestationsScreen() {
     async () => (semester && batchId ? attestations.list(semester.id, batchId) : []),
     [semester?.id, batchId],
   );
-  const { busy, notice, setNotice, run } = useAction();
+  const { busy, notice, noticeTone, setNotice, run } = useAction();
   const [title, setTitle] = useState("");
   const rows = [...(data ?? [])].sort((a, b) => a.snapshot.position - b.snapshot.position || a.snapshot.name.localeCompare(b.snapshot.name));
   const pending = rows.filter((a) => a.status === "PENDING_SIGNATURE" && a.upToDate);
@@ -37,7 +37,7 @@ export function AttestationsScreen() {
   const batch = academicData?.batches.find((b) => b.id === batchId);
 
   return (
-    <Screen loading={loading && !data} error={error} onRefresh={reload} notice={notice} onDismissNotice={() => setNotice("")}>
+    <Screen loading={loading && !data} error={error} onRefresh={reload} notice={notice} noticeTone={noticeTone} onDismissNotice={() => setNotice("")}>
       <PeriodPicker />
       <BatchPicker value={batchId} onChange={setBatchId} />
       <Hero

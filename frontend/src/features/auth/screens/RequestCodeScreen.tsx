@@ -4,7 +4,7 @@ import { Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { auth } from "../../../core/api/endpoints";
 import { useAction } from "../../../core/hooks/useApi";
-import { useEmailMode } from "../../../core/hooks/useEmailMode";
+import { isAcademicYearLabel, matriculeExampleForIntake } from "../../../domain/curriculum";
 import { isStudentEmail } from "../../../domain/marks";
 import { GlassField, GradientButton, glass, type IconName, type TextInputRef } from "../../../ui/auth/AuthKit";
 import { AuthScreen, GlassCard, TextLink } from "../../../ui/auth/AuthLayout";
@@ -16,9 +16,9 @@ const COPY: Record<"register" | "invite" | "reset", { icon: IconName; title: str
   register: {
     icon: "person-add-outline",
     title: "Create your account",
-    subtitle: "We match you with your official student record.",
+    subtitle: "Enter the admission batch and details on your official student record.",
     cardTitle: "Use your official record",
-    cardText: "Enter the matricule on your student card and your institutional email address:",
+    cardText: "Your matricule and email must match the student record assigned to your admission batch.",
     action: "Verify and send code",
   },
   invite: {
@@ -43,19 +43,29 @@ export function RequestCodeScreen({ navigation, route }: ScreenProps<"RequestCod
   const { purpose } = route.params;
   const [email, setEmail] = useState("");
   const [matricule, setMatricule] = useState("");
+  const [batchYear, setBatchYear] = useState("");
+  const matriculeRef = useRef<TextInputRef>(null);
   const emailRef = useRef<TextInputRef>(null);
   const { busy, notice, setNotice, run } = useAction();
   const copy = COPY[purpose];
-  const emailMode = useEmailMode();
   const address = email.trim().toLowerCase();
+  const normalizedBatchYear = batchYear.trim();
+  const batchYearValid = isAcademicYearLabel(normalizedBatchYear);
+  const matriculeExample = matriculeExampleForIntake(normalizedBatchYear);
   const emailValid = purpose === "register" ? isStudentEmail(address) : STAFF_EMAIL.test(address);
-  const ready = emailValid && (purpose !== "register" || !!matricule.trim());
+  const ready = emailValid && (purpose !== "register" || (batchYearValid && !!matricule.trim()));
   const submit = () =>
     ready &&
     !busy &&
     run(async () => {
-      const challenge = await auth.requestCode(purpose, address, matricule.trim().toUpperCase());
-      navigation.navigate("VerifyCode", { purpose, email: address, matricule: matricule.trim().toUpperCase(), challenge });
+      const normalizedMatricule = matricule.trim().toUpperCase();
+      const challenge = await auth.requestCode(purpose, address, normalizedMatricule, normalizedBatchYear);
+      navigation.navigate("VerifyCode", {
+        purpose,
+        email: address,
+        ...(purpose === "register" ? { matricule: normalizedMatricule, batchYear: normalizedBatchYear } : {}),
+        challenge,
+      });
     });
 
   return (
@@ -69,6 +79,30 @@ export function RequestCodeScreen({ navigation, route }: ScreenProps<"RequestCod
     >
       {purpose === "register" && (
         <GlassField
+          icon="calendar-outline"
+          label="Admission batch year"
+          value={batchYear}
+          onChangeText={setBatchYear}
+          placeholder="2024-2025"
+          autoCapitalize="none"
+          returnKeyType="next"
+          submitBehavior="submit"
+          onSubmitEditing={() => matriculeRef.current?.focus()}
+        />
+      )}
+      {purpose === "register" && batchYearValid && (
+        <Text style={{ fontSize: 13, lineHeight: 19, color: glass.muted, paddingHorizontal: 6 }}>
+          Matricule example for this batch: {matriculeExample}. Use the exact matricule assigned to you.
+        </Text>
+      )}
+      {purpose === "register" && !!normalizedBatchYear && !batchYearValid && (
+        <Text style={{ fontSize: 13, lineHeight: 19, color: glass.danger, paddingHorizontal: 6 }}>
+          Enter a valid academic year, such as 2024-2025.
+        </Text>
+      )}
+      {purpose === "register" && (
+        <GlassField
+          ref={matriculeRef}
           icon="id-card-outline"
           label="Matricule"
           value={matricule}
@@ -94,7 +128,7 @@ export function RequestCodeScreen({ navigation, route }: ScreenProps<"RequestCod
       />
       {purpose === "register" && !address && (
         <Text style={{ fontSize: 13, lineHeight: 19, color: glass.muted, paddingHorizontal: 6 }}>
-          Example: ISJ24-LP-0144 · jean.dupont@saintjeaningenieur.org
+          Example: 2425L001 · jean.dupont@saintjeaningenieur.org
         </Text>
       )}
       {!!address && !emailValid && (
@@ -120,20 +154,6 @@ export function RequestCodeScreen({ navigation, route }: ScreenProps<"RequestCod
 
       <GradientButton label={busy ? "Sending…" : copy.action} icon="paper-plane-outline" disabled={busy || !ready} onPress={submit} />
       <TextLink onPress={() => navigation.navigate("SignIn")}>Already have an account? Sign in</TextLink>
-
-      {__DEV__ && emailMode === "development" && purpose === "register" && (
-        <GlassCard icon="flask-outline" tone="dev" title="Test record (development)">
-          <Text
-            style={{ fontSize: 14, lineHeight: 20, color: glass.link }}
-            onPress={() => {
-              setMatricule("ISJ24-LP-0144");
-              setEmail("sarah.etame@saintjeaningenieur.org");
-            }}
-          >
-            Tap to fill Sarah Etame (ISJ24-LP-0144)
-          </Text>
-        </GlassCard>
-      )}
     </AuthScreen>
   );
 }

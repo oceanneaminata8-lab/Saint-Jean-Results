@@ -17,7 +17,7 @@ export function AuditTrailScreen() {
       (filter === "ALL" || a.action.includes(filter)) &&
       `${a.userName} ${a.action} ${a.resourceId}`.toLowerCase().includes(query.toLowerCase()),
   );
-  const score = (v: unknown) => (v && typeof v === "object" && "score" in v ? String((v as { score: unknown }).score) : "—");
+  const score = (v: unknown) => (v && typeof v === "object" && "score" in v ? String((v as { score: unknown }).score) : "Not recorded");
   return (
     <Screen loading={loading && !data} error={error} onRefresh={reload}>
       <Field label="Search user, action or record" value={query} onChange={setQuery} />

@@ -40,6 +40,7 @@ export const markModificationAuthorisations = collection({
     requestedName: str("Teacher name at request time"),
     grantedBy: strOrNull("→ users._id of the deciding administrator (or returning officer)"),
     reason: str("Justification"),
+    decisionReason: strOrNull("Administrator's reason for granting or denying a teacher request"),
     decision: enumOf(["PENDING", "GRANTED", "DENIED"], "Decision"),
     decidedAt: dateOrNull("Decision time"),
     expiresAt: dateOrNull("Grant expiry (24 h)"),

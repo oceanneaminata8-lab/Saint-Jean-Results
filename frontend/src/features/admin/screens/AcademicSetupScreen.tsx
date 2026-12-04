@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { View } from "react-native";
 import { Screen } from "../../../ui/Screen";
 import { PeriodPicker } from "../../../ui/PeriodPicker";
-import { Body, Button, Card, Field, Heading, Info, Link, Pair, Tag } from "../../../ui/ui";
+import { Body, Button, Card, Chips, Field, Heading, Info, Link, Pair, Tag } from "../../../ui/ui";
 import { useAcademic } from "../../../core/academic/AcademicContext";
 import { useMe } from "../../../core/auth/AuthContext";
 import { academic, programme } from "../../../core/api/endpoints";
@@ -17,7 +17,8 @@ export function AcademicSetupScreen({ navigation }: ScreenProps<"Tabs">) {
   const { data: structure, semester, periodLabel, reload } = useAcademic();
   const [yearOpen, setYearOpen] = useState(false);
   const [yearLabel, setYearLabel] = useState("");
-  const { busy, notice, setNotice, run } = useAction();
+  const [languageByProgram, setLanguageByProgram] = useState<Record<string, "ANGLOPHONE" | "FRANCOPHONE" | "UNASSIGNED">>({});
+  const { busy, notice, noticeTone, setNotice, run } = useAction();
   const isCurrent = semester?.id === structure?.current.semesterId;
   const cohorts = cohortsInYear(structure, semester?.yearId);
   const permittedPrograms = me.user.managedProgramIds && !me.user.managedProgramIds.includes("*")
@@ -31,7 +32,7 @@ export function AcademicSetupScreen({ navigation }: ScreenProps<"Tabs">) {
   );
 
   return (
-    <Screen loading={!structure} onRefresh={reload} notice={notice} onDismissNotice={() => setNotice("")}>
+    <Screen loading={!structure} onRefresh={reload} notice={notice} noticeTone={noticeTone} onDismissNotice={() => setNotice("")}>
       <PeriodPicker />
       <Card>
         <Heading icon="calendar-outline">Academic calendar</Heading>
@@ -43,7 +44,7 @@ export function AcademicSetupScreen({ navigation }: ScreenProps<"Tabs">) {
         <Link onPress={() => setYearOpen(!yearOpen)}>＋ Add academic year</Link>
         {yearOpen && (
           <>
-            <Field label="Academic year" value={yearLabel} onChange={setYearLabel} placeholder="2027–2028" />
+            <Field label="Academic year" value={yearLabel} onChange={setYearLabel} placeholder="2027-2028" />
             <Button label="Create year with two semesters" disabled={busy || !yearLabel} onPress={() => run(() => academic.createYear(yearLabel), "Academic year created.", reload)} />
           </>
         )}
@@ -51,17 +52,40 @@ export function AcademicSetupScreen({ navigation }: ScreenProps<"Tabs">) {
 
       {visiblePrograms.map((program) => {
         const published = program.status === "PUBLISHED";
+        const language = languageByProgram[program.id] ?? program.language ?? "UNASSIGNED";
         const programVersions = (versions ?? []).filter((version) => version.programId === program.id);
         return (
           <Card key={program.id}>
             <Heading icon="school-outline">{`${program.code} · ${program.name}`}</Heading>
-            <Body small>{`Programme of ${program.version ?? "—"}, followed by the cohorts admitted in ${program.intakes.join(" and ")}.`}</Body>
+            <Body small>{`Programme version: ${program.version ?? "Not recorded"}. Cohorts admitted in ${program.intakes.join(" and ")}.`}</Body>
+            <Body small>Language class used when grouping batch rosters</Body>
+            <Chips
+              items={["ANGLOPHONE", "FRANCOPHONE", "UNASSIGNED"] as ("ANGLOPHONE" | "FRANCOPHONE" | "UNASSIGNED")[]}
+              labels={{ ANGLOPHONE: "Anglophone", FRANCOPHONE: "Francophone", UNASSIGNED: "Not assigned" }}
+              value={language}
+              onChange={(value) => setLanguageByProgram((current) => ({ ...current, [program.id]: value }))}
+            />
+            {language !== (program.language ?? "UNASSIGNED") && (
+              <Button
+                secondary
+                label="Save language class"
+                icon="save-outline"
+                disabled={busy}
+                onPress={() =>
+                  run(
+                    () => academic.setProgramLanguage(program.id, language),
+                    "Programme language class updated.",
+                    reload,
+                  )
+                }
+              />
+            )}
             <Tag value={published ? "PUBLISHED" : "DRAFT"} label={published ? "AVAILABLE TO STUDENTS" : "NOT YET AVAILABLE TO STUDENTS"} />
             {published && program.publishedAt && <Pair label="Made available on" value={new Date(program.publishedAt).toLocaleDateString()} />}
             {cohorts
               .filter((c) => c.batch.programId === program.id)
               .map((c) => (
-                <Pair key={c.batch.id} label={`${c.batch.label} (admitted ${c.intake})`} value={`L${c.level} · S${curriculumSemesterOf(c.level, 1)}–S${curriculumSemesterOf(c.level, 2)}`} />
+                <Pair key={c.batch.id} label={`${c.batch.label} (admitted ${c.intake})`} value={`Level ${c.level}, semesters ${curriculumSemesterOf(c.level, 1)} to ${curriculumSemesterOf(c.level, 2)}`} />
               ))}
             <Button
               label={published ? "Withdraw the programme from students" : "Make the programme available to students"}
@@ -104,7 +128,7 @@ export function AcademicSetupScreen({ navigation }: ScreenProps<"Tabs">) {
                 />
               </View>
             ))}
-            <Link onPress={() => navigation.navigate("Programme", { programId: program.id })}>View the full programme (S1–S6) ›</Link>
+            <Link onPress={() => navigation.navigate("Programme", { programId: program.id })}>View the full programme (S1 to S6) ›</Link>
           </Card>
         );
       })}

@@ -1,13 +1,13 @@
-// FR11 Final mark management: configurable weights (total 100 %), calculation
-// over the complete batch, then validation and publication.
-import React, { useEffect, useState } from "react";
+// FR11 Final mark management: calculate with approved course weights, then
+// validate and publish results for the selected batch.
+import React, { useState } from "react";
+import { View } from "react-native";
 import { Screen } from "../../../ui/Screen";
 import { PeriodPicker } from "../../../ui/PeriodPicker";
-import { Body, Button, Card, Field, Heading, Info, Pair, Tag } from "../../../ui/ui";
+import { Body, Button, Card, Heading, Info, Pair, Tag } from "../../../ui/ui";
 import { useAcademic } from "../../../core/academic/AcademicContext";
 import { academic, results } from "../../../core/api/endpoints";
 import { useAction, useQuery } from "../../../core/hooks/useApi";
-import { weightsTotal } from "../../../domain/marks";
 import { BatchPicker } from "../BatchPicker";
 
 export function FinalMarksScreen() {
@@ -15,17 +15,15 @@ export function FinalMarksScreen() {
   const [batchId, setBatchId] = useState("");
   const { data, loading, error, reload } = useQuery(async () => {
     if (!semester || !batchId) return null;
-    const [courses, finals] = await Promise.all([academic.courses(semester.id), results.list(semester.id, batchId)]);
+    const [courses, finals] = await Promise.all([academic.courses(semester.id, batchId), results.list(semester.id, batchId)]);
     return { courses, finals };
   }, [semester?.id, batchId]);
-  const labels = data?.courses[0]?.assessments.map((a) => a.label) ?? [];
-  const [weights, setWeights] = useState<Record<string, string>>({});
-  useEffect(() => {
-    const first = data?.courses[0];
-    if (first) setWeights(Object.fromEntries(first.assessments.map((a) => [a.label, String(a.weight)])));
-  }, [data?.courses]);
-  const { busy, notice, setNotice, run } = useAction();
+  const { busy, notice, noticeTone, setNotice, run } = useAction();
   const finals = data?.finals ?? [];
+  const incompletePlans = (data?.courses ?? []).filter((course) => {
+    const total = course.assessments.reduce((sum, assessment) => sum + assessment.weight, 0);
+    return Math.abs(total - 100) > 0.001 || course.assessments.some((assessment) => !assessment.method || !assessment.procedure);
+  });
   const state = !finals.length
     ? "NONE"
     : finals.every((f) => f.status === "PUBLISHED")
@@ -33,18 +31,25 @@ export function FinalMarksScreen() {
       : finals.every((f) => f.status !== "DRAFT")
         ? "VALIDATED"
         : "DRAFT";
-  const total = weightsTotal(weights);
   return (
-    <Screen loading={loading && !data} error={error} onRefresh={reload} notice={notice} onDismissNotice={() => setNotice("")}>
+    <Screen loading={loading && !data} error={error} onRefresh={reload} notice={notice} noticeTone={noticeTone} onDismissNotice={() => setNotice("")}>
       <PeriodPicker />
       <BatchPicker value={batchId} onChange={setBatchId} />
       <Card>
-        <Heading icon="options-outline">Assessment weights</Heading>
-        <Body small>Configurable institutional formula, applied to every course of the semester.</Body>
-        {labels.map((label) => (
-          <Field key={label} label={`${label} weight (%)`} value={weights[label] ?? ""} onChange={(v) => setWeights({ ...weights, [label]: v })} numeric />
+        <Heading icon="options-outline">Course assessment plans</Heading>
+        <Body small>Calculation requires an administrator-approved plan for every course.</Body>
+        {(data?.courses ?? []).map((course) => (
+          <View key={course.id} style={{ gap: 4, paddingTop: 8 }}>
+            <Body>{`${course.code} · ${course.title}`}</Body>
+            {course.assessments.map((assessment) => (
+              <Pair
+                key={assessment.id}
+                label={`${assessment.label} · ${assessment.weight}%`}
+                value={assessment.method ?? "Awaiting approved plan"}
+              />
+            ))}
+          </View>
         ))}
-        <Pair label="Total weight" value={`${total}%`} />
       </Card>
       <Card>
         <Heading icon="calculator-outline">Calculation preview</Heading>
@@ -62,15 +67,22 @@ export function FinalMarksScreen() {
       <Info
         yellow
         title="Readiness is checked before calculation"
-        text="Every assessment with a weight above 0% must be published for every active student of the batch. Weights must total 100%."
+        text="Every assessment must have an approved method and procedure; assessments weighted above 0% must be published for every active student. Weights must total 100%."
       />
+      {incompletePlans.length > 0 && (
+        <Info
+          yellow
+          title="Assessment plan approval required"
+          text={`Complete teacher proposals and administrator approvals before calculation: ${incompletePlans.map((course) => course.code).join(", ")}.`}
+        />
+      )}
       <Button
         label="Calculate final marks"
         icon="calculator-outline"
-        disabled={busy || !semester || !batchId || Math.abs(total - 100) > 0.001}
+        disabled={busy || !semester || !batchId || incompletePlans.length > 0}
         onPress={() =>
           run(
-            () => results.compute(semester!.id, batchId, Object.fromEntries(Object.entries(weights).map(([k, v]) => [k, Number(v) || 0]))),
+            () => results.compute(semester!.id, batchId),
             "Final marks calculated. Review them before publication.",
             reload,
           )

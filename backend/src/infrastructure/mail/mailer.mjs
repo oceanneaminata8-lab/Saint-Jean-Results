@@ -123,7 +123,7 @@ export function renderEmail({ subject, body }) {
   const code = body.match(/\b(\d{6})\b/)?.[1];
   const intro = code ? body.slice(0, body.indexOf(code)).replace(/\s*(is|:)?\s*$/, "").trim() : body;
   const after = code ? body.slice(body.indexOf(code) + code.length).replace(/^\.\s*/, "").trim() : "";
-  const text = `${body}\n\n— Saint Jean Ingénieur · Results\nThis is an automatic message. If you did not ask for it, you can ignore it; nobody from the school will ever ask you for this code.`;
+  const text = `${body}\n\nSaint Jean Ingénieur | Results\nThis is an automatic message. If you did not ask for it, you can ignore it; nobody from the school will ever ask you for this code.`;
   const codeBlock = code
     ? `<tr><td style="padding:8px 32px 4px"><div style="font:700 34px/1.2 'SFMono-Regular',Consolas,Menlo,monospace;letter-spacing:10px;color:#0B1533;background:#EEF3FF;border:1px solid #D5E0FB;border-radius:14px;padding:18px 0;text-align:center">${code}</div></td></tr>`
     : "";

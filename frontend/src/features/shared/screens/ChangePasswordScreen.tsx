@@ -16,10 +16,10 @@ export function ChangePasswordScreen() {
   const [next, setNext] = useState("");
   const [confirm, setConfirm] = useState("");
   const [suggested, setSuggested] = useState("");
-  const { busy, notice, setNotice, run } = useAction();
+  const { busy, notice, noticeTone, setNotice, run } = useAction();
   const strength = passwordStrength(next);
   return (
-    <Screen notice={notice} onDismissNotice={() => setNotice("")}>
+    <Screen notice={notice} noticeTone={noticeTone} onDismissNotice={() => setNotice("")}>
       <Field label="Current password" value={current} onChange={setCurrent} secure autoComplete="current-password" />
       <Field label="New password" value={next} onChange={(v) => { setNext(v); if (v !== suggested) setSuggested(""); }} secure autoComplete="new-password" />
       {!!next && <StrengthMeter score={strength.score} label={strength.label} />}
@@ -34,7 +34,7 @@ export function ChangePasswordScreen() {
       >
         Suggest a strong password
       </Link>
-      {!!suggested && <Body>{`Suggested: ${suggested} — keep it in your password manager.`}</Body>}
+      {!!suggested && <Body>{`Suggested password: ${suggested}. Save it in your password manager.`}</Body>}
       <Info title="Protect your account" text="Changing your password signs out all existing sessions. You will sign in again with your new password." />
       <Button
         label="Change password"

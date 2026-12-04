@@ -1,12 +1,16 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { levelInYear, curriculumSemesterOf, cohortsInYear, groupByTeachingUnit, formatHours } from "../src/domain/curriculum.ts";
+import { levelInYear, curriculumSemesterOf, cohortsInYear, groupByTeachingUnit, formatHours, isAcademicYearLabel, matriculeExampleForIntake } from "../src/domain/curriculum.ts";
 
 test("cohort levels follow the year of admission", () => {
   assert.equal(levelInYear("2024–2025", "2026–2027"), 3);
   assert.equal(levelInYear("2025–2026", "2026–2027"), 2);
   assert.equal(curriculumSemesterOf(3, 1), 5);
   assert.equal(curriculumSemesterOf(2, 2), 4);
+  assert.equal(isAcademicYearLabel("2024-2025"), true);
+  assert.equal(isAcademicYearLabel("2024-2026"), false);
+  assert.equal(matriculeExampleForIntake("2024–2025"), "2425L001");
+  assert.equal(matriculeExampleForIntake("2024-2026"), "");
   const data = {
     years: [
       { id: "y24", label: "2024–2025" },

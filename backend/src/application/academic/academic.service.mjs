@@ -1,6 +1,6 @@
 // Use cases: manage academic years and semesters (FR5), programmes and batches.
 import { requireThat } from "../../shared/errors.mjs";
-import { identifier, integer, text } from "../../shared/validation.mjs";
+import { identifier, integer, oneOf, text } from "../../shared/validation.mjs";
 import { newAcademicYear, parseYearLabel, semestersOf } from "../../domain/academic/academicYear.mjs";
 import { assertIntake, cohortLabel } from "../../domain/academic/curriculum.mjs";
 import { toApi } from "../../container.mjs";
@@ -67,6 +67,7 @@ export async function createProgram(ctx, actor, body) {
     degree: text(body.degree ?? "Bachelor's Degree", "degree"),
     durationYears: integer(body.durationYears ?? 3, "Duration", 1, 6),
     intakes: (body.intakes ?? []).map((label) => parseYearLabel(label).label),
+    language: body.language === undefined ? "UNASSIGNED" : oneOf(body.language, ["ANGLOPHONE", "FRANCOPHONE", "UNASSIGNED"], "language stream"),
     status: "DRAFT",
     publishedAt: null,
     publishedBy: null,
@@ -75,6 +76,18 @@ export async function createProgram(ctx, actor, body) {
     await ctx.repos.programs.insert(program, { session });
     await audit(ctx, session, actor, "PROGRAM_CREATED", program._id, null, program);
     return toApi(program);
+  });
+}
+
+export async function setProgramLanguage(ctx, actor, programId, body) {
+  const language = oneOf(body.language, ["ANGLOPHONE", "FRANCOPHONE", "UNASSIGNED"], "language stream");
+  return ctx.tx(async (session) => {
+    const program = await ctx.repos.programs.findById(identifier(programId, "programme"), { session });
+    requireThat(program, 404, "Programme not found.");
+    assertProgramScope(actor, program._id);
+    await ctx.repos.programs.updateById(program._id, { language }, { session });
+    await audit(ctx, session, actor, "PROGRAM_LANGUAGE_UPDATED", program._id, { language: program.language ?? "UNASSIGNED" }, { language });
+    return { ok: true, language };
   });
 }
 

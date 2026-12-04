@@ -22,12 +22,12 @@ export function AcademicStatusScreen() {
     },
     [semester?.id],
   );
-  const { notice, setNotice, run } = useAction();
+  const { notice, noticeTone, setNotice, run } = useAction();
   const status = data?.status;
   const level = status?.level ? `Level ${status.level}` : status?.programmeCompleted ? "Programme completed" : "Not in the programme this year";
   const rank = data?.positions[0];
   return (
-    <Screen loading={loading && !data} error={error} onRefresh={reload} notice={notice} onDismissNotice={() => setNotice("")}>
+    <Screen loading={loading && !data} error={error} onRefresh={reload} notice={notice} noticeTone={noticeTone} onDismissNotice={() => setNotice("")}>
       <PeriodPicker />
       {status?.enrolmentStatus ? (
         <Hero
@@ -64,10 +64,10 @@ export function AcademicStatusScreen() {
       </Card>
       <Card>
         <Heading icon="clipboard-outline">Academic record</Heading>
-        <Pair label="Matricule" value={status?.matricule ?? "—"} />
-        <Pair label="Programme" value={status?.programCode ? `${status.programCode} · ${status.program}` : "—"} />
-        <Pair label="Cohort (promotion)" value={status?.batch ?? "—"} />
-        <Pair label="Admitted in" value={status?.intake ?? "—"} />
+        <Pair label="Matricule" value={status?.matricule ?? "Not available"} />
+        <Pair label="Programme" value={status?.programCode ? `${status.programCode} · ${status.program}` : "Not assigned"} />
+        <Pair label="Admission batch" value={status?.batch ?? "Not assigned"} />
+        <Pair label="Admitted in" value={status?.intake ?? "Not recorded"} />
         <Pair
           label="This year"
           value={status?.level ? `L${status.level}${status.currentCurriculumSemester ? ` · current semester S${status.currentCurriculumSemester}` : ""}` : level}

@@ -16,12 +16,12 @@ export function PublishPositionScreen() {
     async () => (semester && batchId ? results.list(semester.id, batchId) : []),
     [semester?.id, batchId],
   );
-  const { busy, notice, setNotice, run } = useAction();
+  const { busy, notice, noticeTone, setNotice, run } = useAction();
   const finals = data ?? [];
   const ranked = finals.filter((f) => f.position != null && f.rankingStatus !== "NONE" && f.rankingStatus !== "DRAFT");
   const batch = academicData?.batches.find((b) => b.id === batchId);
   return (
-    <Screen loading={loading && !data} error={error} onRefresh={reload} notice={notice} onDismissNotice={() => setNotice("")}>
+    <Screen loading={loading && !data} error={error} onRefresh={reload} notice={notice} noticeTone={noticeTone} onDismissNotice={() => setNotice("")}>
       <PeriodPicker />
       <BatchPicker value={batchId} onChange={setBatchId} />
       <Hero

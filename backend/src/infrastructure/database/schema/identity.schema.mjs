@@ -13,6 +13,7 @@ export const users = collection({
     status: enumOf(["ACTIVE", "DISABLED"], "Account status"),
     verified: bool("Institutional email verified"),
     studentId: strOrNull("→ students._id for student accounts"),
+    profilePicture: strOrNull("Small, user-provided profile image data URI"),
     managedProgramIds: refs("→ programs._id managed by this administrator; absent = legacy unrestricted administrator"),
     tokenVersion: int("Incremented to revoke every JWT of the account"),
     invitationActive: bool("Staff invitation not yet activated"),

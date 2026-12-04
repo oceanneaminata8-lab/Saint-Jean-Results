@@ -13,14 +13,14 @@ export function ReportIssueScreen({ route }: ScreenProps<"ReportIssue">) {
   }));
   const [markId, setMarkId] = useState(route.params?.markId ?? "");
   const [message, setMessage] = useState("");
-  const { busy, notice, setNotice, run } = useAction();
+  const { busy, notice, noticeTone, setNotice, run } = useAction();
   const marks = data?.marks ?? [];
   const label = (id: string) => {
     const m = marks.find((x) => x.id === id);
     return m ? `${m.courseCode} · ${m.assessmentLabel}` : "";
   };
   return (
-    <Screen loading={loading && !data} error={error} onRefresh={reload} notice={notice} onDismissNotice={() => setNotice("")}>
+    <Screen loading={loading && !data} error={error} onRefresh={reload} notice={notice} noticeTone={noticeTone} onDismissNotice={() => setNotice("")}>
       <Info
         title="Ask the academic office to review a mark"
         text="Reporting an issue does not change a mark. The results officer will respond after reviewing it."

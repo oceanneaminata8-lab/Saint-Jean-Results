@@ -34,14 +34,14 @@ export function PasswordSuggestion({ value, onUse, onRefresh }: { value: string;
           <Text style={s.title}>Use a strong password</Text>
           <Text style={s.sub}>Created on this phone · never sent anywhere</Text>
         </View>
-        <Pressable accessibilityRole="button" accessibilityLabel="Suggest another password" hitSlop={10} onPress={onRefresh} style={({ pressed }) => [s.round, pressed && { opacity: 0.7 }]}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Suggest another password" hitSlop={10} onPress={onRefresh} style={({ pressed }) => [s.round, pressed && s.roundPressed]}>
           <Ionicons name="refresh" size={18} color={glass.blue} />
         </Pressable>
       </View>
       <Text selectable style={s.value} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} accessibilityLabel={`Suggested password ${value.split("").join(" ")}`}>
         {value}
       </Text>
-      <Pressable accessibilityRole="button" onPress={onUse} style={({ pressed }) => [s.use, pressed && { opacity: 0.85, transform: [{ scale: 0.99 }] }]}>
+      <Pressable accessibilityRole="button" onPress={onUse} style={({ pressed }) => [s.use, pressed && s.usePressed]}>
         <Ionicons name="sparkles" size={18} color="white" />
         <Text style={s.useText}>Use this password</Text>
       </Pressable>
@@ -78,12 +78,12 @@ export function PasswordInUse({ value, onDiscard }: { value: string; onDiscard: 
             await Clipboard.setStringAsync(value);
             setCopied(true);
           }}
-          style={({ pressed }) => [s.chip, copied && s.chipDone, pressed && { opacity: 0.8 }]}
+          style={({ pressed }) => [s.chip, copied && s.chipDone, pressed && s.chipPressed]}
         >
           <Ionicons name={copied ? "checkmark" : "copy-outline"} size={16} color={copied ? glass.success : glass.blue} />
           <Text style={[s.chipText, copied && { color: glass.success }]}>{copied ? "Copied" : "Copy"}</Text>
         </Pressable>
-        <Pressable accessibilityRole="button" onPress={onDiscard} style={({ pressed }) => [s.chip, pressed && { opacity: 0.8 }]}>
+        <Pressable accessibilityRole="button" onPress={onDiscard} style={({ pressed }) => [s.chip, pressed && s.chipPressed]}>
           <Ionicons name="create-outline" size={16} color={glass.blue} />
           <Text style={s.chipText}>Choose my own</Text>
         </Pressable>
@@ -139,6 +139,7 @@ const s = StyleSheet.create({
   title: { fontSize: 15, fontWeight: "700", color: glass.ink },
   sub: { fontSize: 12.5, lineHeight: 17, color: glass.muted },
   round: { width: 36, height: 36, borderRadius: 18, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(231,239,255,0.95)" },
+  roundPressed: { backgroundColor: "rgba(210,228,255,0.98)", transform: [{ scale: 0.9 }], boxShadow: "0 0 0 4px rgba(30,91,255,0.12), 0 8px 18px rgba(30,91,255,0.18)" },
   value: {
     fontSize: 21,
     fontWeight: "700",
@@ -152,6 +153,7 @@ const s = StyleSheet.create({
     fontFamily: mono,
   },
   use: { flexDirection: "row", gap: 8, alignItems: "center", justifyContent: "center", minHeight: 48, borderRadius: 24, backgroundColor: glass.blue, boxShadow: "0 8px 18px rgba(30,91,255,0.3)" },
+  usePressed: { backgroundColor: "#3478F6", transform: [{ scale: 0.975 }], boxShadow: "0 0 0 4px rgba(30,91,255,0.16), 0 12px 24px rgba(30,91,255,0.42)" },
   useText: { color: "white", fontSize: 16, fontWeight: "700" },
   inUse: {
     gap: 10,
@@ -163,6 +165,7 @@ const s = StyleSheet.create({
     boxShadow: "0 10px 24px rgba(29,122,70,0.10)",
   },
   chip: { flexDirection: "row", gap: 6, alignItems: "center", paddingHorizontal: 14, minHeight: 38, borderRadius: 19, backgroundColor: "rgba(231,239,255,0.95)" },
+  chipPressed: { backgroundColor: "rgba(215,230,255,0.98)", transform: [{ scale: 0.97 }], boxShadow: "0 0 0 3px rgba(30,91,255,0.1), 0 8px 16px rgba(30,91,255,0.16)" },
   chipDone: { backgroundColor: "rgba(223,245,231,0.95)" },
   chipText: { fontSize: 14, fontWeight: "600", color: glass.blue },
   rule: { flexDirection: "row", alignItems: "center", gap: 5, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 14, backgroundColor: "rgba(255,255,255,0.6)" },

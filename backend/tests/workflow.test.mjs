@@ -11,6 +11,7 @@ const CA1 = "INP3286-2026:1";
 
 async function enterAndPublishCa2(f, u, course = COURSE) {
   const assessmentId = `${course}:2`;
+  await f.db.collection("marks").deleteMany({ courseId: course, assessmentId });
   const sheet = expectStatus(assert, await u.teacher.get(`/marks/sheet?courseId=${course}&assessmentId=${assessmentId}`), 200);
   const scores = sheet.rows.map((r, i) => ({ studentId: r.student.id, score: 14 + i, version: r.mark?.version ?? 0 }));
   expectStatus(assert, await u.teacher.post("/marks", { courseId: course, assessmentId, scores }), 200);
@@ -42,6 +43,7 @@ test("students receive only their own published records, never another student's
 test("entry → submission → validation → publication follows the state machine (FR7, FR15, Fig. 8)", async (t) => {
   const f = await fixture(t);
   const u = await f.users();
+  await f.db.collection("marks").deleteMany({ courseId: COURSE, assessmentId: CA2 });
   const sheet = (await u.teacher.get(`/marks/sheet?courseId=${COURSE}&assessmentId=${CA2}`)).data;
   assert.equal(sheet.rows.length, 4);
   assert.ok(sheet.rows.every((r) => r.mark === null));
@@ -73,7 +75,7 @@ test("entry → submission → validation → publication follows the state mach
   expectStatus(assert, await u.officer.patch("/marks/publish", { ids }), 200);
   const visible = (await u.student.get(`/students/me/results?semester=${S1}`)).data.marks.filter((m) => ids.includes(m.id));
   assert.equal(visible.length, 1);
-  assert.equal(visible[0].assessmentLabel, "CA 2");
+  assert.equal(visible[0].assessmentLabel, "Normal session");
   const me = (await u.student.get("/me")).data;
   assert.ok(me.notifications.some((n) => n.title === "New result published"));
   const log = await f.db.collection("auditLogs").findOne({ action: "MARK_PUBLISHED", resourceId: ids[0] });
@@ -98,6 +100,7 @@ test("teachers manage only their assigned courses (FR6)", async (t) => {
 test("a returned list comes back to the teacher with a single-use authorisation (Appendix A2)", async (t) => {
   const f = await fixture(t);
   const u = await f.users();
+  await f.db.collection("marks").deleteMany({ courseId: COURSE, assessmentId: CA2 });
   const sheet = (await u.teacher.get(`/marks/sheet?courseId=${COURSE}&assessmentId=${CA2}`)).data;
   const scores = sheet.rows.map((r) => ({ studentId: r.student.id, score: 12 }));
   await u.teacher.post("/marks", { courseId: COURSE, assessmentId: CA2, scores });
@@ -121,11 +124,20 @@ test("correction authorisations are scoped, expire after 24 h and are consumed b
   const m = await f.db.collection("marks").findOne({ studentId: "amina", assessmentId: CA1 });
   expectStatus(assert, await u.teacher.patch(`/marks/${m._id}`, { score: 19, reason: "Rechecked script", version: m.version }), 403);
   expectStatus(assert, await u.teacher.post(`/marks/${m._id}/modification-requests`, { reason: "Rechecked script" }), 200);
+  const adminEmail = await f.db.collection("mailOutbox").findOne({
+    to: "admin@saintjeaningenieur.org",
+    subject: /Teacher mark-correction request/,
+  });
+  assert.match(adminEmail.body, /Rechecked script/);
+  assert.match(adminEmail.body, /ISJ24-LP-0142/);
   expectStatus(assert, await u.teacher.post(`/marks/${m._id}/modification-requests`, { reason: "Twice" }), 409);
   const [request] = (await u.admin.get("/modification-authorisations")).data;
   assert.equal(request.mark.student.matricule, "ISJ24-LP-0142");
   expectStatus(assert, await u.officer.patch(`/modification-authorisations/${request.id}`, { decision: "GRANTED" }), 403);
-  expectStatus(assert, await u.admin.patch(`/modification-authorisations/${request.id}`, { decision: "GRANTED" }), 200);
+  expectStatus(assert, await u.admin.patch(`/modification-authorisations/${request.id}`, { decision: "GRANTED" }), 422);
+  expectStatus(assert, await u.admin.patch(`/modification-authorisations/${request.id}`, { decision: "GRANTED", decisionReason: "The submitted script confirms the entry error." }), 200);
+  const teacherDecisionMail = await f.db.collection("mailOutbox").findOne({ to: "paul.meka@saintjeaningenieur.org", subject: "Mark-correction request approved" });
+  assert.match(teacherDecisionMail.body, /submitted script confirms the entry error/);
   expectStatus(assert, await u.teacher.patch(`/marks/${m._id}`, { score: 19, reason: "Rechecked script", version: m.version }), 200);
   const saved = await f.db.collection("marks").findOne({ _id: m._id });
   assert.equal(saved.status, "DRAFT");
@@ -140,7 +152,7 @@ test("correction authorisations are scoped, expire after 24 h and are consumed b
   // A second grant expires after 24 hours.
   expectStatus(assert, await u.teacher.post(`/marks/${m._id}/modification-requests`, { reason: "Another verified correction" }), 200);
   const second = (await u.admin.get("/modification-authorisations")).data.find((r) => r.decision === "PENDING");
-  await u.admin.patch(`/modification-authorisations/${second.id}`, { decision: "GRANTED" });
+  await u.admin.patch(`/modification-authorisations/${second.id}`, { decision: "GRANTED", decisionReason: "The calculation was verified." });
   f.advance(86_400_001);
   const teacher = f.as((await f.login("teacher")).accessToken);
   expectStatus(assert, await teacher.patch(`/marks/${m._id}`, { score: 18, reason: "Expired", version: saved.version }), 403);
@@ -148,15 +160,44 @@ test("correction authorisations are scoped, expire after 24 h and are consumed b
   expectStatus(assert, await teacher.post(`/marks/${m._id}/modification-requests`, { reason: "Third" }), 200);
   const third = (await f.as((await f.login("admin")).accessToken).get("/modification-authorisations")).data.find((r) => r.decision === "PENDING");
   const admin = f.as((await f.login("admin")).accessToken);
-  expectStatus(assert, await admin.patch(`/modification-authorisations/${third.id}`, { decision: "DENIED" }), 200);
+  expectStatus(assert, await admin.patch(`/modification-authorisations/${third.id}`, { decision: "DENIED", decisionReason: "The submitted record matches the approved script." }), 200);
+  const denialMail = await f.db.collection("mailOutbox").findOne({ to: "paul.meka@saintjeaningenieur.org", subject: "Mark-correction request denied" });
+  assert.match(denialMail.body, /matches the approved script/);
   expectStatus(assert, await teacher.patch(`/marks/${m._id}`, { score: 18, reason: "Denied", version: saved.version }), 403);
+});
+
+test("mark-correction requests are visible only to administrators assigned to the course programme", async (t) => {
+  const f = await fixture(t);
+  const u = await f.users();
+  const mark = await f.db.collection("marks").findOne({ studentId: "amina", assessmentId: CA1 });
+  const otherProgram = expectStatus(
+    assert,
+    await u.admin.post("/programs", { code: "LP-OTHER", name: "Other Programme", durationYears: 3, intakes: ["2026–2027"] }),
+    200,
+  );
+  await f.db.collection("users").updateOne({ _id: "admin" }, { $set: { managedProgramIds: [otherProgram.id] } });
+  const noManager = await u.teacher.post(`/marks/${mark._id}/modification-requests`, { reason: "Verified recheck" });
+  assert.equal(noManager.status, 409);
+  assert.equal(noManager.data.error.code, "NO_PROGRAM_ADMINISTRATOR");
+
+  await f.db.collection("users").updateOne({ _id: "admin" }, { $set: { managedProgramIds: ["*"] } });
+  expectStatus(assert, await u.teacher.post(`/marks/${mark._id}/modification-requests`, { reason: "Verified recheck" }), 200);
+  await f.db.collection("users").updateOne({ _id: "admin" }, { $set: { managedProgramIds: [otherProgram.id] } });
+  const scopedAdmin = f.as((await f.login("admin")).accessToken);
+  assert.deepEqual((await scopedAdmin.get("/modification-authorisations")).data, []);
+  const request = await f.db.collection("markModificationAuthorisations").findOne({ markId: mark._id, decision: "PENDING" });
+  expectStatus(
+    assert,
+    await scopedAdmin.patch(`/modification-authorisations/${request._id}`, { decision: "DENIED", decisionReason: "Outside scope" }),
+    403,
+  );
 });
 
 test("finals use approved weights; batch positions are private and invalidated by corrections (FR11, FR13)", async (t) => {
   const f = await fixture(t);
   const u = await f.users();
   expectStatus(assert, await u.officer.post("/results/compute", { semesterId: S1, weights: { "CA 1": 50, "CA 2": 0, "Normal session": 40 } }), 422);
-  expectStatus(assert, await u.officer.post("/results/compute", { semesterId: S1, weights: { "CA 1": 30, "CA 2": 0, "Normal session": 70 } }), 200);
+  expectStatus(assert, await u.officer.post("/results/compute", { semesterId: S1 }), 200);
   assert.equal((await u.student.get(`/students/me/results?semester=${S1}`)).data.finals.length, 0);
   expectStatus(assert, await u.officer.post("/results/publish", { semesterId: S1 }), 409);
   expectStatus(assert, await u.officer.post("/rankings/compute", { semesterId: S1, batchId: BATCH }), 422);
@@ -177,7 +218,7 @@ test("finals use approved weights; batch positions are private and invalidated b
   assert.equal(pdf.headers.get("content-type"), "application/pdf");
   assert.equal(pdf.data.subarray(0, 4).toString(), "%PDF");
   // A correction after publication invalidates the final mark and every position of the batch.
-  const mark = (await u.student.get(`/students/me/results?semester=${S1}`)).data.marks.find((m) => m.assessmentLabel === "CA 1");
+  const mark = (await u.student.get(`/students/me/results?semester=${S1}`)).data.marks.find((m) => m.assessmentLabel === "Medians");
   expectStatus(assert, await u.officer.patch(`/marks/${mark.id}`, { score: 11, reason: "Verified correction", version: mark.version }), 200);
   assert.equal((await f.db.collection("marks").findOne({ _id: mark.id })).status, "VALIDATED");
   const after = (await u.student.get(`/students/me/results?semester=${S1}`)).data;
@@ -189,14 +230,30 @@ test("finals use approved weights; batch positions are private and invalidated b
 test("required unpublished marks block the final calculation", async (t) => {
   const f = await fixture(t);
   const u = await f.users();
-  const r = await u.officer.post("/results/compute", { semesterId: S1, weights: { "CA 1": 30, "CA 2": 20, "Normal session": 50 } });
+  await f.db.collection("marks").deleteMany({ courseId: COURSE, assessmentId: CA2 });
+  const r = await u.officer.post("/results/compute", { semesterId: S1 });
   assert.equal(r.status, 422);
   assert.equal(r.data.error.code, "MISSING_MARK");
   await enterAndPublishCa2(f, u, COURSE);
-  const still = await u.officer.post("/results/compute", { semesterId: S1, weights: { "CA 1": 30, "CA 2": 20, "Normal session": 50 } });
-  assert.equal(still.status, 422);
-  assert.doesNotMatch(still.data.error.message, /INP3286/);
-  assert.equal(await f.db.collection("finalResults").countDocuments({ semesterId: S1 }), 0);
+  const still = await u.officer.post("/results/compute", { semesterId: S1 });
+  assert.equal(still.status, 200);
+  assert.ok(await f.db.collection("finalResults").countDocuments({ semesterId: S1 }));
+});
+
+test("an unapproved assessment plan blocks final calculation at every level", async (t) => {
+  const f = await fixture(t);
+  const u = await f.users();
+  const levelTwoCourse = await f.db.collection("courses").findOne({ semesterId: S1, level: 2 });
+  assert.ok(levelTwoCourse);
+  const assessment = await f.db.collection("assessments").findOne({ courseId: levelTwoCourse._id });
+  assert.ok(assessment);
+  await f.db.collection("assessments").updateOne(
+    { _id: assessment._id },
+    { $unset: { method: "", procedure: "" } },
+  );
+  const result = await u.officer.post("/results/compute", { semesterId: S1 });
+  assert.equal(result.status, 422);
+  assert.equal(result.data.error.code, "ASSESSMENT_PLAN_NOT_APPROVED");
 });
 
 test("tied final averages share competition positions 1, 1, 3, 4", async (t) => {
@@ -222,7 +279,7 @@ test("adding a batch member through the official import invalidates published po
   await u.officer.post("/rankings/compute", { semesterId: S1, batchId: BATCH });
   await u.officer.post("/rankings/publish", { semesterId: S1, batchId: BATCH });
   assert.equal((await u.student.get(`/students/me/position?semester=${S1}`)).data.length, 1);
-  const record = { name: "New Test Student", matricule: "ISJ24-LP-0199", email: "new.student@saintjeaningenieur.org", batch: "LP-ADDE-2024", programme: "LP-ADDE", courseIds: ["INP3286"] };
+  const record = { name: "New Test Student", matricule: "2425L199", email: "new.student@saintjeaningenieur.org", batch: "LP-ADDE-2024", programme: "LP-ADDE", courseIds: ["INP3286"] };
   expectStatus(assert, await u.officer.post("/students/import", { records: [record] }), 403);
   // One bad record rolls back the whole import.
   expectStatus(assert, await u.admin.post("/students/import", { records: [record, { ...record, matricule: "X1", email: "bad@gmail.com" }] }), 422);
@@ -230,7 +287,7 @@ test("adding a batch member through the official import invalidates published po
   expectStatus(assert, await u.admin.post("/students/import", { records: [record] }), 200);
   expectStatus(assert, await u.admin.post("/students/import", { records: [record] }), 409);
   assert.equal((await u.student.get(`/students/me/position?semester=${S1}`)).data.length, 0);
-  const created = await f.db.collection("students").findOne({ matricule: "ISJ24-LP-0199" });
+  const created = await f.db.collection("students").findOne({ matricule: "2425L199" });
   assert.deepEqual(created.courseIds, [COURSE]);
 });
 
@@ -266,7 +323,10 @@ test("academic years, semesters and courses are managed by the Administrator onl
   assert.equal(course.coefficient, 4);
   assert.deepEqual(course.teachingUnit, { id: LP313, code: "LP313", title: "Design, Development and Security", credits: 7 });
   const listed = (await u.admin.get("/courses")).data.find((c) => c.id === course.id);
-  assert.equal(listed.assessments.reduce((s, a) => s + a.weight, 0), 100);
+  assert.deepEqual(listed.assessments.map(({ label, type, weight }) => [label, type, weight]), [
+    ["Medians", "MEDIAN", 0],
+    ["Normal session", "NORMAL_SESSION", 0],
+  ]);
   // Opening 2027–2028: cohort 2025 reaches L3 (S5 + S6 = 11 + 8 = 19 courses); cohort 2024 has graduated.
   expectStatus(assert, await u.officer.post(`/programs/${SEED_IDS.program}/offerings`, { yearId: year.id }), 403);
   const opened = expectStatus(assert, await u.admin.post(`/programs/${SEED_IDS.program}/offerings`, { yearId: year.id }), 200);
@@ -279,7 +339,7 @@ test("academic years, semesters and courses are managed by the Administrator onl
   assert.ok(!(await f.db.collection("students").findOne({ _id: "amina" })).courseIds.includes("INP3286-2027"));
   expectStatus(assert, await u.admin.patch(`/courses/${course.id}`, { teacherIds: ["officer"] }), 422);
   expectStatus(assert, await u.admin.patch(`/courses/${course.id}`, { teacherIds: ["teacher"] }), 200);
-  expectStatus(assert, await u.admin.patch(`/courses/${course.id}/assessments`, { weights: { "CA 1": 40, "CA 2": 10, "Normal session": 40 } }), 422);
+  expectStatus(assert, await u.admin.patch(`/courses/${course.id}/assessments`, { weights: { "CA 1": 40, "CA 2": 10, "Normal session": 40 } }), 404);
   expectStatus(assert, await u.admin.patch(`/semesters/${semesters[0].id}/current`, {}), 200);
   const overview = (await u.student.get("/academic")).data;
   assert.equal(overview.current.semesterId, semesters[0].id);

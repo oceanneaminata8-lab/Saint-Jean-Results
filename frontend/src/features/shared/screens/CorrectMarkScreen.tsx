@@ -21,11 +21,11 @@ export function CorrectMarkScreen({ navigation, route }: ScreenProps<"CorrectMar
   useEffect(() => {
     setScore(mark?.score == null ? "" : String(mark.score));
   }, [mark?.id, mark?.version]);
-  const { busy, notice, setNotice, run } = useAction();
+  const { busy, notice, noticeTone, setNotice, run } = useAction();
   const mustRequest = mark ? needsAuthorisation(mark, me.user.role, row!.authorised) : false;
 
   return (
-    <Screen loading={sheet.loading && !sheet.data} error={sheet.error} onRefresh={sheet.reload} notice={notice} onDismissNotice={() => setNotice("")}>
+    <Screen loading={sheet.loading && !sheet.data} error={sheet.error} onRefresh={sheet.reload} notice={notice} noticeTone={noticeTone} onDismissNotice={() => setNotice("")}>
       {mark && row ? (
         <>
           <Hero

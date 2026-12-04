@@ -11,26 +11,59 @@ const BATCH = SEED_IDS.batch;
 test("student emails must be firstname.lastname@saintjeaningenieur.org", async (t) => {
   const f = await fixture(t);
   const u = await f.users();
-  const base = { matricule: "ISJ25-LP-0299", intake: "2025–2026" };
+  const base = { matricule: "2526L001", intake: "2025–2026" };
   for (const email of ["new.student@institutsaintjean.org", "newstudent@saintjeaningenieur.org", "new.student2@saintjeaningenieur.org", "n.s.x@saintjeaningenieur.org"])
     expectStatus(assert, await u.admin.post("/students/import", { records: [{ ...base, name: "New Student", email }] }), 422);
+  expectStatus(
+    assert,
+    await u.admin.post("/students/import", { records: [{ ...base, matricule: "2425L001", name: "Wrong Intake", email: "wrong.intake@saintjeaningenieur.org" }] }),
+    422,
+  );
+  expectStatus(
+    assert,
+    await u.admin.post("/students/import", { records: [{ ...base, matricule: "ISJ25-LP-0299", name: "Legacy Format", email: "legacy.format@saintjeaningenieur.org" }] }),
+    422,
+  );
   // Derived from the names (accents and spaces handled) when the email is omitted.
   expectStatus(assert, await u.admin.post("/students/import", { records: [{ ...base, firstName: "Jean Paul", lastName: "Mbarga Ékotto" }] }), 200);
-  const created = await f.db.collection("students").findOne({ matricule: "ISJ25-LP-0299" });
+  const created = await f.db.collection("students").findOne({ matricule: "2526L001" });
   assert.equal(created.email, "jean-paul.mbarga-ekotto@saintjeaningenieur.org");
   assert.equal(created.name, "Jean Paul Mbarga Ékotto");
   assert.equal(created.joinedYearId, SEED_IDS.year);
   // Visible to the administration immediately, ready to register.
-  const listed = (await u.admin.get("/students")).data.find((s) => s.matricule === "ISJ25-LP-0299");
+  const listed = (await u.admin.get("/students")).data.find((s) => s.matricule === "2526L001");
   assert.equal(listed.accountStatus, "NOT_REGISTERED");
   assert.ok(listed.courseIds.length > 0);
-  const ch = expectStatus(assert, await f.call("POST", "/auth/register", { body: { email: created.email, matricule: "ISJ25-LP-0299" } }), 200);
+  expectStatus(
+    assert,
+    await f.call("POST", "/auth/register", { body: { email: created.email, matricule: "2526L001", batchYear: "2024-2025" } }),
+    422,
+  );
+  const ch = expectStatus(
+    assert,
+    await f.call("POST", "/auth/register", { body: { email: created.email, matricule: "2526L001", batchYear: "2025-2026" } }),
+    200,
+  );
   assert.match(ch.developmentCode, /^\d{6}$/);
-  expectStatus(assert, await f.call("POST", "/auth/register", { body: { email: "JeanPaul@saintjeaningenieur.org", matricule: "ISJ25-LP-0299" } }), 422);
+  expectStatus(assert, await f.call("POST", "/auth/register", { body: { email: "JeanPaul@saintjeaningenieur.org", matricule: "2526L001", batchYear: "2025-2026" } }), 422);
   // The database refuses a malformed student email even if the application were bypassed.
   await assert.rejects(() => f.db.collection("students").updateOne({ _id: "amina" }, { $set: { email: "amina@gmail.com" } }), /validation/i);
   // Staff keep any address of the institution.
   expectStatus(assert, await u.admin.post("/staff/invite", { name: "Exam Office", email: "exams@saintjeaningenieur.org", role: "RESULTS_OFFICER" }), 200);
+});
+
+test("profile photos are private to the owner and visible to account administrators", async (t) => {
+  const f = await fixture(t);
+  const u = await f.users();
+  const photo = "data:image/png;base64,YQ==";
+  expectStatus(assert, await u.student.patch("/me/profile-picture", { profilePicture: photo }), 200);
+  assert.equal((await u.student.get("/me")).data.user.profilePicture, photo);
+  assert.equal((await u.admin.get("/students")).data.find((student) => student.id === "amina").profilePicture, photo);
+  expectStatus(assert, await u.teacher.patch("/me/profile-picture", { profilePicture: photo }), 200);
+  assert.equal((await u.admin.get("/users?role=TEACHER")).data.find((user) => user.id === "teacher").profilePicture, photo);
+  expectStatus(assert, await u.student.patch("/me/profile-picture", { profilePicture: "https://example.com/photo.png" }), 422);
+  expectStatus(assert, await u.student.patch("/me/profile-picture", { profilePicture: null }), 200);
+  assert.equal((await u.admin.get("/students")).data.find((student) => student.id === "amina").profilePicture, null);
 });
 
 test("the Course Administrator manages a dynamic curriculum and course offerings", async (t) => {
@@ -54,6 +87,11 @@ test("the Course Administrator manages a dynamic curriculum and course offerings
   assert.equal(opened.id, "INP3296-2026");
   assert.equal(opened.enrolled, 4);
   assert.deepEqual(opened.batchIds, [BATCH]);
+  const openedAssessments = (await ca.get(`/courses?batchId=${BATCH}`)).data.find((course) => course.id === opened.id).assessments;
+  assert.deepEqual(openedAssessments.map(({ label, type, weight, method }) => [label, type, weight, method]), [
+    ["Medians", "MEDIAN", 0, undefined],
+    ["Normal session", "NORMAL_SESSION", 0, undefined],
+  ]);
   assert.ok((await f.db.collection("students").findOne({ _id: "amina" })).courseIds.includes("INP3296-2026"));
   assert.ok(!(await f.db.collection("students").findOne({ _id: "brice" })).courseIds.includes("INP3296-2026"));
   expectStatus(assert, await ca.patch("/courses/INP3296-2026", { batchIds: [] }), 200);
@@ -108,7 +146,7 @@ test("administrators can be restricted to assigned programmes", async (t) => {
     assert,
     await u.admin.post("/students/import", {
       records: [{
-        matricule: "ISJ26-SEC-0001",
+        matricule: "2627L001",
         name: "New Programme Student",
         email: "new.student@saintjeaningenieur.org",
         programme: second.code,
@@ -118,7 +156,7 @@ test("administrators can be restricted to assigned programmes", async (t) => {
     200,
   );
   assert.equal(created.imported, 1);
-  const foreign = await f.db.collection("students").findOne({ matricule: "ISJ26-SEC-0001" });
+  const foreign = await f.db.collection("students").findOne({ matricule: "2627L001" });
   await f.db.collection("users").updateOne({ _id: "admin" }, { $set: { managedProgramIds: [SEED_IDS.program] } });
 
   const scopedAdmin = await f.users();
@@ -130,7 +168,7 @@ test("administrators can be restricted to assigned programmes", async (t) => {
     assert,
     await scopedAdmin.admin.post("/students/import", {
       records: [{
-        matricule: "ISJ26-SEC-0002",
+        matricule: "2627L002",
         name: "Out of Scope",
         email: "out.scope@saintjeaningenieur.org",
         programme: second.code,
@@ -263,12 +301,107 @@ test("changing a coefficient, weights or credits makes published results and att
   await republish();
   expectStatus(assert, await u.courseAdmin.patch(`/courses/${course._id}`, { coefficient: course.coefficient + 1, teacherIds: ["teacher"] }), 200);
   assert.equal(await final(), "PUBLISHED");
-  // Assessment weights.
+  // Teachers propose methods and weights; the Course Administrator approval activates them.
   const assessments = await f.db.collection("assessments").find({ courseId: course._id }).toArray();
-  const weights = Object.fromEntries(assessments.map((a) => [a.label, a.type === "NORMAL_SESSION" ? 60 : 0]));
-  weights[assessments.find((a) => a.type === "CA").label] = 40;
-  expectStatus(assert, await u.courseAdmin.patch(`/courses/${course._id}/assessments`, { weights }), 200);
+  const plan = assessments.map((assessment) => ({
+    assessmentId: assessment._id,
+    method: assessment.type === "NORMAL_SESSION" ? "Final examination" : "In-class assessment",
+    procedure: "Students complete the assessment individually under supervised conditions.",
+    weight: assessment.type === "NORMAL_SESSION" ? 60 : assessment.order === 0 ? 40 : 0,
+  }));
+  expectStatus(assert, await u.teacher.post(`/courses/${course._id}/assessment-proposal`, { assessments: plan }), 200);
+  assert.equal(await final(), "PUBLISHED");
+  expectStatus(assert, await u.courseAdmin.patch(`/courses/${course._id}/assessment-proposal`, { action: "APPROVE" }), 200);
   assert.equal(await final(), "DRAFT");
+  const approved = await f.db.collection("assessments").find({ courseId: course._id }).toArray();
+  assert.equal(approved.find((assessment) => assessment.type === "CA").weight, 40);
+  assert.equal(approved.find((assessment) => assessment.type === "NORMAL_SESSION").method, "Final examination");
+  const approvalAudit = await f.db.collection("auditLogs").findOne({ action: "ASSESSMENT_PLAN_APPROVED", resourceId: course._id });
+  assert.ok(approvalAudit);
+  assert.ok(approvalAudit.newValue.assessments.every((assessment) => assessment.status === "APPROVED" && assessment.reviewedAt));
+});
+
+test("legacy Level 3 CA records and marks are preserved when an assessment plan is approved", async (t) => {
+  const f = await fixture(t);
+  const u = await f.users();
+  const courseId = "INP3286-2026";
+  const course = await f.db.collection("courses").findOne({ _id: courseId });
+  assert.equal(course.level, 3);
+  const slots = await f.db.collection("assessments").find({ courseId }).toArray();
+  const medians = slots.find((assessment) => assessment.type === "MEDIAN");
+  const normal = slots.find((assessment) => assessment.type === "NORMAL_SESSION");
+  assert.ok(medians && normal);
+  const originalMarkIds = (await f.db.collection("marks").distinct("_id", { courseId })).sort();
+  await f.db.collection("assessments").updateOne(
+    { _id: medians._id },
+    { $set: { type: "CA", label: "CA 1", weight: 30 } },
+  );
+  await f.db.collection("assessments").updateOne({ _id: normal._id }, { $set: { order: 2, weight: 70 } });
+  await f.db.collection("assessments").insertOne({
+    _id: `${courseId}:legacy-ca2`,
+    courseId,
+    order: 1,
+    label: "CA 2",
+    type: "CA",
+    weight: 0,
+  });
+  const legacySlots = await f.db.collection("assessments").find({ courseId }).toArray();
+  const proposal = legacySlots.map((assessment) => ({
+    assessmentId: assessment._id,
+    method: assessment.type === "NORMAL_SESSION" ? "Final examination" : "In-class assessment",
+    procedure: "Students complete the assessment individually under supervised conditions.",
+    weight: assessment.type === "NORMAL_SESSION" ? 70 : assessment.label === "CA 1" ? 30 : 0,
+  }));
+  expectStatus(assert, await u.teacher.post(`/courses/${courseId}/assessment-proposal`, { assessments: proposal }), 200);
+  expectStatus(assert, await u.courseAdmin.patch(`/courses/${courseId}/assessment-proposal`, { action: "APPROVE" }), 200);
+  const approvedSlots = await f.db.collection("assessments").find({ courseId }).toArray();
+  assert.deepEqual(
+    approvedSlots.filter((assessment) => assessment.type === "CA").map((assessment) => assessment.label).sort(),
+    ["CA 1", "CA 2"],
+  );
+  assert.deepEqual((await f.db.collection("marks").distinct("_id", { courseId })).sort(), originalMarkIds);
+});
+
+test("administrators can configure class language and maintain unregistered student identity records", async (t) => {
+  const f = await fixture(t);
+  const u = await f.users();
+  const P = SEED_IDS.program;
+
+  expectStatus(assert, await u.admin.patch(`/programs/${P}/language`, { language: "ANGLOPHONE" }), 200);
+  assert.equal((await u.admin.get("/academic")).data.programs.find((program) => program.id === P).language, "ANGLOPHONE");
+  expectStatus(assert, await u.courseAdmin.patch(`/programs/${P}/language`, { language: "FRANCOPHONE" }), 403);
+  expectStatus(assert, await u.admin.patch(`/programs/${P}/language`, { language: "UNSUPPORTED" }), 422);
+
+  expectStatus(
+    assert,
+    await u.admin.post("/students/import", {
+      records: [{
+        matricule: "2526L001",
+        firstName: "New",
+        lastName: "Student",
+        email: "new.student@saintjeaningenieur.org",
+        programme: "LP-ADDE",
+        intake: "2025–2026",
+      }],
+    }),
+    200,
+  );
+  const created = (await u.admin.get("/students")).data.find((student) => student.matricule === "2526L001");
+  assert.ok(created);
+  expectStatus(
+    assert,
+    await u.admin.patch(`/students/${created.id}`, {
+      matricule: "2526L002",
+      email: "updated.student@saintjeaningenieur.org",
+    }),
+    200,
+  );
+  const updated = (await u.admin.get("/students")).data.find((student) => student.id === created.id);
+  assert.equal(updated.matricule, "2526L002");
+  assert.equal(updated.email, "updated.student@saintjeaningenieur.org");
+  expectStatus(assert, await u.admin.patch(`/students/${created.id}`, { matricule: "2425L002" }), 422);
+  expectStatus(assert, await u.admin.patch(`/students/${created.id}`, { email: "not-an-email" }), 422);
+  expectStatus(assert, await u.admin.patch("/students/amina", { email: "changed.student@saintjeaningenieur.org" }), 409);
 });
 
 test("teaching-unit credits follow current offerings; course codes are unique across programmes", async (t) => {

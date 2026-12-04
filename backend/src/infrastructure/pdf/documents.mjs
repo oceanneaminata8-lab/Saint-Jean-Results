@@ -79,7 +79,7 @@ export function writeAttestation(res, attestation) {
   pdf.fontSize(10).fillColor(MUTED).text(`Reference ${attestation.reference}`, { align: "center" });
   pdf.moveDown(1.5).fontSize(11).fillColor("#1E2A3A");
   pdf.text(
-    `The undersigned certifies that ${a.name}, matricule ${a.matricule}, student of the ${a.degree} — ${a.programme}, ` +
+    `The undersigned certifies that ${a.name}, matricule ${a.matricule}, student of the ${a.degree}, ${a.programme}, ` +
       `cohort ${a.cohort}, enrolled in level L${a.level} for the academic year ${a.yearLabel}, obtained at the end of ` +
       `${a.semesterName} (curriculum semester S${a.curriculumSemester}) the following official result:`,
     { align: "justify", lineGap: 3 },
@@ -96,7 +96,7 @@ export function writeAttestation(res, attestation) {
     pdf.text(attestation.signedByName, 330);
     pdf.moveDown(0.3).fontSize(8).fillColor(MUTED).text(`Electronically signed · signature ${attestation.signature.slice(0, 16)}…`, 330);
   } else {
-    pdf.fontSize(12).fillColor("#B3261E").text("NOT SIGNED — draft for the administration", { align: "center" });
+    pdf.fontSize(12).fillColor("#B3261E").text("NOT SIGNED: draft for the administration", { align: "center" });
   }
   pdf.moveDown(3).fontSize(8).fillColor("#7C8DA8").text(`Verify this document: GET /api/attestations/verify/${attestation.reference}`, 42);
   pdf.end();

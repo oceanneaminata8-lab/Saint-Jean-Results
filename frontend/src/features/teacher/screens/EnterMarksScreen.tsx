@@ -31,7 +31,7 @@ export function EnterMarksScreen({ navigation, route }: ScreenProps<"EnterMarks"
     setDrafts(Object.fromEntries(rows.map((r) => [r.student.id, r.mark?.score == null ? "" : String(r.mark.score)])));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [versionKey]);
-  const { busy, notice, setNotice, run } = useAction();
+  const { busy, notice, noticeTone, setNotice, run } = useAction();
 
   const changes = () =>
     rows.flatMap((r) => {
@@ -61,6 +61,7 @@ export function EnterMarksScreen({ navigation, route }: ScreenProps<"EnterMarks"
       error={course.error || sheet.error}
       onRefresh={sheet.reload}
       notice={notice}
+      noticeTone={noticeTone}
       onDismissNotice={() => setNotice("")}
     >
       {course.data && (
@@ -92,8 +93,6 @@ export function EnterMarksScreen({ navigation, route }: ScreenProps<"EnterMarks"
                 keyboardType="decimal-pad"
                 value={drafts[r.student.id] ?? ""}
                 onChangeText={(v) => setDrafts({ ...drafts, [r.student.id]: v })}
-                placeholder="—"
-                placeholderTextColor={colors.muted}
                 style={styles.input}
               />
             ) : (
@@ -101,6 +100,7 @@ export function EnterMarksScreen({ navigation, route }: ScreenProps<"EnterMarks"
                 accessibilityRole="button"
                 accessibilityLabel={`Correct mark of ${r.student.name}`}
                 onPress={() => navigation.navigate("CorrectMark", { courseId, assessmentId, markId: r.mark!.id })}
+                style={({ pressed }) => pressed && ui.pressFeedback}
               >
                 <Text style={ui.value}>
                   {r.mark?.score} / {max} ✎

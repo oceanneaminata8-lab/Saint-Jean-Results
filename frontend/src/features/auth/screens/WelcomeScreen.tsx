@@ -19,6 +19,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
 import { GradientButton, glass, type IconName } from "../../../ui/auth/AuthKit";
 import { GlassButton } from "../../../ui/auth/AuthLayout";
+import { APP_NAME } from "../../../ui/theme";
 import { Annotation, Appear, Float, GlassChip, GlassStack, PhoneMock, Ribbon } from "../landing/LandingArt";
 import type { ScreenProps } from "../../../app/navigation/types";
 
@@ -31,7 +32,7 @@ const STATS: [string, string][] = [
 ];
 
 const FEATURES: { icon: IconName; title: string; text: string }[] = [
-  { icon: "document-text-outline", title: "Published marks", text: "CA and normal session marks the moment they are made official." },
+  { icon: "document-text-outline", title: "Published marks", text: "CA, Medians and normal-session marks once they are official." },
   { icon: "sparkles-outline", title: "Live averages", text: "Teaching-unit averages and credits earned, calculated for you." },
   { icon: "bar-chart-outline", title: "Rank & attestations", text: "Your private class position and signed attestation of rank." },
   { icon: "school-outline", title: "Your programme", text: "All six semesters with units, coefficients and hours." },
@@ -81,17 +82,17 @@ export function WelcomeScreen({ navigation }: ScreenProps<"Welcome">) {
           <View style={{ width: content, alignSelf: "center" }}>
             {/* ── Top bar ─────────────────────────────────────────── */}
             <View style={s.topBar}>
-              <View style={s.brand} accessibilityRole="header" accessibilityLabel="Saint Jean Ingénieur Results">
+              <View style={s.brand} accessibilityRole="header" accessibilityLabel={APP_NAME}>
                 <Image source={require("../../../../assets/saint-jean-logo.png")} resizeMode="contain" style={{ width: compact ? 84 : 98, height: compact ? 40 : 47 }} />
                 <View style={s.brandDivider} />
                 <Text style={s.brandLabel}>RESULTS</Text>
               </View>
               <View style={{ flexDirection: "row", gap: 10, alignItems: "center" }}>
-                <Pressable accessibilityRole="button" onPress={signIn} style={({ pressed }) => [s.pill, pressed && { opacity: 0.8 }]}>
+                <Pressable accessibilityRole="button" onPress={signIn} style={({ pressed }) => [s.pill, pressed && s.pillPressed]}>
                   <Text style={s.pillText}>Sign in</Text>
                 </Pressable>
                 {wide && (
-                  <Pressable accessibilityRole="button" onPress={register} style={({ pressed }) => [s.pillBlue, pressed && { opacity: 0.85 }]}>
+                  <Pressable accessibilityRole="button" onPress={register} style={({ pressed }) => [s.pillBlue, pressed && s.pillPressed]}>
                     <Text style={[s.pillText, { color: "white" }]}>Get started</Text>
                     <Ionicons name="arrow-forward" size={16} color="white" />
                   </Pressable>
@@ -127,7 +128,7 @@ export function WelcomeScreen({ navigation }: ScreenProps<"Welcome">) {
                       </View>
                     ))}
                   </View>
-                  <Text style={s.trustText}>Official records only · cohorts admitted in 2024–2025 and 2025–2026</Text>
+                  <Text style={s.trustText}>Official programme records · secure student access</Text>
                 </View>
               </Appear>
 
@@ -135,7 +136,7 @@ export function WelcomeScreen({ navigation }: ScreenProps<"Welcome">) {
                 <GlassStack size={wide ? 380 : Math.min(320, content)} />
                 <Annotation text="Your marks, live" style={{ position: "absolute", left: wide ? 0 : 4, top: wide ? 40 : 6 }} />
                 <Float distance={6} duration={3000} delay={400} style={{ position: "absolute", right: wide ? 10 : 0, bottom: wide ? 30 : 6 }}>
-                  <GlassChip icon="trophy-outline" title="Rank 3 / 42" text="Semester 4 · published" color="#5B5BD6" />
+                  <GlassChip icon="trophy-outline" title="Your results" text="Marks · averages · rank" color="#5B5BD6" />
                 </Float>
               </Appear>
             </View>
@@ -161,7 +162,7 @@ export function WelcomeScreen({ navigation }: ScreenProps<"Welcome">) {
                 <SectionLabel index="01" label="OUR APPROACH" />
                 <Text style={[s.h2, { fontSize: h2 * 0.85, lineHeight: h2 * 0.98 }]}>A smarter way to follow your studies</Text>
                 <Text style={s.body}>Everything you need to turn effort into official, verified results.</Text>
-                <Pressable onPress={signIn} accessibilityRole="link" style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+                <Pressable onPress={signIn} accessibilityRole="link" style={({ pressed }) => [s.linkTouch, pressed && s.linkPressed]}>
                   <Text style={s.link}>Explore my results</Text>
                   <Ionicons name="arrow-forward" size={16} color={glass.link} />
                 </Pressable>
@@ -185,7 +186,7 @@ export function WelcomeScreen({ navigation }: ScreenProps<"Welcome">) {
                       </View>
                       <Text style={s.featureTitle}>{f.title}</Text>
                       <Text style={s.featureText}>{f.text}</Text>
-                      <Pressable onPress={signIn} accessibilityRole="link" style={{ flexDirection: "row", alignItems: "center", gap: 6, marginTop: "auto" }}>
+                      <Pressable onPress={signIn} accessibilityRole="link" style={({ pressed }) => [s.linkTouch, { marginTop: "auto" }, pressed && s.linkPressed]}>
                         <Text style={s.featureLink}>Sign in to view</Text>
                         <Ionicons name="arrow-forward" size={14} color={glass.link} />
                       </Pressable>
@@ -199,10 +200,10 @@ export function WelcomeScreen({ navigation }: ScreenProps<"Welcome">) {
                     ))}
                   </View>
                   <View style={{ flexDirection: "row", gap: 8 }}>
-                    <Pressable accessibilityLabel="Previous feature" onPress={() => go(slide - 1)} style={s.arrow}>
+                    <Pressable accessibilityRole="button" accessibilityLabel="Previous feature" onPress={() => go(slide - 1)} style={({ pressed }) => [s.arrow, pressed && s.arrowPressed]}>
                       <Ionicons name="chevron-back" size={18} color={glass.ink} />
                     </Pressable>
-                    <Pressable accessibilityLabel="Next feature" onPress={() => go(slide + 1)} style={s.arrow}>
+                    <Pressable accessibilityRole="button" accessibilityLabel="Next feature" onPress={() => go(slide + 1)} style={({ pressed }) => [s.arrow, pressed && s.arrowPressed]}>
                       <Ionicons name="chevron-forward" size={18} color={glass.ink} />
                     </Pressable>
                   </View>
@@ -242,13 +243,13 @@ export function WelcomeScreen({ navigation }: ScreenProps<"Welcome">) {
                   <PhoneMock width={wide ? 250 : 220} />
                 </Float>
                 <Float distance={7} duration={3000} delay={500} style={{ position: "absolute", left: wide ? 10 : -6, top: wide ? 70 : 6 }}>
-                  <GlassChip icon="checkmark" title="Published" text="INP3286 · just now" />
+                  <GlassChip icon="checkmark" title="Published results" text="Available when released" />
                 </Float>
                 <Float distance={6} duration={3400} delay={900} style={{ position: "absolute", right: wide ? 10 : -6, top: wide ? 190 : 112 }}>
-                  <GlassChip icon="ribbon-outline" title="Attestation" text="Signed by the office" color="#5B5BD6" />
+                  <GlassChip icon="ribbon-outline" title="Attestations" text="Official, downloadable PDFs" color="#5B5BD6" />
                 </Float>
                 <Float distance={5} duration={4000} delay={300} style={{ position: "absolute", left: wide ? 40 : -6, bottom: wide ? 40 : 2 }}>
-                  <GlassChip icon="trending-up" title="15.42 / 20" text="Semester average" color="#1D7A46" />
+                  <GlassChip icon="trending-up" title="Semester average" text="Calculated from published results" color="#1D7A46" />
                 </Float>
               </View>
             </View>
@@ -274,7 +275,7 @@ export function WelcomeScreen({ navigation }: ScreenProps<"Welcome">) {
                   <View style={s.brandCard}>
                     <Image source={require("../../../../assets/saint-jean-logo.png")} resizeMode="contain" style={{ width: 92, height: 44 }} />
                     <Text style={s.brandText}>Results.{"\n"}Programme.{"\n"}Rank.</Text>
-                    <Pressable accessibilityRole="button" accessibilityLabel="Sign in" onPress={signIn} style={s.brandArrow}>
+                    <Pressable accessibilityRole="button" accessibilityLabel="Sign in" onPress={signIn} style={({ pressed }) => [s.brandArrow, pressed && s.arrowPressed]}>
                       <Ionicons name="arrow-forward" size={20} color={glass.ink} />
                     </Pressable>
                   </View>
@@ -284,7 +285,7 @@ export function WelcomeScreen({ navigation }: ScreenProps<"Welcome">) {
 
             {/* ── Footer ──────────────────────────────────────────── */}
             <View style={s.footer}>
-              <Text style={s.footerText}>© 2026 Saint Jean Ingénieur · Results</Text>
+              <Text style={s.footerText}>© {new Date().getFullYear()} {APP_NAME} · Institut Universitaire Saint Jean</Text>
               <Text style={s.footerText}>Official records · Private by design</Text>
             </View>
           </View>
@@ -308,6 +309,7 @@ const s = StyleSheet.create({
   brandLabel: { fontSize: 11, fontWeight: "800", letterSpacing: 2, color: glass.blue },
   pill: { ...frost, borderRadius: 99, paddingHorizontal: 20, paddingVertical: 12, minHeight: 46, justifyContent: "center" },
   pillBlue: { flexDirection: "row", alignItems: "center", gap: 6, borderRadius: 99, paddingHorizontal: 18, paddingVertical: 11, backgroundColor: glass.blue, boxShadow: "0 8px 18px rgba(30,91,255,0.3)" },
+  pillPressed: { transform: [{ scale: 0.96 }], borderColor: "rgba(30,91,255,0.4)", boxShadow: "0 0 0 4px rgba(30,91,255,0.12), 0 10px 24px rgba(30,91,255,0.24)" },
   pillText: { fontSize: 14, fontWeight: "700", color: glass.ink },
   hero: { gap: 26, paddingTop: 14 },
   eyebrow: { fontSize: 11, fontWeight: "700", letterSpacing: 2.5, color: glass.text },
@@ -333,6 +335,8 @@ const s = StyleSheet.create({
   h2: { fontWeight: "800", color: glass.ink, letterSpacing: -0.8 },
   body: { fontSize: 15, lineHeight: 23, color: glass.text, maxWidth: 520 },
   link: { fontSize: 15, fontWeight: "700", color: glass.link },
+  linkTouch: { flexDirection: "row", alignItems: "center", gap: 6, borderRadius: 12, paddingVertical: 3, paddingHorizontal: 5, alignSelf: "flex-start" },
+  linkPressed: { backgroundColor: "rgba(30,91,255,0.1)", transform: [{ scale: 0.98 }], boxShadow: "0 0 0 3px rgba(30,91,255,0.08)" },
   feature: { ...frost, borderRadius: 24, padding: 18, gap: 10, minHeight: 210 },
   featureIcon: { width: 46, height: 46, borderRadius: 14, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(231,239,255,0.95)" },
   featureTitle: { fontSize: 17, fontWeight: "800", color: glass.ink },
@@ -342,6 +346,7 @@ const s = StyleSheet.create({
   dot: { width: 7, height: 7, borderRadius: 4, backgroundColor: "rgba(30,91,255,0.2)" },
   dotOn: { width: 22, backgroundColor: glass.blue },
   arrow: { ...frost, width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center" },
+  arrowPressed: { backgroundColor: "rgba(221,234,255,0.98)", borderColor: "rgba(30,91,255,0.32)", transform: [{ scale: 0.9 }], boxShadow: "0 0 0 4px rgba(30,91,255,0.12), 0 10px 20px rgba(30,91,255,0.18)" },
   check: { flexDirection: "row", alignItems: "center", gap: 12 },
   checkIcon: { width: 32, height: 32, borderRadius: 10, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(231,239,255,0.95)" },
   checkText: { flex: 1, fontSize: 14, lineHeight: 20, color: glass.ink },

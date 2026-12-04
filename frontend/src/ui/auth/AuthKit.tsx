@@ -4,6 +4,7 @@ import React, { forwardRef, useState } from "react";
 import { Pressable, StyleSheet, Text, TextInput, View, type TextInputProps, type ViewStyle } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
+import { GlassIcon } from "../GlassIcon";
 
 export type IconName = React.ComponentProps<typeof Ionicons>["name"];
 
@@ -35,7 +36,7 @@ function Orb({ size, style, ring = false }: { size: number; style: ViewStyle; ri
 
 export function AuthBackground({ children }: { children: React.ReactNode }) {
   return (
-    <LinearGradient colors={["#F1F5FE", "#E8EEFC", "#E2E9FB"]} style={{ flex: 1 }}>
+    <LinearGradient colors={["#F1F5FE", "#E8EEFC", "#E2E9FB"]} style={{ flex: 1, overflow: "hidden" }}>
       <Orb size={340} ring style={{ top: -190, left: -170 }} />
       <Orb size={200} style={{ top: 150, right: -120 }} />
       <Orb size={300} ring style={{ bottom: -200, left: -160 }} />
@@ -50,38 +51,49 @@ export type TextInputRef = React.ComponentRef<typeof TextInput>;
 type GlassFieldProps = Omit<TextInputProps, "style"> & { icon: IconName; label: string; secure?: boolean; trailing?: React.ReactNode };
 
 export const GlassField = forwardRef<TextInputRef, GlassFieldProps>(function GlassField(
-  { icon, label, secure = false, trailing, ...input },
+  { icon, label, secure = false, trailing, placeholder, ...input },
   ref,
 ) {
   const [visible, setVisible] = useState(false);
   const [focused, setFocused] = useState(false);
   return (
     <View style={[s.field, focused && s.fieldFocused]}>
-      <Ionicons name={icon} size={24} color={focused ? glass.blue : glass.text} />
-      <TextInput
-        ref={ref}
-        accessibilityLabel={label}
-        placeholder={label}
-        placeholderTextColor={glass.muted}
-        secureTextEntry={secure && !visible}
-        autoCapitalize="none"
-        autoCorrect={false}
-        importantForAutofill="yes"
-        {...input}
-        onFocus={(e) => {
-          setFocused(true);
-          input.onFocus?.(e);
-        }}
-        onBlur={(e) => {
-          setFocused(false);
-          input.onBlur?.(e);
-        }}
-        style={s.input}
-      />
+      <GlassIcon name={icon} size={40} active={focused} />
+      <View style={s.fieldCopy}>
+        <Text style={[s.fieldLabel, focused && s.fieldLabelFocused]}>{label}</Text>
+        <TextInput
+          ref={ref}
+          accessibilityLabel={label}
+          placeholder={placeholder ?? `Enter ${label.toLowerCase()}`}
+          placeholderTextColor={glass.muted}
+          selectionColor={glass.blue}
+          cursorColor={glass.blue}
+          secureTextEntry={secure && !visible}
+          autoCapitalize="none"
+          autoCorrect={false}
+          importantForAutofill="yes"
+          {...input}
+          onFocus={(e) => {
+            setFocused(true);
+            input.onFocus?.(e);
+          }}
+          onBlur={(e) => {
+            setFocused(false);
+            input.onBlur?.(e);
+          }}
+          style={s.input}
+        />
+      </View>
       {trailing}
       {secure && (
-        <Pressable accessibilityRole="button" accessibilityLabel={visible ? "Hide password" : "Show password"} hitSlop={12} onPress={() => setVisible(!visible)}>
-          <Ionicons name={visible ? "eye-outline" : "eye-off-outline"} size={24} color={glass.text} />
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={visible ? "Hide password" : "Show password"}
+          hitSlop={12}
+          onPress={() => setVisible(!visible)}
+          style={({ pressed }) => [s.passwordToggle, pressed && s.passwordTogglePressed]}
+        >
+          <Ionicons name={visible ? "eye-outline" : "eye-off-outline"} size={20} color={focused ? glass.blue : glass.text} />
         </Pressable>
       )}
     </View>
@@ -90,20 +102,32 @@ export const GlassField = forwardRef<TextInputRef, GlassFieldProps>(function Gla
 
 // ── Gradient pill button with a round arrow badge ───────────────────────────
 export function GradientButton({ label, onPress, disabled = false, busy = false, icon = "arrow-forward" }: { label: string; onPress: () => void; disabled?: boolean; busy?: boolean; icon?: IconName }) {
+  const [pressed, setPressed] = useState(false);
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityState={{ disabled, busy }}
       disabled={disabled}
       onPress={onPress}
-      style={({ pressed }) => [s.ctaShadow, { opacity: disabled ? 0.55 : 1, transform: [{ scale: pressed ? 0.985 : 1 }] }]}
+      onPressIn={() => setPressed(true)}
+      onPressOut={() => setPressed(false)}
+      style={({ pressed: active }) => [
+        s.ctaShadow,
+        (active || pressed) && s.ctaPressed,
+        { opacity: disabled ? 0.55 : 1 },
+      ]}
     >
-      <LinearGradient colors={["#3B82FF", "#1F55F0", "#3B3FDB"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={s.cta}>
-        <View style={s.ctaGloss} />
+      <LinearGradient
+        colors={pressed ? ["#5A96FF", "#2B70F4", "#304FE8"] : ["#3B82FF", "#1F55F0", "#3B3FDB"]}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+        style={s.cta}
+      >
+        <View style={[s.ctaGloss, pressed && s.ctaGlossPressed]} />
         <Text style={s.ctaText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
           {label}
         </Text>
-        <View style={s.ctaBadge}>
+        <View style={[s.ctaBadge, pressed && s.ctaBadgePressed]}>
           <Ionicons name={icon} size={24} color="white" />
         </View>
       </LinearGradient>
@@ -113,7 +137,13 @@ export function GradientButton({ label, onPress, disabled = false, busy = false,
 
 export function Checkbox({ checked, onChange, label }: { checked: boolean; onChange: (v: boolean) => void; label: string }) {
   return (
-    <Pressable accessibilityRole="checkbox" accessibilityState={{ checked }} onPress={() => onChange(!checked)} hitSlop={8} style={s.row}>
+    <Pressable
+      accessibilityRole="checkbox"
+      accessibilityState={{ checked }}
+      onPress={() => onChange(!checked)}
+      hitSlop={8}
+      style={({ pressed }) => [s.row, pressed && s.checkboxPressed]}
+    >
       {checked ? (
         <LinearGradient colors={["#3B82FF", "#1F55F0"]} style={[s.box, s.boxOn]}>
           <Ionicons name="checkmark" size={18} color="white" />
@@ -139,10 +169,16 @@ export function Divider({ label }: { label: string }) {
 
 // Square frosted tile with an icon and a caption.
 export function GlassTile({ icon, label, onPress, color = glass.blue }: { icon: IconName; label: string; onPress: () => void; color?: string }) {
+  const tone = color === "#5B5BD6" ? "violet" : color === "#1D7A46" ? "green" : "blue";
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} style={({ pressed }) => [{ alignItems: "center", gap: 8, opacity: pressed ? 0.8 : 1 }]}>
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      onPress={onPress}
+      style={({ pressed }) => [s.tileButton, pressed && s.tileButtonPressed]}
+    >
       <View style={s.tile}>
-        <Ionicons name={icon} size={30} color={color} />
+        <GlassIcon name={icon} size={64} tone={tone} />
       </View>
       <Text style={s.tileLabel}>{label}</Text>
     </Pressable>
@@ -152,8 +188,14 @@ export function GlassTile({ icon, label, onPress, color = glass.blue }: { icon: 
 // Round frosted icon button (top corners).
 export function GlassIconButton({ icon, label, onPress }: { icon: IconName; label: string; onPress: () => void }) {
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} hitSlop={8} style={({ pressed }) => [s.iconButton, { opacity: pressed ? 0.8 : 1 }]}>
-      <Ionicons name={icon} size={24} color={glass.ink} />
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      onPress={onPress}
+      hitSlop={8}
+      style={({ pressed }) => [s.iconButton, pressed && s.iconButtonPressed]}
+    >
+      <GlassIcon name={icon} size={38} />
     </Pressable>
   );
 }
@@ -173,12 +215,33 @@ export function StrengthMeter({ score, label }: { score: number; label: string }
 }
 
 export function GlassNotice({ text, onDismiss, tone = "info" }: { text: string; onDismiss?: () => void; tone?: "info" | "error" }) {
+  const isError = tone === "error";
+  const color = isError ? glass.danger : glass.blue;
   return (
-    <Pressable onPress={onDismiss} accessibilityRole="alert" style={[s.notice, tone === "error" && { borderColor: "rgba(198,40,40,0.35)" }]}>
-      <Ionicons name={tone === "error" ? "alert-circle-outline" : "information-circle-outline"} size={22} color={tone === "error" ? glass.danger : glass.blue} />
-      <Text style={{ flex: 1, fontSize: 14, lineHeight: 20, color: glass.ink }}>{text}</Text>
-      {onDismiss && <Ionicons name="close" size={18} color={glass.muted} />}
-    </Pressable>
+    <View
+      accessibilityRole="alert"
+      style={[
+        s.notice,
+        { backgroundColor: isError ? "rgba(255,242,241,0.94)" : "rgba(237,244,255,0.94)", borderColor: isError ? "rgba(198,40,40,0.24)" : "rgba(30,91,255,0.18)" },
+      ]}
+    >
+      <GlassIcon name={isError ? "alert-circle" : "information-circle"} size={38} tone={isError ? "rose" : "blue"} />
+      <View style={{ flex: 1, gap: 3 }}>
+        <Text style={[s.noticeTitle, { color }]}>{isError ? "Please check this" : "Helpful update"}</Text>
+        <Text style={{ fontSize: 14, lineHeight: 20, color: glass.ink }}>{text}</Text>
+      </View>
+      {onDismiss && (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Dismiss message"
+          onPress={onDismiss}
+          hitSlop={8}
+          style={({ pressed }) => [s.noticeClose, pressed && s.noticeClosePressed]}
+        >
+          <Ionicons name="close" size={18} color={color} />
+        </Pressable>
+      )}
+    </View>
   );
 }
 
@@ -193,12 +256,19 @@ const s = StyleSheet.create({
   row: { flexDirection: "row", alignItems: "center" },
   orb: { boxShadow: "0 18px 40px rgba(70,110,220,0.18), inset 0 2px 6px rgba(255,255,255,0.9)" },
   ring: { borderWidth: 10, borderColor: "rgba(84,130,245,0.30)" },
-  field: { ...frost, flexDirection: "row", alignItems: "center", gap: 16, borderRadius: 22, minHeight: 62, paddingHorizontal: 22 },
-  fieldFocused: { borderColor: "rgba(30,91,255,0.45)", backgroundColor: "rgba(255,255,255,0.75)" },
-  input: { flex: 1, minWidth: 0, fontSize: 16, color: glass.ink, paddingVertical: 16 },
+  field: { ...frost, flexDirection: "row", alignItems: "center", gap: 13, borderRadius: 22, minHeight: 78, paddingVertical: 9, paddingHorizontal: 14 },
+  fieldFocused: { borderColor: "rgba(30,91,255,0.65)", backgroundColor: "rgba(255,255,255,0.84)", transform: [{ scale: 1.005 }], boxShadow: "0 0 0 4px rgba(30,91,255,0.12), 0 12px 26px rgba(30,91,255,0.16), inset 0 1px 0 rgba(255,255,255,0.98)" },
+  fieldCopy: { flex: 1, minWidth: 0, gap: 2 },
+  fieldLabel: { fontSize: 10, fontWeight: "800", letterSpacing: 1.1, textTransform: "uppercase", color: glass.muted },
+  fieldLabelFocused: { color: glass.blue },
+  passwordToggle: { width: 38, height: 38, borderRadius: 13, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(255,255,255,0.62)", borderWidth: 1, borderColor: "rgba(255,255,255,0.9)", boxShadow: "0 4px 10px rgba(58,86,160,0.1)" },
+  passwordTogglePressed: { backgroundColor: "rgba(30,91,255,0.16)", transform: [{ scale: 0.92 }], boxShadow: "0 0 0 3px rgba(30,91,255,0.12)" },
+  input: { flex: 1, minWidth: 0, fontSize: 16, fontWeight: "600", color: glass.ink, paddingVertical: 1, minHeight: 25, outlineStyle: "solid", outlineWidth: 0, outlineColor: "transparent" },
   ctaShadow: { borderRadius: 32, boxShadow: "0 12px 26px rgba(37,87,240,0.38)" },
+  ctaPressed: { transform: [{ scale: 0.975 }], boxShadow: "0 0 0 4px rgba(30,91,255,0.16), 0 14px 30px rgba(37,87,240,0.5)" },
   cta: { minHeight: 64, borderRadius: 32, alignItems: "center", justifyContent: "center", overflow: "hidden", borderWidth: 1, borderColor: "rgba(255,255,255,0.35)" },
   ctaGloss: { position: "absolute", top: 0, left: 0, right: 0, height: "50%", backgroundColor: "rgba(255,255,255,0.12)" },
+  ctaGlossPressed: { backgroundColor: "rgba(255,255,255,0.24)" },
   // Side padding reserves room for the arrow badge so it never covers the label.
   ctaText: { color: "white", fontSize: 19, fontWeight: "700", letterSpacing: 0.3, paddingHorizontal: 60, textAlign: "center" },
   ctaBadge: {
@@ -213,15 +283,23 @@ const s = StyleSheet.create({
     borderWidth: 1,
     borderColor: "rgba(255,255,255,0.25)",
   },
+  ctaBadgePressed: { backgroundColor: "rgba(255,255,255,0.3)", boxShadow: "0 0 14px rgba(255,255,255,0.5)" },
   box: { width: 26, height: 26, borderRadius: 7, alignItems: "center", justifyContent: "center" },
   boxOn: { boxShadow: "0 4px 10px rgba(37,87,240,0.35)" },
   boxOff: { ...frost, borderColor: glass.line },
+  checkboxPressed: { borderRadius: 14, backgroundColor: "rgba(30,91,255,0.07)", transform: [{ scale: 0.99 }] },
   checkLabel: { marginLeft: 12, fontSize: 15, color: glass.ink },
   rule: { flex: 1, height: 1, backgroundColor: glass.line },
   spaced: { fontSize: 12, letterSpacing: 3, color: glass.text, fontWeight: "600" },
   tile: { ...frost, width: 70, height: 70, borderRadius: 20, alignItems: "center", justifyContent: "center" },
+  tileButton: { alignItems: "center", gap: 8, borderRadius: 20 },
+  tileButtonPressed: { transform: [{ scale: 0.96 }], boxShadow: "0 0 0 4px rgba(30,91,255,0.1), 0 12px 24px rgba(30,91,255,0.2)" },
   tileLabel: { fontSize: 12, fontWeight: "600", color: glass.text, textAlign: "center", maxWidth: 96 },
   iconButton: { ...frost, width: 48, height: 48, borderRadius: 16, alignItems: "center", justifyContent: "center" },
+  iconButtonPressed: { backgroundColor: "rgba(225,237,255,0.98)", borderColor: "rgba(30,91,255,0.36)", transform: [{ scale: 0.92 }], boxShadow: "0 0 0 4px rgba(30,91,255,0.12), 0 10px 20px rgba(30,91,255,0.2)" },
   bar: { flex: 1, height: 6, borderRadius: 3 },
-  notice: { ...frost, flexDirection: "row", alignItems: "center", gap: 10, borderRadius: 16, padding: 14 },
+  notice: { ...frost, flexDirection: "row", alignItems: "flex-start", gap: 12, borderRadius: 20, padding: 15 },
+  noticeTitle: { fontSize: 14, fontWeight: "800", lineHeight: 19 },
+  noticeClose: { width: 30, height: 30, borderRadius: 10, alignItems: "center", justifyContent: "center" },
+  noticeClosePressed: { backgroundColor: "rgba(30,91,255,0.12)", transform: [{ scale: 0.9 }] },
 });

@@ -2,6 +2,17 @@
 export const ENROLMENT_STATUSES = Object.freeze(["ACTIVE", "SUSPENDED", "WITHDRAWN"]);
 export const PUBLICATION = Object.freeze({ DRAFT: "DRAFT", PUBLISHED: "PUBLISHED" });
 
+export function matriculePrefixForIntake(intakeLabel) {
+  const years = String(intakeLabel).match(/\d{4}/g);
+  if (!years || years.length !== 2) return null;
+  return `${years[0].slice(-2)}${years[1].slice(-2)}L`;
+}
+
+export function isMatriculeForIntake(matricule, intakeLabel) {
+  const prefix = matriculePrefixForIntake(intakeLabel);
+  return !!prefix && new RegExp(`^${prefix}\\d{3}$`).test(matricule);
+}
+
 // FR2: only an ACTIVE official record can register.
 export const canRegister = (student) => student?.enrolmentStatus === "ACTIVE";
 

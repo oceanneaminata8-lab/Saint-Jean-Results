@@ -43,7 +43,7 @@ export async function setPublication(ctx, actor, programId, body) {
     await ctx.repos.programs.updateById(program._id, changes, { session });
     if (published && program.status !== "PUBLISHED")
       for (const s of await ctx.repos.students.find({ programId: program._id, enrolmentStatus: "ACTIVE" }, { session, projection: { _id: 1 } }))
-        await notify(ctx, session, s._id, "Your programme is available", `${program.degree} — ${program.option ?? program.name} (version of ${program.version})`);
+        await notify(ctx, session, s._id, "Your programme is available", `${program.degree}, ${program.option ?? program.name} (version ${program.version})`);
     await audit(ctx, session, actor, published ? "PROGRAMME_PUBLISHED" : "PROGRAMME_WITHDRAWN", program._id, { status: program.status }, changes);
     return { ok: true, status: changes.status };
   });
@@ -181,7 +181,7 @@ export async function openOfferingsInSession(ctx, session, actor, program, year)
     for (const offering of offerings.filter((o) => existing.has(o._id)))
       await courses.updateOne({ _id: offering._id }, { $addToSet: { batchIds: cohort.batch._id } }, { session });
     await assessments.insertMany(
-      fresh.flatMap((course) => defaultAssessmentsFor(course._id, (order) => `${course._id}:${order + 1}`)),
+      fresh.flatMap((course) => defaultAssessmentsFor(course._id, (order) => `${course._id}:${order + 1}`, course.level)),
       { session },
     );
     created += fresh.length;

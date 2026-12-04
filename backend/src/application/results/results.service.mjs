@@ -14,7 +14,6 @@ import {
 } from "../../domain/results/finalMark.mjs";
 import { toApi } from "../../container.mjs";
 import { audit, notify } from "../shared.mjs";
-import { applyWeights } from "../academic/courses.service.mjs";
 import { publicFinal } from "../students/students.service.mjs";
 
 async function period(ctx, session, body) {
@@ -41,6 +40,7 @@ export async function listFinals(ctx, query = {}) {
 }
 
 export async function compute(ctx, actor, body) {
+  requireThat(body.weights === undefined, 422, "Assessment weights must be approved from a teacher proposal.", "WEIGHTS_REQUIRE_APPROVAL");
   return ctx.tx(async (session) => {
     const { semester, batchId } = await period(ctx, session, body);
     const { students, courses, assessments, marks, finalResults } = ctx.repos;
@@ -54,9 +54,17 @@ export async function compute(ctx, actor, body) {
     // studying this semester, and members who joined the cohort later, are left out).
     const population = enrolled.filter((s) => semesterCourses.some((c) => s.courseIds.includes(c._id)));
     requireThat(population.length > 0, 422, "No courses in this semester for these students.");
-    if (body.weights !== undefined) await applyWeights(ctx, session, actor, semesterCourses.map((c) => c._id), body.weights);
     const allAssessments = await assessments.findForCourses(semesterCourses.map((c) => c._id), { session });
-    for (const course of semesterCourses) assertCourseWeights(course, allAssessments.filter((a) => a.courseId === course._id));
+    for (const course of semesterCourses) {
+      const courseAssessments = allAssessments.filter((assessment) => assessment.courseId === course._id);
+      requireThat(
+        courseAssessments.every((assessment) => assessment.method && assessment.procedure),
+        422,
+        `The assessment plan for ${course.code} must be approved before calculation.`,
+        "ASSESSMENT_PLAN_NOT_APPROVED",
+      );
+      assertCourseWeights(course, courseAssessments);
+    }
     const allMarks = await marks.find({ semesterId: semester._id, studentId: { $in: population.map((s) => s._id) } }, { session });
     for (const student of population) {
       const own = semesterCourses.filter((c) => student.courseIds.includes(c._id));

@@ -3,6 +3,16 @@ import type { Academic, Batch, Hours, TeachingUnitRef } from "./types";
 
 export const yearStart = (label: string) => Number(String(label).slice(0, 4));
 
+export function isAcademicYearLabel(label: string) {
+  const years = String(label).trim().match(/^(\d{4})[-–](\d{4})$/);
+  return !!years && Number(years[2]) === Number(years[1]) + 1;
+}
+
+export function matriculeExampleForIntake(label: string) {
+  const years = String(label).trim().match(/^(\d{4})[-–](\d{4})$/);
+  return isAcademicYearLabel(label) && years ? `${years[1].slice(-2)}${years[2].slice(-2)}L001` : "";
+}
+
 // A cohort admitted in I is at level (Y − I + 1) in year Y.
 export const levelInYear = (intakeLabel: string, yearLabel: string) => yearStart(yearLabel) - yearStart(intakeLabel) + 1;
 
@@ -29,7 +39,7 @@ export function cohortsInYear(data: Academic | null, yearId: string | undefined)
 export function groupByTeachingUnit<T extends { teachingUnit?: TeachingUnitRef; curriculumSemester?: number; code?: string }>(items: T[]) {
   const groups = new Map<string, { unit: TeachingUnitRef; curriculumSemester: number; items: T[] }>();
   for (const item of items) {
-    const unit = item.teachingUnit ?? { id: "-", code: "—", title: "Other courses", credits: 0 };
+    const unit = item.teachingUnit ?? { id: "-", code: "-", title: "Other courses", credits: 0 };
     const group = groups.get(unit.id) ?? { unit, curriculumSemester: item.curriculumSemester ?? 0, items: [] };
     group.items.push(item);
     groups.set(unit.id, group);

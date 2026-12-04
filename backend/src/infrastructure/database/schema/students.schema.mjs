@@ -6,7 +6,10 @@ export const students = collection({
   description: "Official student records; the matricule/email pair identifies a student (FR2, FR3).",
   required: ["matricule", "email", "name", "programId", "batchId", "joinedYearId", "level", "enrolmentStatus", "statusPublication", "courseIds"],
   properties: {
-    matricule: str("Unique registration number"),
+    matricule: {
+      ...str("Unique registration number; new records use YYYYLNNN, e.g. 2425L001"),
+      pattern: "^(?:\\d{4}L\\d{3}|ISJ\\d{2}-[A-Z0-9]+-\\d{4})$",
+    },
     email: { bsonType: "string", pattern: "^[a-z]+(-[a-z]+)*\\.[a-z]+(-[a-z]+)*@saintjeaningenieur\\.org$", description: "firstname.lastname@saintjeaningenieur.org, unique" },
     name: str("Full name"),
     firstName: strOrNull("First name(s)"),

@@ -3,10 +3,13 @@
 // suggests the saved institutional email and password and offers to save them.
 import React, { useEffect, useRef, useState } from "react";
 import { Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import { LinearGradient } from "expo-linear-gradient";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useAuth } from "../../../core/auth/AuthContext";
 import { loadRememberedEmail } from "../../../core/auth/tokenStorage";
 import { useAction } from "../../../core/hooks/useApi";
+import { APP_NAME } from "../../../ui/theme";
 import {
   AuthBackground,
   Checkbox,
@@ -21,21 +24,11 @@ import {
 } from "../../../ui/auth/AuthKit";
 import type { ScreenProps } from "../../../app/navigation/types";
 
-const TEST_ACCOUNTS = [
-  ["Student · L3", "amina.ndi@saintjeaningenieur.org", "Student123!"],
-  ["Student · L2", "brice.nkoulou@saintjeaningenieur.org", "Student123!"],
-  ["Teacher", "paul.meka@saintjeaningenieur.org", "Teacher123!"],
-  ["Results Officer", "results@saintjeaningenieur.org", "Officer123!"],
-  ["Course Administrator", "courses@saintjeaningenieur.org", "Course123!"],
-  ["Administrator", "admin@saintjeaningenieur.org", "Admin123!"],
-];
-
 export function SignInScreen({ navigation, route }: ScreenProps<"SignIn">) {
   const { signIn } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [remember, setRemember] = useState(true);
-  const [showTest, setShowTest] = useState(false);
   const [info, setInfo] = useState(route.params?.notice ?? "");
   const passwordRef = useRef<TextInputRef>(null);
   const { busy, notice: error, setNotice: setError, run } = useAction();
@@ -58,20 +51,27 @@ export function SignInScreen({ navigation, route }: ScreenProps<"SignIn">) {
             </View>
 
             <View style={s.column}>
-              <View style={s.logoTile}>
-                <View style={s.logoInner}>
-                  <Image
-                    source={require("../../../../assets/saint-jean-logo.png")}
-                    accessibilityLabel="Saint Jean Ingénieur"
-                    resizeMode="contain"
-                    style={{ width: 150, height: 92 }}
-                  />
+              <View style={s.brandBlock}>
+                <View style={s.logoTile}>
+                  <View style={s.logoInner}>
+                    <Image
+                      source={require("../../../../assets/saint-jean-logo.png")}
+                      accessibilityLabel={`${APP_NAME} institutional logo`}
+                      resizeMode="contain"
+                      style={{ width: 150, height: 92 }}
+                    />
+                  </View>
+                  <LinearGradient colors={["#63B5FF", "#2869E8", "#1848BD"]} style={s.logoSeal}>
+                    <Ionicons name="sparkles" size={16} color="white" />
+                  </LinearGradient>
                 </View>
+                <Text style={s.brandName}>{APP_NAME}</Text>
+                <Text style={s.brandCaption}>OFFICIAL ACADEMIC PORTAL</Text>
               </View>
 
               <View style={{ alignItems: "center", gap: 10 }}>
-                <Text style={s.title}>Welcome Back</Text>
-                <Text style={s.subtitle}>Sign in to continue</Text>
+                <Text style={s.title}>Welcome back</Text>
+                <Text style={s.subtitle}>Sign in to your academic account</Text>
               </View>
 
               {!!info && <GlassNotice text={info} onDismiss={() => setInfo("")} />}
@@ -105,50 +105,22 @@ export function SignInScreen({ navigation, route }: ScreenProps<"SignIn">) {
               </View>
 
               <View style={s.between}>
-                <Checkbox checked={remember} onChange={setRemember} label="Remember Me" />
+                <Checkbox checked={remember} onChange={setRemember} label="Remember me" />
                 <Pressable accessibilityRole="link" hitSlop={8} onPress={() => navigation.navigate("RequestCode", { purpose: "reset" })}>
-                  <Text style={s.link}>Forgot Password?</Text>
+                  <Text style={s.link}>Forgot password?</Text>
                 </Pressable>
               </View>
 
-              <GradientButton label={busy ? "Signing in…" : "Login"} busy={busy} disabled={busy || !ready} onPress={submit} />
+              <GradientButton label={busy ? "Signing in…" : "Sign in"} busy={busy} disabled={busy || !ready} onPress={submit} />
 
               <Divider label="OR GET STARTED" />
 
               <View style={s.tiles}>
                 <GlassTile icon="person-add-outline" label="Create student account" onPress={() => navigation.navigate("RequestCode", { purpose: "register" })} />
                 <GlassTile icon="mail-unread-outline" label="Staff invitation" color="#5B5BD6" onPress={() => navigation.navigate("RequestCode", { purpose: "invite" })} />
-                {__DEV__ && <GlassTile icon="flask-outline" label="Test accounts" color="#1D7A46" onPress={() => setShowTest(!showTest)} />}
               </View>
 
-              {__DEV__ && showTest && (
-                <View style={s.testCard}>
-                  <Text style={s.testTitle}>Fictional test accounts · tap one to fill the form</Text>
-                  {TEST_ACCOUNTS.map(([label, address, pw]) => (
-                    <Pressable
-                      key={address}
-                      onPress={() => {
-                        setEmail(address);
-                        setPassword(pw);
-                        setShowTest(false);
-                      }}
-                      style={({ pressed }) => [s.testRow, pressed && { opacity: 0.7 }]}
-                    >
-                      <Text style={s.testLabel}>{label}</Text>
-                      <Text style={s.testEmail} numberOfLines={1}>
-                        {address}
-                      </Text>
-                    </Pressable>
-                  ))}
-                </View>
-              )}
-
               <Text style={s.footer}>RESULTS  •  PROGRAMME  •  RANK</Text>
-            </View>
-
-            <View style={s.corner} pointerEvents="none">
-              <Text style={s.cornerText}>{"SAINT\nJEAN\nINGÉNIEUR"}</Text>
-              <View style={s.cornerDash} />
             </View>
           </ScrollView>
         </KeyboardAvoidingView>
@@ -161,45 +133,33 @@ const s = StyleSheet.create({
   scroll: { flexGrow: 1, paddingHorizontal: 24, paddingBottom: 36 },
   topBar: { flexDirection: "row", justifyContent: "space-between", paddingTop: 8, minHeight: 56 },
   column: { width: "100%", maxWidth: 440, alignSelf: "center", gap: 22 },
+  brandBlock: { alignItems: "center", gap: 8 },
   logoTile: {
     alignSelf: "center",
-    width: 196,
-    height: 196,
-    borderRadius: 58,
-    padding: 10,
+    width: 158,
+    height: 132,
+    borderRadius: 40,
+    padding: 9,
     backgroundColor: "rgba(255,255,255,0.45)",
     borderWidth: 1,
     borderColor: "rgba(255,255,255,0.95)",
-    boxShadow: "0 22px 44px rgba(58,86,160,0.18), inset 0 2px 4px rgba(255,255,255,0.95)",
+    boxShadow: "0 20px 42px rgba(58,86,160,0.2), 0 0 0 7px rgba(255,255,255,0.18), inset 0 2px 4px rgba(255,255,255,0.98)",
   },
   logoInner: {
     flex: 1,
-    borderRadius: 48,
+    borderRadius: 31,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(255,255,255,0.6)",
-    boxShadow: "inset 0 -6px 14px rgba(120,150,220,0.18)",
+    backgroundColor: "rgba(255,255,255,0.78)",
+    boxShadow: "inset 0 -6px 14px rgba(120,150,220,0.16), inset 0 1px 0 rgba(255,255,255,0.98)",
   },
-  title: { fontSize: 38, fontWeight: "800", color: glass.ink, letterSpacing: -0.8, textAlign: "center" },
-  subtitle: { fontSize: 15, letterSpacing: 4.5, color: glass.text, textAlign: "center" },
+  logoSeal: { position: "absolute", right: -7, top: -7, width: 34, height: 34, borderRadius: 17, alignItems: "center", justifyContent: "center", borderWidth: 2, borderColor: "rgba(255,255,255,0.92)", boxShadow: "0 6px 14px rgba(30,91,255,0.3)" },
+  brandName: { color: glass.ink, fontSize: 18, fontWeight: "800", letterSpacing: -0.2 },
+  brandCaption: { color: glass.blue, fontSize: 9, fontWeight: "800", letterSpacing: 2.3 },
+  title: { fontSize: 34, fontWeight: "800", color: glass.ink, letterSpacing: -0.8, textAlign: "center" },
+  subtitle: { fontSize: 14, letterSpacing: 0.6, color: glass.text, textAlign: "center" },
   between: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap" },
   link: { fontSize: 15, fontWeight: "600", color: glass.link },
   tiles: { flexDirection: "row", justifyContent: "center", gap: 22, flexWrap: "wrap" },
-  testCard: {
-    gap: 4,
-    padding: 14,
-    borderRadius: 20,
-    backgroundColor: "rgba(255,255,255,0.65)",
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.95)",
-    boxShadow: "0 8px 20px rgba(58,86,160,0.12)",
-  },
-  testTitle: { fontSize: 12, color: glass.muted, marginBottom: 4 },
-  testRow: { paddingVertical: 8, gap: 1 },
-  testLabel: { fontSize: 14, fontWeight: "700", color: glass.ink },
-  testEmail: { fontSize: 13, color: glass.link },
   footer: { textAlign: "center", fontSize: 12, letterSpacing: 3.5, color: glass.text, fontWeight: "600", marginTop: 6 },
-  corner: { alignSelf: "flex-end", marginTop: 18, gap: 8, maxWidth: 120 },
-  cornerText: { fontSize: 11, lineHeight: 18, letterSpacing: 3, color: glass.text },
-  cornerDash: { width: 28, height: 2, backgroundColor: glass.text, borderRadius: 1 },
 });

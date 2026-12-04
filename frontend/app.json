@@ -5,6 +5,14 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Saint Jean Results to let you choose a profile photo."
+        }
+      ]
+    ],
     "android": { "package": "org.institutsaintjean.results" },
     "ios": { "bundleIdentifier": "org.institutsaintjean.results", "supportsTablet": true },
     "web": { "bundler": "metro" }

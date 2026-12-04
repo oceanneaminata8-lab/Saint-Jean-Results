@@ -1,4 +1,4 @@
-// Use cases: log in (UC1), refresh, log out, register with matricule (UC2),
+// Use cases: log in (UC1), refresh, log out, register with batch and matricule (UC2),
 // verify institutional email (FR3), activate, reset or change a password.
 import { randomInt } from "node:crypto";
 import { requireThat, HttpError } from "../../shared/errors.mjs";
@@ -7,6 +7,7 @@ import { token, digest, otpDigest, passwordHash, passwordMatches } from "../../i
 import { signAccessToken } from "../../infrastructure/security/jwt.mjs";
 import { canSignIn, newStudentAccount, publicUser } from "../../domain/identity/account.mjs";
 import { ROLES } from "../../domain/identity/roles.mjs";
+import { parseYearLabel } from "../../domain/academic/academicYear.mjs";
 import {
   CODE_MINUTES,
   MAX_CODE_ATTEMPTS,
@@ -76,15 +77,22 @@ export async function logout(ctx, body) {
 }
 
 export async function startChallenge(ctx, body, purpose, ip) {
-  // Students register with firstname.lastname@saintjeaningenieur.org (FR3).
+  // Student registration verifies the official email, matricule and admission batch.
+  const admissionYear = purpose === "register" ? parseYearLabel(body.batchYear).label : null;
   const address = purpose === "register" ? studentEmail(body.email) : email(body.email);
   await consumeRateLimit(ctx, `challenge:${ip}:${address}`, 5, "Too many verification requests. Try again later.");
   return ctx.tx(async (session) => {
     const { students, users, verifications } = ctx.repos;
-    const student =
+    const candidate =
       purpose === "register"
         ? await students.findActiveIdentity(text(body.matricule, "matricule", 50).toUpperCase(), address, { session })
         : null;
+    let student = candidate;
+    if (candidate) {
+      const batch = await ctx.repos.batches.findById(candidate.batchId, { session });
+      const intake = batch ? await ctx.repos.years.findById(batch.yearId, { session }) : null;
+      if (intake?.label !== admissionYear) student = null;
+    }
     const user = await users.findByEmail(address, { session });
     if (!isEligible(purpose, { student, user })) {
       if (purpose === "register")

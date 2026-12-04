@@ -12,9 +12,9 @@ export function FinalResultsScreen() {
   const { semester, periodLabel } = useAcademic();
   const { finals, marks, loading, error, reload } = useStudentSemester();
   const final = finals[0];
-  const { busy, notice, setNotice, run } = useAction();
+  const { busy, notice, noticeTone, setNotice, run } = useAction();
   return (
-    <Screen loading={loading && !final} error={error} onRefresh={reload} notice={notice} onDismissNotice={() => setNotice("")}>
+    <Screen loading={loading && !final} error={error} onRefresh={reload} notice={notice} noticeTone={noticeTone} onDismissNotice={() => setNotice("")}>
       <PeriodPicker />
       {final ? (
         <>
@@ -36,7 +36,7 @@ export function FinalResultsScreen() {
           ))}
           <Info
             title="How final marks are calculated"
-            text="Each course mark combines CA and Normal Session marks with the approved weights. A teaching unit's average weights its courses by coefficient; the semester average weights the teaching units by credits. A teaching unit is validated, and its credits earned, at 10/20."
+            text="Each course mark combines its approved assessment components (CA or Medians) with Normal Session marks. A teaching unit's average weights its courses by coefficient; the semester average weights teaching units by credits. A teaching unit is validated at 10/20."
           />
         </>
       ) : (

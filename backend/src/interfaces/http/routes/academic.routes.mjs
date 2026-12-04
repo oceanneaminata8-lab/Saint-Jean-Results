@@ -22,6 +22,7 @@ export function academicRoutes(ctx) {
   r.patch("/semesters/:id/current", ...admin, handle((req) => academic.setCurrentSemester(ctx, req.user, req.params.id)));
   r.get("/programs", auth, handle((req) => academic.list(ctx, "programs", req.user)));
   r.post("/programs", ...admin, handle((req) => academic.createProgram(ctx, req.user, req.body)));
+  r.patch("/programs/:id/language", ...admin, handle((req) => academic.setProgramLanguage(ctx, req.user, req.params.id, req.body)));
   // The official curriculum: semesters S1–S6 → teaching units → courses (coefficient, hours).
   r.get("/programs/:id/curriculum", auth, handle((req) => curriculum.getCurriculum(ctx, req.user, req.params.id)));
   r.get("/programs/:id/versions", auth, handle((req) => curriculum.listProgrammeVersions(ctx, req.user, req.params.id)));
@@ -72,6 +73,7 @@ export function academicRoutes(ctx) {
   r.patch("/courses/:id", ...courseAdmins, handle((req) => courses.updateCourse(ctx, req.user, req.params.id, req.body)));
   r.delete("/courses/:id", ...courseAdmins, handle((req) => courseAdmin.deleteCourse(ctx, req.user, req.params.id)));
   r.get("/courses/:id/assessments", auth, authorize("marks:read"), handle((req) => courses.listAssessments(ctx, req.user, req.params.id)));
-  r.patch("/courses/:id/assessments", ...courseAdmins, handle((req) => courses.setCourseWeights(ctx, req.user, req.params.id, req.body)));
+  r.post("/courses/:id/assessment-proposal", auth, authorize("marks:enter"), handle((req) => courses.proposeAssessmentPlan(ctx, req.user, req.params.id, req.body)));
+  r.patch("/courses/:id/assessment-proposal", ...courseAdmins, handle((req) => courses.reviewAssessmentPlan(ctx, req.user, req.params.id, req.body)));
   return r;
 }

@@ -40,8 +40,8 @@ export const PERMISSIONS = Object.freeze({
   "accounts:manage": [ADMIN],
   // Manage years, semesters, programmes, cohorts
   "academic:manage": [ADMIN],
-  // Course Administrator: the curriculum (teaching units and their courses) and the
-  // course offerings — create, edit, delete, open a year, assign teachers, weights.
+  // Course Administrator: the curriculum and course offerings; assign teachers
+  // and approve teacher-proposed assessment plans.
   "courses:manage": [COURSE_ADMIN, ADMIN],
   // Make the programme available to students (administrative authority).
   "programme:publish": [ADMIN],

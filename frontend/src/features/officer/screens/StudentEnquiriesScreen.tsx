@@ -8,9 +8,9 @@ import { useAction, useQuery } from "../../../core/hooks/useApi";
 export function StudentEnquiriesScreen() {
   const { data, loading, error, reload } = useQuery(enquiries.list);
   const [responses, setResponses] = useState<Record<string, string>>({});
-  const { busy, notice, setNotice, run } = useAction();
+  const { busy, notice, noticeTone, setNotice, run } = useAction();
   return (
-    <Screen loading={loading && !data} error={error} onRefresh={reload} notice={notice} onDismissNotice={() => setNotice("")}>
+    <Screen loading={loading && !data} error={error} onRefresh={reload} notice={notice} noticeTone={noticeTone} onDismissNotice={() => setNotice("")}>
       {(data ?? []).map((e) => (
         <Card key={e.id}>
           <Heading icon="chatbubble-ellipses-outline">

@@ -47,10 +47,10 @@ export function ProgrammeScreen({ route }: Partial<ScreenProps<"Programme">>) {
   useEffect(() => setSemester(own), [own]);
   const selected = curriculum?.semesters.find((s) => s.curriculumSemester === semester);
   const program = curriculum?.program;
-  const { busy, notice, setNotice, run } = useAction();
+  const { busy, notice, noticeTone, setNotice, run } = useAction();
 
   return (
-    <Screen loading={loading && !data} error={error} onRefresh={reload} notice={notice} onDismissNotice={() => setNotice("")}>
+    <Screen loading={loading && !data} error={error} onRefresh={reload} notice={notice} noticeTone={noticeTone} onDismissNotice={() => setNotice("")}>
       {program ? (
         <>
           <Hero
@@ -70,9 +70,9 @@ export function ProgrammeScreen({ route }: Partial<ScreenProps<"Programme">>) {
           )}
           <Card>
             <Heading icon="school-outline">Programme</Heading>
-            <Pair label="Track" value={program.track ?? "—"} />
-            <Pair label="Field" value={program.field ?? "—"} />
-            <Pair label="Major" value={program.major ?? "—"} />
+            <Pair label="Track" value={program.track ?? "Not specified"} />
+            <Pair label="Field" value={program.field ?? "Not specified"} />
+            <Pair label="Major" value={program.major ?? "Not specified"} />
             <Pair label="Duration" value={`${program.durationYears} years · ${program.durationYears * 2} semesters`} />
             <Pair label="Followed by cohorts admitted in" value={program.intakes.join(", ")} />
             {!!program.supervision && <Body small>{program.supervision}</Body>}
@@ -109,7 +109,7 @@ export function ProgrammeScreen({ route }: Partial<ScreenProps<"Programme">>) {
           {selected && (
             <>
               <Card tone="soft">
-                <Heading icon="calendar-outline">{`Year ${selected.level} – Semester ${selected.curriculumSemester}`}</Heading>
+                <Heading icon="calendar-outline">{`Year ${selected.level}, Semester ${selected.curriculumSemester}`}</Heading>
                 <Pair label="Credits" value={String(selected.credits)} />
                 <Pair label="Hours" value={formatHours(selected.hours)} />
                 {isStudent && semester === own && <Tag value="PUBLISHED" label="YOUR CURRENT SEMESTER" />}

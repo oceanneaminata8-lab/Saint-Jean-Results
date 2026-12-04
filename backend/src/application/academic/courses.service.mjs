@@ -19,7 +19,10 @@ export async function courseFor(ctx, session, user, courseId) {
 
 async function withAssessments(ctx, courses) {
   const assessments = await ctx.repos.assessments.findForCourses(courses.map((c) => c._id));
-  return courses.map((c) => ({ ...toApi(c), assessments: assessments.filter((a) => a.courseId === c._id).map(toApi) }));
+  return courses.map((c) => ({
+    ...toApi(c),
+    assessments: assessments.filter((a) => a.courseId === c._id).map((a) => toApi(a)),
+  }));
 }
 
 // Students: enrolled courses. Teachers: assigned courses. Other staff: all.
@@ -75,7 +78,7 @@ export async function createCourse(ctx, actor, body) {
     const cohorts = program ? (await cohortsInYear(ctx, session, program, year)).filter((c) => c.level === unit.level) : [];
     course.batchIds = cohorts.map((cohort) => cohort.batch._id);
     await ctx.repos.courses.insert(course, { session });
-    await ctx.repos.assessments.insertMany(defaultAssessmentsFor(course._id, (order) => `${course._id}:${order + 1}`), { session });
+    await ctx.repos.assessments.insertMany(defaultAssessmentsFor(course._id, (order) => `${course._id}:${order + 1}`, course.level), { session });
     const joinedBy = (await ctx.repos.years.find({}, { session })).filter((y) => y.label <= year.label).map((y) => y._id);
     const members = await ctx.repos.students.find(
       { batchId: { $in: cohorts.map((c) => c.batch._id) }, enrolmentStatus: "ACTIVE", joinedYearId: { $in: joinedBy }, courseIds: { $ne: course._id } },
@@ -170,37 +173,79 @@ export async function updateCourse(ctx, actor, courseId, body) {
 
 export async function listAssessments(ctx, user, courseId) {
   const course = await courseFor(ctx, undefined, user, courseId);
-  return (await ctx.repos.assessments.findForCourses([course._id])).map(toApi);
+  return (await ctx.repos.assessments.findForCourses([course._id])).map((assessment) => toApi(assessment));
 }
 
-// FR11: configurable formula — weights by assessment label for a set of courses.
-export async function applyWeights(ctx, session, actor, courseIds, weights) {
-  checkWeights(weights);
-  const assessments = await ctx.repos.assessments.findForCourses(courseIds, { session });
-  const labels = new Set(assessments.map((a) => a.label));
-  requireThat(Object.keys(weights).every((k) => labels.has(k)), 422, "Unknown assessment in the weights.", "INVALID_WEIGHTS");
-  for (const courseId of courseIds)
-    requireThat(
-      assessments.filter((a) => a.courseId === courseId).every((a) => Object.hasOwn(weights, a.label)),
-      422,
-      "Give a weight for every assessment of the course.",
-      "INVALID_WEIGHTS",
-    );
-  const changed = new Set();
-  for (const a of assessments)
-    if (a.weight !== weights[a.label]) {
-      await ctx.repos.assessments.updateById(a._id, { weight: weights[a.label] }, { session });
-      changed.add(a.courseId);
-    }
-  await audit(ctx, session, actor, "ASSESSMENT_WEIGHTS_SET", courseIds.join(","), null, weights);
-  return [...changed];
-}
-
-export async function setCourseWeights(ctx, actor, courseId, body) {
+export async function proposeAssessmentPlan(ctx, actor, courseId, body) {
   return ctx.tx(async (session) => {
     const course = await courseFor(ctx, session, actor, courseId);
-    const changed = await applyWeights(ctx, session, actor, [course._id], body.weights);
-    if (changed.length) await invalidateOfferingResults(ctx, session, [course]);
+    requireThat(actor.role === ROLES.TEACHER, 403, "Only an assigned teacher can propose an assessment plan.");
+    const assessments = await ctx.repos.assessments.findForCourses([course._id], { session });
+    requireThat(Array.isArray(body.assessments) && body.assessments.length === assessments.length, 422, "Provide a method, procedure and weight for every assessment.");
+    requireThat(!assessments.some((assessment) => assessment.proposal?.status === "PENDING"), 409, "Wait for the administrator to review the current proposal.");
+
+    const proposedById = new Map();
+    for (const row of body.assessments) {
+      const assessmentId = identifier(row.assessmentId, "assessment");
+      requireThat(!proposedById.has(assessmentId), 422, "An assessment is repeated in this proposal.");
+      const weight = row.weight;
+      requireThat(typeof weight === "number" && Number.isFinite(weight) && weight >= 0 && weight <= 100, 422, "Assessment weights must be between 0 and 100.");
+      proposedById.set(assessmentId, {
+        method: text(row.method, "evaluation method", 120),
+        procedure: text(row.procedure, "evaluation procedure", 1000),
+        weight,
+      });
+    }
+    requireThat(assessments.every((assessment) => proposedById.has(assessment._id)), 422, "Include every assessment in the proposal.");
+    checkWeights(Object.fromEntries(assessments.map((assessment) => [assessment._id, proposedById.get(assessment._id).weight])));
+
+    const proposedAt = ctx.now();
+    for (const assessment of assessments) {
+      const proposal = { ...proposedById.get(assessment._id), proposedBy: actor._id, proposedAt, status: "PENDING" };
+      await ctx.repos.assessments.updateById(assessment._id, { proposal }, { session });
+    }
+    await audit(ctx, session, actor, "ASSESSMENT_PLAN_PROPOSED", course._id, null, {
+      assessments: assessments.map((assessment) => ({ assessmentId: assessment._id, ...proposedById.get(assessment._id) })),
+    });
+    return { ok: true };
+  });
+}
+
+export async function reviewAssessmentPlan(ctx, actor, courseId, body) {
+  requireThat(["APPROVE", "REQUEST_CHANGES"].includes(body.action), 422, "Choose whether to approve the plan or request changes.");
+  const reason = body.action === "REQUEST_CHANGES" ? text(body.reason, "change request", 1000) : undefined;
+  return ctx.tx(async (session) => {
+    const course = await courseFor(ctx, session, actor, courseId);
+    assertProgramScope(actor, course.programId);
+    const assessments = await ctx.repos.assessments.findForCourses([course._id], { session });
+    requireThat(assessments.length > 0 && assessments.every((assessment) => assessment.proposal?.status === "PENDING"), 409, "A complete pending assessment proposal is required.");
+    checkWeights(Object.fromEntries(assessments.map((assessment) => [assessment._id, assessment.proposal.weight])));
+    const reviewedAt = ctx.now();
+    let weightsChanged = false;
+    const reviewedProposals = [];
+    for (const assessment of assessments) {
+      const proposal = {
+        ...assessment.proposal,
+        status: body.action === "APPROVE" ? "APPROVED" : "CHANGES_REQUESTED",
+        reviewedBy: actor._id,
+        reviewedAt,
+        reviewReason: reason ?? null,
+      };
+      const changes = { proposal };
+      if (body.action === "APPROVE") {
+        changes.method = assessment.proposal.method;
+        changes.procedure = assessment.proposal.procedure;
+        changes.weight = assessment.proposal.weight;
+        weightsChanged ||= assessment.weight !== assessment.proposal.weight;
+      }
+      await ctx.repos.assessments.updateById(assessment._id, changes, { session });
+      reviewedProposals.push({ assessmentId: assessment._id, ...proposal });
+    }
+    if (body.action === "APPROVE" && weightsChanged) await invalidateOfferingResults(ctx, session, [course]);
+    await audit(ctx, session, actor, body.action === "APPROVE" ? "ASSESSMENT_PLAN_APPROVED" : "ASSESSMENT_PLAN_CHANGES_REQUESTED", course._id, null, {
+      reason: reason ?? null,
+      assessments: reviewedProposals,
+    });
     return { ok: true };
   });
 }

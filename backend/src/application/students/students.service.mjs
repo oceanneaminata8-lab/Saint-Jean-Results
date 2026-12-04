@@ -3,7 +3,7 @@
 import { requireThat, forbidden } from "../../shared/errors.mjs";
 import { boolean, identifier, integer, oneOf, optionalText, studentEmail, studentEmailFor, text } from "../../shared/validation.mjs";
 import { ROLES } from "../../domain/identity/roles.mjs";
-import { ENROLMENT_STATUSES, PUBLICATION, enrolmentChanges, newStudentRecord, visibleEnrolmentStatus } from "../../domain/students/student.mjs";
+import { ENROLMENT_STATUSES, PUBLICATION, enrolmentChanges, isMatriculeForIntake, newStudentRecord, visibleEnrolmentStatus } from "../../domain/students/student.mjs";
 import { assertIntake, cohortLabel, curriculumSemesterOf, isStudyLevel, levelInYear, yearStart } from "../../domain/academic/curriculum.mjs";
 import { parseYearLabel } from "../../domain/academic/academicYear.mjs";
 import { toApi } from "../../container.mjs";
@@ -34,10 +34,15 @@ export async function listStudents(ctx, user, query = {}) {
   const projection = user.role === ROLES.TEACHER ? { matricule: 1, name: 1, courseIds: 1, enrolmentStatus: 1, batchId: 1 } : undefined;
   const rows = await students.find(filter, { projection, sort: { matricule: 1 } });
   if (user.role !== ROLES.ADMIN) return rows.map(toApi);
-  const accounts = await users.find({ studentId: { $in: rows.map((s) => s._id) } }, { projection: { studentId: 1, status: 1 } });
+  const accounts = await users.find({ studentId: { $in: rows.map((s) => s._id) } }, { projection: { studentId: 1, status: 1, profilePicture: 1 } });
   return rows.map((s) => {
     const account = accounts.find((a) => a.studentId === s._id);
-    return { ...toApi(s), accountId: account?._id ?? null, accountStatus: account?.status ?? "NOT_REGISTERED" };
+    return {
+      ...toApi(s),
+      accountId: account?._id ?? null,
+      accountStatus: account?.status ?? "NOT_REGISTERED",
+      profilePicture: account?.profilePicture ?? null,
+    };
   });
 }
 
@@ -74,10 +79,32 @@ export async function updateStudent(ctx, actor, studentId, body) {
     requireThat(student, 404, "Student not found.");
     if (actor.role === ROLES.ADMIN && Array.isArray(actor.managedProgramIds) && !actor.managedProgramIds.includes("*"))
       requireThat(actor.managedProgramIds.includes(student.programId), 403, "This student is outside your administrator scope.");
-    if (actor.role !== ROLES.ADMIN && ["name", "courseIds", "batchId"].some((f) => body[f] !== undefined))
+    if (actor.role !== ROLES.ADMIN && ["name", "courseIds", "batchId", "matricule", "email"].some((f) => body[f] !== undefined))
       throw forbidden("Results Officers can update the academic status only.");
     let changes = {};
     if (body.name !== undefined) changes.name = text(body.name, "name");
+    if (body.matricule !== undefined) {
+      const targetBatchId = body.batchId === undefined ? student.batchId : identifier(body.batchId, "batch");
+      const targetBatch = await batches.findById(targetBatchId, { session });
+      const intake = targetBatch && await ctx.repos.years.findById(targetBatch.yearId, { session });
+      const matricule = text(body.matricule, "matricule", 50).toUpperCase();
+      requireThat(targetBatch && intake && isMatriculeForIntake(matricule, intake.label), 422, `The matricule must match the admission year of the selected batch.`, "INVALID_MATRICULE");
+      const existingMatricule = await students.findByMatricule(matricule, { session });
+      requireThat(!existingMatricule || existingMatricule._id === student._id, 409, "This matricule already belongs to another student.");
+      changes.matricule = matricule;
+    }
+    if (body.email !== undefined) {
+      const address = studentEmail(body.email);
+      if (address !== student.email) {
+        const account = await users.findOne({ studentId: student._id }, { session });
+        requireThat(!account, 409, "A registered student email can only be changed through a verified identity update.");
+        const existingStudent = await students.findByEmail(address, { session });
+        const existingUser = await users.findByEmail(address, { session });
+        requireThat(!existingStudent || existingStudent._id === student._id, 409, "This email already belongs to another student.");
+        requireThat(!existingUser, 409, "This email already belongs to another account.");
+        changes.email = address;
+      }
+    }
     if (body.enrolmentStatus !== undefined)
       changes = { ...changes, ...enrolmentChanges(student, oneOf(body.enrolmentStatus, ENROLMENT_STATUSES, "enrolment status")) };
     if (body.statusPublished !== undefined)
@@ -194,6 +221,12 @@ export async function importStudents(ctx, actor, body) {
         requireThat(intake, 422, `The academic year ${intakeLabel} (admission of ${matricule}) does not exist.`);
       }
       assertIntake(program, intake.label);
+      requireThat(
+        isMatriculeForIntake(matricule, intake.label),
+        422,
+        `${matricule} must match the admission year ${intake.label} (e.g. 2425L001).`,
+        "INVALID_MATRICULE",
+      );
       if (!batch) batch = await batches.findCohort(program._id, intake._id, { session });
       if (!batch)
         batch = await batches.insert({ _id: ctx.id(), label: cohortLabel(program, intake.label), programId: program._id, yearId: intake._id }, { session });

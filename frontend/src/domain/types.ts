@@ -13,6 +13,7 @@ export type User = {
   id: string;
   name: string;
   email: string;
+  profilePicture?: string | null;
   role: Role;
   status: "ACTIVE" | "DISABLED";
   studentId: string | null;
@@ -38,6 +39,7 @@ export type Program = {
   degree: string;
   track?: string;
   field?: string;
+  language?: "ANGLOPHONE" | "FRANCOPHONE" | "UNASSIGNED";
   major?: string;
   specialization?: string;
   option?: string;
@@ -93,10 +95,23 @@ export type Academic = {
 export type Assessment = {
   id: string;
   courseId: string;
-  type: "CA" | "NORMAL_SESSION";
+  type: "CA" | "MEDIAN" | "NORMAL_SESSION";
   label: string;
   weight: number;
   order: number;
+  method?: string | null;
+  procedure?: string | null;
+  proposal?: {
+    method: string;
+    procedure: string;
+    weight: number;
+    proposedBy: string;
+    proposedAt: string;
+    status: "PENDING" | "APPROVED" | "CHANGES_REQUESTED";
+    reviewedBy?: string | null;
+    reviewedAt?: string | null;
+    reviewReason?: string | null;
+  } | null;
 };
 export type Course = {
   id: string;
@@ -139,7 +154,7 @@ export type ResultMark = {
   curriculumSemester: number;
   assessmentId: string;
   assessmentLabel: string;
-  assessmentType: "CA" | "NORMAL_SESSION";
+  assessmentType: "CA" | "MEDIAN" | "NORMAL_SESSION";
   semesterId: string;
   score: number;
   maxScore: number;
@@ -191,12 +206,14 @@ export type StudentRecord = {
   email?: string;
   programId?: string;
   batchId: string;
+  joinedYearId?: string;
   level?: number;
   enrolmentStatus: "ACTIVE" | "SUSPENDED" | "WITHDRAWN";
   statusPublication?: "DRAFT" | "PUBLISHED";
   courseIds: string[];
   accountId?: string | null;
   accountStatus?: "ACTIVE" | "DISABLED" | "NOT_REGISTERED";
+  profilePicture?: string | null;
 };
 export type SheetRow = { student: { id: string; matricule: string; name: string }; mark: Mark | null; authorised: boolean };
 export type Sheet = { course: Course; assessment: Assessment; rows: SheetRow[] };
@@ -206,6 +223,7 @@ export type Authorisation = {
   requestedBy: string;
   requestedName: string;
   reason: string;
+  decisionReason?: string | null;
   decision: "PENDING" | "GRANTED" | "DENIED";
   expiresAt: string | null;
   used: boolean;

@@ -8,7 +8,7 @@ export type RootStackParamList = {
   Welcome: undefined;
   SignIn: { notice?: string } | undefined;
   RequestCode: { purpose: Purpose };
-  VerifyCode: { purpose: Purpose; email: string; matricule?: string; challenge: Challenge };
+  VerifyCode: { purpose: Purpose; email: string; matricule?: string; batchYear?: string; challenge: Challenge };
   SetPassword: { purpose: Purpose; challengeId: string; activationToken: string };
   // Signed in: role tabs + detail screens
   Tabs: NavigatorScreenParams<Record<string, undefined>> | undefined;

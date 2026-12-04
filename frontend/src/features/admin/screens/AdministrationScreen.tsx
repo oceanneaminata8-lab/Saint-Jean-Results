@@ -11,12 +11,30 @@ import type { ScreenProps } from "../../../app/navigation/types";
 export function AdministrationScreen({ navigation }: ScreenProps<"Tabs">) {
   const me = useMe();
   const { data, loading, error, reload } = useQuery(async () => {
-    const [s, u, c, a] = await Promise.all([students.list(), users.list(), academic.courses(), authorisations.list()]);
+    const [s, u, c, a, structure] = await Promise.all([
+      students.list(),
+      users.list(),
+      academic.courses(),
+      authorisations.list(),
+      academic.overview(),
+    ]);
+    const batchGroups = [...new Set(structure.batches.map((batch) => batch.yearId))]
+      .map((yearId) => {
+        const batches = structure.batches.filter((batch) => batch.yearId === yearId);
+        return {
+          yearId,
+          label: structure.years.find((year) => year.id === yearId)?.label ?? "Admission year",
+          classes: batches.length,
+          students: s.filter((student) => batches.some((batch) => batch.id === student.batchId)).length,
+        };
+      })
+      .sort((left, right) => right.label.localeCompare(left.label));
     return {
       students: s.length,
       teachers: u.filter((x) => x.role === "TEACHER").length,
       courses: c.length,
       pending: a.filter((x) => x.decision === "PENDING").length,
+      batchGroups,
     };
   });
   const tiles: [string, string, string, IconName][] = [
@@ -35,7 +53,11 @@ export function AdministrationScreen({ navigation }: ScreenProps<"Tabs">) {
       />
       <Section>Manage your institution</Section>
       {tiles.map(([title, description, tab, icon]) => (
-        <Pressable key={tab} onPress={() => navigation.navigate("Tabs", { screen: tab })}>
+        <Pressable
+          key={tab}
+          onPress={() => navigation.navigate("Tabs", { screen: tab })}
+          style={({ pressed }) => pressed && ui.pressFeedback}
+        >
           <Card>
             <Heading icon={icon}>{title}</Heading>
             <Body>{description}</Body>
@@ -43,6 +65,23 @@ export function AdministrationScreen({ navigation }: ScreenProps<"Tabs">) {
           </Card>
         </Pressable>
       ))}
+      <Section>Student batches</Section>
+      {(data?.batchGroups ?? []).length ? (
+        data!.batchGroups.map((group) => (
+          <Card key={group.yearId}>
+            <Heading icon="people-outline">{`${group.label} admission batch`}</Heading>
+            <Body>{`${group.classes} programme classes · ${group.students} students`}</Body>
+            <Button
+              secondary
+              label="Open batch rosters"
+              icon="arrow-forward"
+              onPress={() => navigation.navigate("Tabs", { screen: "Accounts" })}
+            />
+          </Card>
+        ))
+      ) : (
+        <Info title="No student batches yet" text="Create a batch or import official student records from Student & staff accounts. No sample student data is preloaded here." />
+      )}
       <Info title="Clear separation of duties" text="Account access and result publication are managed separately. Only results officers publish academic marks." />
       <Button secondary label="Attestations of rank · sign per class" icon="document-text-outline" onPress={() => navigation.navigate("Attestations")} />
       <Button

@@ -1,0 +1,208 @@
+{
+  "version": 1,
+  "sessionId": "e43602c5-b1f8-40f3-a81c-4727ec51db0a",
+  "profileId": "conservative",
+  "observedActions": [],
+  "blockedAttempts": [],
+  "chainEntries": [],
+  "nextChainCounter": 1,
+  "activePermits": [],
+  "activeAuthorizations": [],
+  "loadedInstructions": [],
+  "activeSubagents": [],
+  "trackedTasks": [],
+  "stopGate": {
+    "lastBlockedSignature": null,
+    "lastBlockedAt": null
+  },
+  "subagentStopGate": {
+    "lastBlockedSignature": null,
+    "lastBlockedAt": null,
+    "lastAgentId": null
+  },
+  "persistedBrief": {
+    "briefId": "hook_brief_e43602c5-b1f8-40f3-a81c-4727ec51db0a",
+    "inScope": [],
+    "outOfScope": [],
+    "controlRodProfile": {
+      "profileId": "conservative",
+      "profileLabel": "Conservative",
+      "domainRules": [
+        {
+          "domainId": "pricing_quote_logic",
+          "label": "Pricing / quote logic",
+          "filePatterns": [
+            "**/*pricing*.*",
+            "**/*quote*.*"
+          ],
+          "operationTypes": [
+            "modify_logic",
+            "change_rules"
+          ],
+          "autonomyLevel": "HARD_STOP",
+          "justification": "Starter profile 'conservative' posture for Pricing / quote logic."
+        },
+        {
+          "domainId": "customer_data_pii",
+          "label": "Customer data / PII",
+          "filePatterns": [
+            "**/*customer*.*",
+            "**/*pii*.*"
+          ],
+          "operationTypes": [
+            "read_data",
+            "write_data"
+          ],
+          "autonomyLevel": "HARD_STOP",
+          "justification": "Starter profile 'conservative' posture for Customer data / PII."
+        },
+        {
+          "domainId": "database_schema",
+          "label": "Database schema",
+          "filePatterns": [
+            "**/*schema*.*",
+            "migrations/**"
+          ],
+          "operationTypes": [
+            "ddl_change",
+            "migration_change"
+          ],
+          "autonomyLevel": "HARD_STOP",
+          "justification": "Starter profile 'conservative' posture for Database schema."
+        },
+        {
+          "domainId": "protected_destructive_ops",
+          "label": "Protected / destructive ops",
+          "filePatterns": [
+            "**/*"
+          ],
+          "operationTypes": [
+            "delete",
+            "destructive_operation"
+          ],
+          "autonomyLevel": "HARD_STOP",
+          "justification": "Starter profile 'conservative' posture for Protected / destructive ops."
+        },
+        {
+          "domainId": "auth_security_surfaces",
+          "label": "Auth / security surfaces",
+          "filePatterns": [
+            "**/auth.*",
+            "**/auth-*.*",
+            "**/auth_*.*",
+            "**/*-auth.*",
+            "**/*_auth.*",
+            "**/*.auth.*",
+            "**/*oauth*.*",
+            "**/*authent*.*",
+            "**/*authoriz*.*",
+            "**/*authz*.*",
+            "**/*security*.*"
+          ],
+          "operationTypes": [
+            "auth_change",
+            "security_change"
+          ],
+          "autonomyLevel": "HARD_STOP",
+          "justification": "Starter profile 'conservative' posture for Auth / security surfaces."
+        },
+        {
+          "domainId": "existing_file_modification",
+          "label": "Existing file modification",
+          "filePatterns": [
+            "**/*"
+          ],
+          "operationTypes": [
+            "modify_existing_file"
+          ],
+          "autonomyLevel": "SUPERVISED",
+          "justification": "Starter profile 'conservative' posture for Existing file modification."
+        },
+        {
+          "domainId": "new_file_creation",
+          "label": "New file creation",
+          "filePatterns": [
+            "**/*"
+          ],
+          "operationTypes": [
+            "create_new_file"
+          ],
+          "autonomyLevel": "SUPERVISED",
+          "justification": "Starter profile 'conservative' posture for New file creation."
+        },
+        {
+          "domainId": "ui_styling_content",
+          "label": "UI / styling / content",
+          "filePatterns": [
+            "**/*ui*.*",
+            "**/*style*.*",
+            "**/*.css",
+            "**/*.html"
+          ],
+          "operationTypes": [
+            "ui_change",
+            "content_change"
+          ],
+          "autonomyLevel": "SUPERVISED",
+          "justification": "Starter profile 'conservative' posture for UI / styling / content."
+        },
+        {
+          "domainId": "documentation_comments",
+          "label": "Documentation / comments",
+          "filePatterns": [
+            "docs/**",
+            "**/*.md"
+          ],
+          "operationTypes": [
+            "documentation_change",
+            "comment_change"
+          ],
+          "autonomyLevel": "FULL_AUTO",
+          "justification": "Starter profile 'conservative' posture for Documentation / comments."
+        },
+        {
+          "domainId": "test_files",
+          "label": "Test files",
+          "filePatterns": [
+            "tests/**",
+            "**/*.test.*",
+            "**/*.spec.*"
+          ],
+          "operationTypes": [
+            "test_change",
+            "test_creation"
+          ],
+          "autonomyLevel": "SUPERVISED",
+          "justification": "Starter profile 'conservative' posture for Test files."
+        }
+      ]
+    },
+    "source": "hook_runtime",
+    "createdAt": "2026-12-04T05:43:27.688Z"
+  },
+  "persistedReceipt": null,
+  "lastWalk": null,
+  "lastFireBreak": null,
+  "lastUserPromptSubmit": null,
+  "lastConfigChange": null,
+  "lastPermissionDenied": null,
+  "lastNotification": null,
+  "lastSubagentStop": null,
+  "lastTaskLifecycle": null,
+  "lastTeammateIdle": null,
+  "lastStopFailure": null,
+  "lastPostCompact": null,
+  "lastSessionEnd": null,
+  "lastElicitation": null,
+  "lastElicitationResult": null,
+  "sessionStart": {
+    "source": "startup",
+    "startedAt": "2026-12-04T05:43:27.688Z"
+  },
+  "recovery": {
+    "status": "not_required",
+    "detail": "No compaction recovery required for this startup source.",
+    "source": "startup",
+    "checkedAt": "2026-12-04T05:43:27.688Z"
+  }
+}

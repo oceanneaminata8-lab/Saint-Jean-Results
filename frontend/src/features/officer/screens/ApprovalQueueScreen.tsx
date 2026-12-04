@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { Pressable } from "react-native";
 import { Screen } from "../../../ui/Screen";
 import { PeriodPicker } from "../../../ui/PeriodPicker";
-import { Body, Button, Card, Chips, Heading, Hero, Info, Pair } from "../../../ui/ui";
+import { Body, Button, Card, Chips, Heading, Hero, Info, Pair, ui } from "../../../ui/ui";
 import { useAcademic } from "../../../core/academic/AcademicContext";
 import { academic, enquiries, marks as marksApi } from "../../../core/api/endpoints";
 import type { Stage } from "../../../domain/types";
@@ -43,6 +43,7 @@ export function ApprovalQueueScreen({ navigation }: ScreenProps<"Tabs">) {
           <Pressable
             key={`${g.courseId}|${g.assessmentId}`}
             onPress={() => navigation.navigate("ReviewSubmission", { courseId: g.courseId, assessmentId: g.assessmentId })}
+              style={({ pressed }) => pressed && ui.pressFeedback}
           >
             <Card>
               <Heading icon="book-outline">{course?.title ?? g.courseId}</Heading>

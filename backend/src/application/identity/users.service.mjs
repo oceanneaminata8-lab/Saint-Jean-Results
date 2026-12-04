@@ -37,6 +37,27 @@ export async function markNotificationRead(ctx, user, notificationId) {
   return { ok: true };
 }
 
+function profilePictureValue(value) {
+  if (value === null) return null;
+  requireThat(typeof value === "string" && value.length <= 400_000, 422, "Choose a profile photo smaller than 256 KB.");
+  const match = /^data:image\/(?:jpeg|png);base64,([A-Za-z0-9+/]+={0,2})$/.exec(value);
+  requireThat(match, 422, "Choose a JPEG or PNG profile photo.");
+  const bytes = Buffer.from(match[1], "base64");
+  requireThat(bytes.length > 0 && bytes.length <= 256 * 1024, 422, "Choose a profile photo smaller than 256 KB.");
+  return value;
+}
+
+export async function updateProfilePicture(ctx, user, body) {
+  const profilePicture = profilePictureValue(body.profilePicture);
+  return ctx.tx(async (session) => {
+    const current = await ctx.repos.users.findById(user._id, { session });
+    requireThat(current, 404, "Account not found.");
+    await ctx.repos.users.updateById(current._id, { profilePicture }, { session });
+    await audit(ctx, session, user, "PROFILE_PICTURE_UPDATED", current._id, { profilePicture: current.profilePicture ?? null }, { profilePicture });
+    return { ok: true };
+  });
+}
+
 export async function listUsers(ctx, actor, query = {}) {
   const filters = [];
   if (query.role) filters.push({ role: oneOf(query.role, Object.values(ROLES), "role") });

@@ -2,17 +2,17 @@
 import React, { useLayoutEffect } from "react";
 import { Screen } from "../../../ui/Screen";
 import { Body, Button, Card, Heading, Hero, Info, Pair } from "../../../ui/ui";
-import { useStudentSemester } from "../useStudentSemester";
+import { useStudentHistory } from "../useStudentSemester";
 import type { ScreenProps } from "../../../app/navigation/types";
 
 export function CourseResultsScreen({ navigation, route }: ScreenProps<"CourseResults">) {
-  const { courses, markFor, loading, error, reload } = useStudentSemester();
+  const { courses, markFor, loading, error, reload } = useStudentHistory();
   const course = courses.find((c) => c.id === route.params.courseId);
   useLayoutEffect(() => {
     if (course) navigation.setOptions({ title: course.title });
   }, [navigation, course]);
   const marks = course?.assessments.map((a) => ({ a, mark: markFor(course.id, a.id) })) ?? [];
-  const firstCa = marks.find((m) => m.a.type === "CA" && m.mark);
+  const firstPublished = marks.find((m) => m.mark);
   return (
     <Screen loading={loading && !course} error={error} onRefresh={reload}>
       {course ? (
@@ -21,10 +21,10 @@ export function CourseResultsScreen({ navigation, route }: ScreenProps<"CourseRe
             {course.code} · coef. {course.coefficient} · {course.teachingUnit.code} {course.teachingUnit.title} ({course.teachingUnit.credits} credits) · S{course.curriculumSemester} · out of {course.maxScore}
           </Body>
           <Hero
-            label="Continuous assessment"
+            label="Published assessments"
             detail="Published results only"
-            value={firstCa?.mark ? `${firstCa.mark.score} / ${course.maxScore}` : "Not published"}
-            extra={firstCa?.a.label}
+            value={firstPublished?.mark ? `${firstPublished.mark.score} / ${course.maxScore}` : "Not published"}
+            extra={firstPublished?.a.label}
           />
           <Card>
             <Heading icon="clipboard-outline">Assessment breakdown</Heading>

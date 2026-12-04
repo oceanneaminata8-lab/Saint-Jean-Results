@@ -34,9 +34,10 @@ export function newAuthorisation({ id, mark, requestedBy, requestedName, reason,
   };
 }
 
-export function decision(value, actorId, now) {
+export function decision(value, actorId, now, reason) {
   return {
     decision: value,
+    decisionReason: reason,
     grantedBy: actorId,
     decidedAt: now,
     expiresAt: value === DECISIONS.GRANTED ? new Date(now.getTime() + GRANT_MS) : null,

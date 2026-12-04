@@ -38,7 +38,7 @@ const theme = { ...DefaultTheme, colors: { ...DefaultTheme.colors, primary: colo
 const screenOptions = {
   headerTintColor: colors.blue,
   headerTitleStyle: { color: colors.ink, fontWeight: "700" as const },
-  headerStyle: { backgroundColor: colors.bg },
+  headerStyle: { backgroundColor: "rgba(255,255,255,0.88)" },
   headerShadowVisible: false,
   contentStyle: { backgroundColor: colors.bg },
 };

@@ -43,6 +43,7 @@ export const programs = collection({
     degree: str("Degree awarded"),
     track: str("Purpose / track"),
     field: str("Field"),
+    language: enumOf(["ANGLOPHONE", "FRANCOPHONE", "UNASSIGNED"], "Language stream for class grouping"),
     major: str("Major (mention)"),
     specialization: str("Specialization (parcours)"),
     option: str("Option"),
@@ -134,14 +135,31 @@ export const courses = collection({
 
 export const assessments = collection({
   name: "assessments",
-  description: "Assessments of a course (CA | NORMAL_SESSION); weights per course total 100 %.",
+  description: "Assessments of a course (CA | MEDIAN | NORMAL_SESSION); proposed methods and weights require administrator approval.",
   required: ["courseId", "type", "label", "weight", "order"],
   properties: {
     courseId: str("→ courses._id"),
-    type: enumOf(["CA", "NORMAL_SESSION"], "Assessment type"),
+    type: enumOf(["CA", "MEDIAN", "NORMAL_SESSION"], "Assessment type"),
     label: str("e.g. CA 1"),
     weight: num("Weight in % (0–100)", { minimum: 0, maximum: 100 }),
     order: int("Display order"),
+    method: strOrNull("Approved evaluation method"),
+    procedure: strOrNull("Approved evaluation procedure"),
+    proposal: {
+      bsonType: ["object", "null"],
+      required: ["method", "procedure", "weight", "proposedBy", "proposedAt", "status"],
+      properties: {
+        method: str("Teacher-proposed evaluation method"),
+        procedure: str("Teacher-proposed evaluation procedure"),
+        weight: num("Teacher-proposed weight in %", { minimum: 0, maximum: 100 }),
+        proposedBy: str("→ users._id of proposing teacher"),
+        proposedAt: date("Proposal submission time"),
+        status: enumOf(["PENDING", "APPROVED", "CHANGES_REQUESTED"], "Administrator review status"),
+        reviewedBy: strOrNull("→ users._id of reviewing administrator"),
+        reviewedAt: dateOrNull("Administrator decision time"),
+        reviewReason: strOrNull("Requested changes"),
+      },
+    },
   },
   indexes: [[{ courseId: 1, label: 1 }, { unique: true }]],
 });

@@ -1,6 +1,5 @@
 // Liquid-glass icon tile: a frosted, softly lit rounded square with a glossy
 // top edge and a tinted glyph. Used for headings, tabs, list rows and heroes.
-import React from "react";
 import { StyleSheet, View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
@@ -26,7 +25,7 @@ export function GlassIcon({ name, size = 40, tone = "blue", active = false }: { 
       style={[
         s.tile,
         { width: size, height: size, borderRadius: radius, borderColor: t.border, boxShadow: `0 ${Math.round(size * 0.14)}px ${Math.round(size * 0.34)}px ${t.shadow}` },
-        active && { borderColor: t.glyph },
+        active && { borderColor: t.glyph, boxShadow: `0 0 0 3px ${t.shadow}, 0 ${Math.round(size * 0.18)}px ${Math.round(size * 0.38)}px ${t.shadow}` },
       ]}
     >
       <LinearGradient colors={t.fill} start={{ x: 0.1, y: 0 }} end={{ x: 0.9, y: 1 }} style={[StyleSheet.absoluteFill, { borderRadius: radius }]} />

@@ -58,11 +58,13 @@ test("only administrators manage accounts (RBAC, Table 5)", async (t) => {
   expectStatus(assert, await u.admin.get("/audit-logs"), 200);
 });
 
-test("registration requires the active matricule/email pair and consumes codes once (FR2, FR3)", async (t) => {
+test("registration requires the active matricule/email/batch pair and consumes codes once (FR2, FR3)", async (t) => {
   const f = await fixture(t);
-  expectStatus(assert, await f.call("POST", "/auth/register", { body: { email: "sarah.etame@saintjeaningenieur.org", matricule: "WRONG" } }), 422);
-  expectStatus(assert, await f.call("POST", "/auth/register", { body: { email: "kevin.abena@saintjeaningenieur.org", matricule: "ISJ24-LP-0144" } }), 422);
-  const ch = expectStatus(assert, await f.call("POST", "/auth/register", { body: { email: "sarah.etame@saintjeaningenieur.org", matricule: "isj24-lp-0144" } }), 200);
+  expectStatus(assert, await f.call("POST", "/auth/register", { body: { email: "sarah.etame@saintjeaningenieur.org", matricule: "ISJ24-LP-0144" } }), 422);
+  expectStatus(assert, await f.call("POST", "/auth/register", { body: { email: "sarah.etame@saintjeaningenieur.org", matricule: "WRONG", batchYear: "2024-2025" } }), 422);
+  expectStatus(assert, await f.call("POST", "/auth/register", { body: { email: "kevin.abena@saintjeaningenieur.org", matricule: "ISJ24-LP-0144", batchYear: "2024-2025" } }), 422);
+  expectStatus(assert, await f.call("POST", "/auth/register", { body: { email: "sarah.etame@saintjeaningenieur.org", matricule: "ISJ24-LP-0144", batchYear: "2025-2026" } }), 422);
+  const ch = expectStatus(assert, await f.call("POST", "/auth/register", { body: { email: "sarah.etame@saintjeaningenieur.org", matricule: "isj24-lp-0144", batchYear: "2024-2025" } }), 200);
   assert.match(ch.developmentCode, /^\d{6}$/);
   expectStatus(assert, await f.call("POST", "/auth/verify", { body: { challengeId: ch.challengeId, code: "000000" } }), 422);
   const verified = expectStatus(assert, await f.call("POST", "/auth/verify", { body: { challengeId: ch.challengeId, code: ch.developmentCode } }), 200);
@@ -74,17 +76,17 @@ test("registration requires the active matricule/email pair and consumes codes o
   assert.equal(logged.user.role, "STUDENT");
   assert.equal(logged.user.studentId, "sarah");
   // A second registration for the same record is refused.
-  expectStatus(assert, await f.call("POST", "/auth/register", { body: { email: "sarah.etame@saintjeaningenieur.org", matricule: "ISJ24-LP-0144" } }), 422);
+  expectStatus(assert, await f.call("POST", "/auth/register", { body: { email: "sarah.etame@saintjeaningenieur.org", matricule: "ISJ24-LP-0144", batchYear: "2024-2025" } }), 422);
 });
 
 test("verification locks after five wrong codes and expires after ten minutes", async (t) => {
   const f = await fixture(t);
-  const ch = (await f.call("POST", "/auth/register", { body: { email: "kevin.abena@saintjeaningenieur.org", matricule: "ISJ24-LP-0145" } })).data;
+  const ch = (await f.call("POST", "/auth/register", { body: { email: "kevin.abena@saintjeaningenieur.org", matricule: "ISJ24-LP-0145", batchYear: "2024-2025" } })).data;
   for (let i = 0; i < 5; i++)
     expectStatus(assert, await f.call("POST", "/auth/verify", { body: { challengeId: ch.challengeId, code: "000000" } }), 422);
   expectStatus(assert, await f.call("POST", "/auth/verify", { body: { challengeId: ch.challengeId, code: ch.developmentCode } }), 422);
   f.advance(61_000);
-  const again = (await f.call("POST", "/auth/register", { body: { email: "kevin.abena@saintjeaningenieur.org", matricule: "ISJ24-LP-0145" } })).data;
+  const again = (await f.call("POST", "/auth/register", { body: { email: "kevin.abena@saintjeaningenieur.org", matricule: "ISJ24-LP-0145", batchYear: "2024-2025" } })).data;
   f.advance(600_001);
   expectStatus(assert, await f.call("POST", "/auth/verify", { body: { challengeId: again.challengeId, code: again.developmentCode } }), 422);
 });

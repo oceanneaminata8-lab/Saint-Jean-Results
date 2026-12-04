@@ -45,25 +45,30 @@ export function useQuery<T>(load: () => Promise<T>, deps: unknown[] = []) {
 export function useAction() {
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
+  const [noticeTone, setNoticeTone] = useState<"success" | "error" | "info">("info");
+  const setNoticeMessage = useCallback((message: string, tone: "success" | "error" | "info" = "info") => {
+    setNotice(message);
+    setNoticeTone(message ? tone : "info");
+  }, []);
   const run = useCallback(
     async (action: () => Promise<unknown>, success = "", after?: () => unknown) => {
       if (busy) return false;
       setBusy(true);
-      setNotice("");
+      setNoticeMessage("");
       try {
         await action();
         // An empty success message keeps a notice the action set itself.
-        if (success) setNotice(success);
+        if (success) setNoticeMessage(success, "success");
         await after?.();
         return true;
       } catch (e) {
-        setNotice((e as Error).message);
+        setNoticeMessage((e as Error).message, "error");
         return false;
       } finally {
         setBusy(false);
       }
     },
-    [busy],
+    [busy, setNoticeMessage],
   );
-  return { busy, notice, setNotice, run };
+  return { busy, notice, noticeTone, setNotice: setNoticeMessage, run };
 }

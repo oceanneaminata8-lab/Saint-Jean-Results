@@ -9,12 +9,12 @@ import type { ScreenProps } from "../../../app/navigation/types";
 export function PublishResultsScreen({ navigation, route }: ScreenProps<"PublishResults">) {
   const { courseId, assessmentId } = route.params;
   const sheet = useQuery(() => marksApi.sheet(courseId, assessmentId), [courseId, assessmentId]);
-  const { busy, notice, setNotice, run } = useAction();
+  const { busy, notice, noticeTone, setNotice, run } = useAction();
   const rows = sheet.data?.rows ?? [];
   const validated = rows.filter((r) => r.mark?.status === "VALIDATED").map((r) => r.mark!.id);
   const published = rows.filter((r) => r.mark?.status === "PUBLISHED").length;
   return (
-    <Screen loading={sheet.loading && !sheet.data} error={sheet.error} onRefresh={sheet.reload} notice={notice} onDismissNotice={() => setNotice("")}>
+    <Screen loading={sheet.loading && !sheet.data} error={sheet.error} onRefresh={sheet.reload} notice={notice} noticeTone={noticeTone} onDismissNotice={() => setNotice("")}>
       <Hero
         label={validated.length ? "Ready to publish" : "Publication status"}
         detail={`${sheet.data?.course.title ?? ""} · ${sheet.data?.assessment.label ?? ""}`}

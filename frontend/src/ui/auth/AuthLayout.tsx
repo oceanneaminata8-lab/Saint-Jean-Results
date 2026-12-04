@@ -17,7 +17,8 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { LinearGradient } from "expo-linear-gradient";
-import { Ionicons } from "@expo/vector-icons";
+import { APP_NAME } from "../theme";
+import { GlassIcon } from "../GlassIcon";
 import { AuthBackground, GlassIconButton, GlassNotice, glass, type IconName } from "./AuthKit";
 
 // Fades and lifts its children in once, on mount.
@@ -62,12 +63,15 @@ export function AuthScreen({
       <SafeAreaView style={{ flex: 1 }} edges={["top", "bottom"]}>
         <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
           <ScrollView contentContainerStyle={s.scroll} keyboardShouldPersistTaps="handled">
-            <View style={s.topBar}>{onBack && <GlassIconButton icon="chevron-back" label="Back" onPress={onBack} />}</View>
+            <View style={s.topBar}>
+              {onBack ? <GlassIconButton icon="chevron-back" label="Back" onPress={onBack} /> : <View />}
+              <Text style={s.brandText}>{APP_NAME}</Text>
+            </View>
             <View style={s.column}>
               <Reveal style={{ alignItems: "center", gap: 18 }}>
                 <View style={s.badge}>
                   <LinearGradient colors={["rgba(255,255,255,0.95)", "rgba(226,235,255,0.75)"]} style={s.badgeInner}>
-                    <Ionicons name={icon} size={42} color={glass.blue} />
+                    <GlassIcon name={icon} size={64} active />
                   </LinearGradient>
                 </View>
                 <View style={{ alignItems: "center", gap: 8 }}>
@@ -90,12 +94,10 @@ export function AuthScreen({
 
 // Frosted information card with an icon, a title and readable body text.
 export function GlassCard({ icon, title, text, tone = "info", children }: { icon: IconName; title: string; text?: string; tone?: "info" | "dev"; children?: React.ReactNode }) {
-  const color = tone === "dev" ? "#1D7A46" : glass.blue;
+  const iconTone = tone === "dev" ? "green" : "blue";
   return (
     <View style={[s.card, tone === "dev" && { borderColor: "rgba(29,122,70,0.25)" }]}>
-      <View style={[s.cardIcon, tone === "dev" && { backgroundColor: "rgba(223,245,231,0.9)" }]}>
-        <Ionicons name={icon} size={22} color={color} />
-      </View>
+      <GlassIcon name={icon} size={40} tone={iconTone} />
       <View style={{ flex: 1, gap: 4 }}>
         <Text style={s.cardTitle}>{title}</Text>
         {!!text && <Text style={s.cardText}>{text}</Text>}
@@ -113,9 +115,9 @@ export function GlassButton({ label, icon, onPress, disabled = false }: { label:
       accessibilityState={{ disabled }}
       disabled={disabled}
       onPress={onPress}
-      style={({ pressed }) => [s.secondary, { opacity: disabled ? 0.5 : pressed ? 0.8 : 1 }]}
+      style={({ pressed }) => [s.secondary, pressed && s.secondaryPressed, { opacity: disabled ? 0.5 : 1 }]}
     >
-      <Ionicons name={icon} size={20} color={glass.blue} />
+      <GlassIcon name={icon} size={32} />
       <Text style={s.secondaryText}>{label}</Text>
     </Pressable>
   );
@@ -123,7 +125,12 @@ export function GlassButton({ label, icon, onPress, disabled = false }: { label:
 
 export function TextLink({ children, onPress }: { children: string; onPress: () => void }) {
   return (
-    <Pressable accessibilityRole="link" onPress={onPress} hitSlop={8} style={{ alignSelf: "center", paddingVertical: 4 }}>
+    <Pressable
+      accessibilityRole="link"
+      onPress={onPress}
+      hitSlop={8}
+      style={({ pressed }) => [s.textLinkPress, pressed && s.textLinkPressed]}
+    >
       <Text style={s.link}>{children}</Text>
     </Pressable>
   );
@@ -133,11 +140,12 @@ export function TextLink({ children, onPress }: { children: string; onPress: () 
 // code autofill (one-time-code) working.
 export function GlassCodeInput({ value, onChange }: { value: string; onChange: (s: string) => void }) {
   const ref = useRef<React.ComponentRef<typeof TextInput>>(null);
+  const [focused, setFocused] = React.useState(false);
   return (
     <Pressable onPress={() => ref.current?.focus()} accessibilityLabel="Enter verification code">
       <View style={{ flexDirection: "row", gap: 8 }}>
         {Array.from({ length: 6 }, (_, i) => {
-          const active = value.length === i;
+          const active = focused && value.length === i && i < 6;
           const filled = !!value[i];
           return (
             <View key={i} style={[s.cell, active && s.cellActive, filled && s.cellFilled]}>
@@ -156,6 +164,9 @@ export function GlassCodeInput({ value, onChange }: { value: string; onChange: (
         autoComplete="one-time-code"
         maxLength={6}
         autoFocus
+        selectionColor={glass.blue}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
         style={s.hidden}
       />
     </Pressable>
@@ -171,21 +182,24 @@ const frost = {
 
 const s = StyleSheet.create({
   scroll: { flexGrow: 1, paddingHorizontal: 22, paddingBottom: 40 },
-  topBar: { paddingTop: 8, minHeight: 60 },
+  topBar: { paddingTop: 8, minHeight: 60, flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+  brandText: { color: glass.blue, fontSize: 12, fontWeight: "800", letterSpacing: 0.3 },
   column: { width: "100%", maxWidth: 440, alignSelf: "center", gap: 20 },
   badge: { ...frost, width: 108, height: 108, borderRadius: 34, padding: 8, boxShadow: "0 18px 36px rgba(58,86,160,0.18), inset 0 2px 4px rgba(255,255,255,0.95)" },
   badgeInner: { flex: 1, borderRadius: 27, alignItems: "center", justifyContent: "center" },
   title: { fontWeight: "800", color: glass.ink, letterSpacing: -0.5, textAlign: "center" },
   subtitle: { fontSize: 15, lineHeight: 22, color: glass.text, textAlign: "center", maxWidth: 340 },
   card: { ...frost, flexDirection: "row", gap: 14, padding: 16, borderRadius: 20 },
-  cardIcon: { width: 40, height: 40, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(231,239,255,0.95)" },
   cardTitle: { fontSize: 15, fontWeight: "700", color: glass.ink },
   cardText: { fontSize: 14, lineHeight: 20, color: glass.text },
   secondary: { ...frost, flexDirection: "row", gap: 10, minHeight: 58, borderRadius: 29, alignItems: "center", justifyContent: "center", paddingHorizontal: 20 },
+  secondaryPressed: { backgroundColor: "rgba(224,236,255,0.96)", borderColor: "rgba(30,91,255,0.32)", transform: [{ scale: 0.98 }], boxShadow: "0 0 0 4px rgba(30,91,255,0.1), 0 10px 22px rgba(30,91,255,0.18)" },
   secondaryText: { fontSize: 16, fontWeight: "600", color: glass.blue },
+  textLinkPress: { alignSelf: "center", paddingVertical: 4, paddingHorizontal: 8, borderRadius: 12 },
+  textLinkPressed: { backgroundColor: "rgba(30,91,255,0.1)", transform: [{ scale: 0.98 }], boxShadow: "0 0 0 3px rgba(30,91,255,0.08)" },
   link: { fontSize: 15, fontWeight: "600", color: glass.link, textAlign: "center" },
   cell: { ...frost, flex: 1, height: 60, borderRadius: 16, alignItems: "center", justifyContent: "center" },
-  cellActive: { borderColor: "rgba(30,91,255,0.65)", borderWidth: 2, backgroundColor: "rgba(255,255,255,0.8)" },
+  cellActive: { borderColor: "rgba(30,91,255,0.72)", borderWidth: 2, backgroundColor: "rgba(255,255,255,0.94)", boxShadow: "0 0 0 4px rgba(30,91,255,0.12), 0 8px 16px rgba(30,91,255,0.14)" },
   cellFilled: { backgroundColor: "rgba(255,255,255,0.8)" },
   digit: { fontSize: 26, fontWeight: "700", color: glass.ink },
   hidden: { position: "absolute", width: 1, height: 1, opacity: 0 },

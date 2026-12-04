@@ -1,17 +1,14 @@
-// Course Administrator (and Administrator): the dynamic curriculum — teaching
-// units and their courses — and this year's course offerings: open from the
-// programme, create, delete, assign teachers, coefficient and assessment weights.
+// Course Administrator (and Administrator): manage offerings through the
+// admission batch, programme, level and semester hierarchy.
 import React, { useEffect, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { Screen } from "../../../ui/Screen";
-import { PeriodPicker } from "../../../ui/PeriodPicker";
-import { Body, Button, Card, Chips, Field, Heading, Info, Link, Pair, Section, colors } from "../../../ui/ui";
+import { Body, Button, Busy, Card, Chips, Field, Heading, Hero, Info, Link, Pair, Section, colors, ui } from "../../../ui/ui";
 import { useAcademic } from "../../../core/academic/AcademicContext";
 import { useMe } from "../../../core/auth/AuthContext";
 import { academic, programme, users } from "../../../core/api/endpoints";
 import { useAction, useQuery } from "../../../core/hooks/useApi";
-import { weightsTotal } from "../../../domain/marks";
-import { cohortsInYear, curriculumSemesterOf, formatHours, groupByTeachingUnit } from "../../../domain/curriculum";
+import { cohortsInYear, curriculumSemesterOf, formatHours, groupByTeachingUnit, yearStart } from "../../../domain/curriculum";
 import type { Hours, TeachingUnit } from "../../../domain/types";
 import type { ScreenProps } from "../../../app/navigation/types";
 
@@ -26,48 +23,82 @@ const toHours = (h: HourForm): Partial<Hours> => {
 
 export function CourseManagementScreen({ navigation }: ScreenProps<"Tabs">) {
   const me = useMe();
-  const { data: structure, semester } = useAcademic();
+  const { data: structure } = useAcademic();
+  const [selectedIntakeYearId, setSelectedIntakeYearId] = useState("");
   const [selectedProgramId, setSelectedProgramId] = useState("");
   const permittedPrograms = me.user.role === "ADMIN" && me.user.managedProgramIds && !me.user.managedProgramIds.includes("*")
     ? new Set(me.user.managedProgramIds)
     : null;
   const visiblePrograms = (structure?.programs ?? []).filter((p) => !permittedPrograms || permittedPrograms.has(p.id));
-  const program = visiblePrograms.find((p) => p.id === selectedProgramId) ?? visiblePrograms[0];
+  const availableBatches = (structure?.batches ?? []).filter((batch) => visiblePrograms.some((p) => p.id === batch.programId));
+  const intakeYears = (structure?.years ?? [])
+    .filter((year) => availableBatches.some((batch) => batch.yearId === year.id))
+    .sort((a, b) => b.label.localeCompare(a.label));
+  const selectedIntakeYear = intakeYears.find((year) => year.id === selectedIntakeYearId);
+  const intakeBatches = availableBatches.filter((batch) => batch.yearId === selectedIntakeYear?.id);
+  const programsInIntake = visiblePrograms.filter((p) => intakeBatches.some((batch) => batch.programId === p.id));
+  const program = programsInIntake.find((p) => p.id === selectedProgramId);
+  const programLanguage = program?.language === "ANGLOPHONE" ? "Anglophone" : program?.language === "FRANCOPHONE" ? "Francophone" : "Not assigned";
+  const selectedBatch = intakeBatches.find((batch) => batch.programId === program?.id);
+  const levelOptions = program ? Array.from({ length: program.durationYears }, (_, i) => String(i + 1)) : [];
+  const [selectedLevel, setSelectedLevel] = useState("");
+  const [selectedSemesterNumber, setSelectedSemesterNumber] = useState("");
+  const level = levelOptions.includes(selectedLevel) ? Number(selectedLevel) : null;
+  const targetYearStart = selectedIntakeYear && level ? yearStart(selectedIntakeYear.label) + level - 1 : null;
+  const targetAcademicYear = targetYearStart === null
+    ? undefined
+    : (structure?.years ?? []).find((year) => yearStart(year.label) === targetYearStart);
+  const semesterNumber = selectedSemesterNumber === "1" || selectedSemesterNumber === "2" ? Number(selectedSemesterNumber) : null;
+  const targetCurriculumSemester = level && semesterNumber ? curriculumSemesterOf(level, semesterNumber) : null;
+  const targetSemester = structure?.semesters.find(
+    (item) => item.yearId === targetAcademicYear?.id && item.number === semesterNumber,
+  );
   const { data, loading, error, reload } = useQuery(async () => {
+    if (!program) return { courses: [], teachers: [], curriculum: null };
     const [courses, teachers, curriculum] = await Promise.all([
-      academic.courses(semester?.id),
+      targetSemester && selectedBatch ? academic.courses(targetSemester.id, selectedBatch.id) : Promise.resolve([]),
       users.teachers(),
-      program ? academic.curriculum(program.id) : Promise.resolve(null),
+      academic.curriculum(program.id),
     ]);
     return { courses, teachers, curriculum };
-  }, [semester?.id, program?.id]);
-  const { busy, notice, setNotice, run } = useAction();
+  }, [targetSemester?.id, selectedBatch?.id, program?.id]);
+  const { busy, notice, noticeTone, setNotice, run } = useAction();
 
-  // ── Offerings of the selected semester ──────────────────────────────────
-  const courses = (data?.courses ?? []).filter((course) => course.programId === program?.id);
+  // ── Offerings for the selected admission batch, level and semester ───────
+  const courses = (data?.courses ?? []).filter(
+    (course) =>
+      course.programId === program?.id &&
+      course.level === level &&
+      course.curriculumSemester === targetCurriculumSemester &&
+      !!selectedBatch &&
+      (course.batchIds ?? []).includes(selectedBatch.id),
+  );
   const [selectedId, setSelectedId] = useState("");
   const selected = courses.find((c) => c.id === selectedId) ?? courses[0];
+  const selectedAssessmentTotal = selected?.assessments.reduce((total, assessment) => total + assessment.weight, 0) ?? 0;
+  const selectedPlanConfigured = Math.abs(selectedAssessmentTotal - 100) < 0.001 && selected?.assessments.every((assessment) => assessment.method && assessment.procedure);
+  const hasLegacyLevelThreeAssessments = selected?.level === 3 && selected.assessments.some((assessment) => assessment.type === "CA");
   const [coefficient, setCoefficient] = useState("");
   const [teacherIds, setTeacherIds] = useState<string[]>([]);
   const [batchIds, setBatchIds] = useState<string[]>([]);
-  const [weights, setWeights] = useState<Record<string, string>>({});
   const [confirmDelete, setConfirmDelete] = useState("");
+  const [proposalReason, setProposalReason] = useState("");
   useEffect(() => {
     if (!selected) return;
     setCoefficient(String(selected.coefficient));
     setTeacherIds(selected.teacherIds);
     setBatchIds(selected.batchIds ?? []);
-    setWeights(Object.fromEntries(selected.assessments.map((a) => [a.label, String(a.weight)])));
     setConfirmDelete("");
+    setProposalReason("");
   }, [selected?.id, data]);
 
-  // Cohorts studying in the selected year and the curriculum semester each follows now.
-  const cohorts = cohortsInYear(structure, semester?.yearId);
+  // Resolve the academic year from the intake year and selected study level.
+  const cohorts = cohortsInYear(structure, targetAcademicYear?.id);
   const offeringBatches = selected
     ? cohorts.filter((c) => c.batch.programId === selected.programId && c.level === selected.level)
     : [];
   const openable = (data?.curriculum?.semesters ?? [])
-    .filter((s) => semester && cohorts.some((c) => curriculumSemesterOf(c.level, semester.number) === s.curriculumSemester))
+    .filter((s) => s.curriculumSemester === targetCurriculumSemester)
     .flatMap((s) => s.teachingUnits);
   const [openUnitId, setOpenUnitId] = useState("");
   const [openCode, setOpenCode] = useState("");
@@ -76,10 +107,8 @@ export function CourseManagementScreen({ navigation }: ScreenProps<"Tabs">) {
 
   // ── Curriculum editor ────────────────────────────────────────────────────
   const semesters = data?.curriculum?.semesters ?? [];
-  // Every semester of the programme (S1–S6), including those without a teaching unit yet.
-  const semesterNumbers = Array.from({ length: (program?.durationYears ?? 3) * 2 }, (_, i) => String(i + 1));
-  const [cs, setCs] = useState("1");
-  const curriculumSemester = semesters.find((s) => String(s.curriculumSemester) === cs);
+  const curriculumSemester = semesters.find((s) => s.curriculumSemester === targetCurriculumSemester);
+  const cs = targetCurriculumSemester ? String(targetCurriculumSemester) : "";
   const [unitForm, setUnitForm] = useState(false);
   const [unitCode, setUnitCode] = useState("");
   const [unitTitle, setUnitTitle] = useState("");
@@ -90,6 +119,12 @@ export function CourseManagementScreen({ navigation }: ScreenProps<"Tabs">) {
   const [courseCoef, setCourseCoef] = useState("");
   const [hours, setHours] = useState<HourForm>(EMPTY_HOURS);
   const [confirmRemove, setConfirmRemove] = useState("");
+  useEffect(() => {
+    setOpenUnitId("");
+    setOpenCode("");
+    setUnitForm(false);
+    setCourseFor("");
+  }, [selectedIntakeYearId, selectedProgramId, selectedLevel, selectedSemesterNumber]);
   const resetCourseForm = () => {
     setCourseCode("");
     setCourseTitle("");
@@ -156,30 +191,127 @@ export function CourseManagementScreen({ navigation }: ScreenProps<"Tabs">) {
   );
 
   return (
-    <Screen loading={loading && !data} error={error} onRefresh={reload} notice={notice} onDismissNotice={() => setNotice("")}>
-      <PeriodPicker />
-      {visiblePrograms.length > 1 && (
+    <Screen error={error} onRefresh={reload} notice={notice} noticeTone={noticeTone} onDismissNotice={() => setNotice("")}>
+      <Hero
+        label="Manage courses by class"
+        detail="Choose an admission batch, then open its level and semester."
+        value={courses.length ? `${courses.length} courses` : "Class-first access"}
+        extra="Batch → programme → level → semester"
+      />
+      <Section>1 · Admission batch</Section>
+      {!structure ? (
+        <Busy text="Loading admission batches…" />
+      ) : intakeYears.length ? (
         <Chips
-          items={visiblePrograms.map((p) => p.id)}
-          labels={Object.fromEntries(visiblePrograms.map((p) => [p.id, p.code]))}
-          value={program?.id ?? ""}
-          onChange={setSelectedProgramId}
+          items={intakeYears.map((year) => year.id)}
+          labels={Object.fromEntries(intakeYears.map((year) => [year.id, year.label]))}
+          value={selectedIntakeYear?.id ?? ""}
+          onChange={(id) => {
+            setSelectedIntakeYearId(id);
+            setSelectedProgramId("");
+            setSelectedLevel("");
+            setSelectedSemesterNumber("");
+            setSelectedId("");
+          }}
         />
+      ) : (
+        <Info title="No admission batches yet" text="Create an admission batch in Student & staff accounts before managing its course offerings." />
       )}
-      {program && (
+      {selectedIntakeYear && (
         <Card>
-          <Heading icon="school-outline">{`${program.code} · ${program.name}`}</Heading>
-          {cohorts.map((c) => (
-            <Pair key={c.batch.id} label={`${c.batch.label} (admitted ${c.intake})`} value={`L${c.level} · S${curriculumSemesterOf(c.level, semester?.number ?? 1)}`} />
-          ))}
-          {!cohorts.length && <Body>No cohort of this programme studies in this academic year.</Body>}
+          <Heading icon="school-outline">{`2 · Programme / class · ${selectedIntakeYear.label}`}</Heading>
+          <Body small>Select the field and language class belonging to this admission batch.</Body>
+          {programsInIntake.length ? (
+            <Chips
+              items={programsInIntake.map((item) => item.id)}
+              labels={Object.fromEntries(programsInIntake.map((item) => [item.id, item.code]))}
+              value={program?.id ?? ""}
+              onChange={(id) => {
+                setSelectedProgramId(id);
+                setSelectedLevel("");
+                setSelectedSemesterNumber("");
+                setSelectedId("");
+              }}
+            />
+          ) : (
+            <Body>No accessible programme has a batch in this admission year.</Body>
+          )}
+          {program && <Body small>{`${program.field ?? program.name} · ${programLanguage}`}</Body>}
+        </Card>
+      )}
+      {program && selectedBatch && (
+        <Card>
+          <Heading icon="people-outline">{`3 · Study level · ${selectedBatch.label}`}</Heading>
+          <Pair label="Admission year" value={selectedIntakeYear?.label ?? "Not available"} />
+          <Pair label="Programme" value={`${program.code} · ${program.field ?? program.name}`} />
+          <Pair label="Language class" value={programLanguage} />
+          <Chips
+            items={levelOptions}
+            labels={Object.fromEntries(levelOptions.map((item) => [item, `Level ${item}`]))}
+            value={selectedLevel}
+            onChange={(value) => {
+              setSelectedLevel(value);
+              setSelectedSemesterNumber("");
+              setSelectedId("");
+            }}
+          />
+        </Card>
+      )}
+
+      {level && (
+        <Card>
+          <Heading icon="calendar-outline">{`4 · Semester · Level ${level}`}</Heading>
+          <Pair label="Academic year" value={targetAcademicYear?.label ?? "Not configured"} />
+          <Chips
+            items={["1", "2"]}
+            labels={{ "1": "Semester 1", "2": "Semester 2" }}
+            value={selectedSemesterNumber}
+            onChange={(value) => {
+              setSelectedSemesterNumber(value);
+              setSelectedId("");
+            }}
+          />
+          {!targetAcademicYear && (
+            <Info
+              title="Academic year not configured"
+              text={`Create the academic year for Level ${level} in Academic setup before opening its course offerings.`}
+            />
+          )}
+          {targetAcademicYear && !targetSemester && (
+            <Info
+              title="Semester not configured"
+              text={`Create Semester ${semesterNumber} for ${targetAcademicYear.label} in Academic setup before managing course offerings.`}
+            />
+          )}
+        </Card>
+      )}
+
+      {selectedIntakeYear && selectedBatch && program && level && semesterNumber && (
+        <Card tone="soft">
+          <Heading icon="checkmark-circle-outline">Selected class</Heading>
+          <Pair label="Admission batch" value={`${selectedIntakeYear.label} · ${selectedBatch.label}`} />
+          <Pair label="Programme / field" value={`${program.code} · ${program.field ?? program.name}`} />
+          <Pair label="Language class" value={programLanguage} />
+          <Pair label="Level and curriculum semester" value={`Level ${level} · S${targetCurriculumSemester}`} />
+          <Pair label="Academic year / semester" value={targetSemester ? `${targetAcademicYear?.label} · ${targetSemester.name}` : "Semester not configured"} />
+          <Link onPress={() => navigation.navigate("Programme", { programId: program.id })}>View the programme as students see it ›</Link>
+        </Card>
+      )}
+      {targetAcademicYear && program && selectedBatch && level && semesterNumber && (
+        <>
+          <Info
+            yellow
+            title="Initialize the whole academic year"
+            text={`This creates offerings for every level, semester and batch in ${program.code} for ${targetAcademicYear.label}; it is broader than the selected class.`}
+          />
           <Button
-            label="Open this year's courses from the programme"
+            secondary
+            label={`Initialize all ${program.code} classes · ${targetAcademicYear.label}`}
             icon="layers-outline"
-            disabled={busy || !semester || !cohorts.length}
+            disabled={busy}
             onPress={() =>
               run(async () => {
-                const result = await academic.openOfferings(program.id, semester!.yearId);
+                const result = await academic.openOfferings(program.id, targetAcademicYear.id);
                 setNotice(
                   `${result.created} course(s) opened, ${result.enrolled} student record(s) enrolled · ` +
                     result.cohorts.map((c) => `${c.cohort} L${c.level}: ${c.courses} courses`).join(" · "),
@@ -187,24 +319,31 @@ export function CourseManagementScreen({ navigation }: ScreenProps<"Tabs">) {
               }, "", reload)
             }
           />
-          <Link onPress={() => navigation.navigate("Programme", { programId: program.id })}>View the programme as students see it ›</Link>
-        </Card>
+        </>
       )}
 
+      {targetSemester && selectedBatch && program && level && loading && <Busy text={`Loading ${selectedBatch.label} courses…`} />}
+      {targetSemester && selectedBatch && program && level && !loading && data && (
       <Card>
-        <Heading icon="book-outline">{`Courses offered · ${semester?.name ?? ""}`}</Heading>
+        <Heading icon="book-outline">{`Courses offered · ${targetSemester.name}`}</Heading>
         {groupByTeachingUnit(courses).map(({ unit, items }) => (
           <React.Fragment key={unit.id}>
             <Text style={{ fontSize: 13, fontWeight: "700", color: colors.blue, marginTop: 6 }}>{`${unit.code} · ${unit.title} · ${unit.credits} credits`}</Text>
             {items.map((c) => (
-              <Pressable key={c.id} onPress={() => setSelectedId(c.id)}>
+              <Pressable
+                key={c.id}
+                accessibilityRole="button"
+                accessibilityState={{ selected: c.id === selected?.id }}
+                onPress={() => setSelectedId(c.id)}
+                style={({ pressed }) => [c.id === selected?.id && ui.rowSelected, pressed && ui.pressFeedback]}
+              >
                 <Pair label={`${c.code} · ${c.title} (L${c.level})`} value={`coef. ${c.coefficient} ${c.id === selected?.id ? "✓" : "›"}`} />
               </Pressable>
             ))}
           </React.Fragment>
         ))}
-        {!courses.length && <Body>No course is offered in this semester yet.</Body>}
-        <Body small>Open one course of the programme for this semester (its class is enrolled automatically)</Body>
+        {!courses.length && <Body>No course is offered in this semester yet. Select a curriculum course below to open its offering for this class.</Body>}
+        <Body small>{`Choose a curriculum course to open it for ${selectedBatch.label}; enrolled students are added automatically.`}</Body>
         <Chips
           items={openable.map((u) => u.id)}
           labels={Object.fromEntries(openable.map((u) => [u.id, `S${u.curriculumSemester} ${u.code}`]))}
@@ -224,17 +363,24 @@ export function CourseManagementScreen({ navigation }: ScreenProps<"Tabs">) {
           secondary
           label="Create course offering"
           icon="add-circle-outline"
-          disabled={busy || !openUnit || !openCode || !semester}
+          disabled={busy || !openUnit || !openCode}
           onPress={() =>
             run(async () => {
-              const created = await academic.createCourse({ code: openCode, teachingUnitId: openUnit!.id, semesterId: semester!.id });
-              setNotice(`${created.code} opened (CA 1 30% · CA 2 0% · Normal session 70%); ${created.enrolled} student(s) enrolled.`);
+              const created = await academic.createCourse({ code: openCode, teachingUnitId: openUnit!.id, semesterId: targetSemester.id });
+              const planNotice = created.level === 3
+                ? " No preset weights are used for Level 3; a teacher must propose the Medians and Normal Session plan for administrator approval."
+                : " A teacher must propose methods, procedures and weights for administrator approval.";
+              setNotice(
+                `${created.code} opened (${created.assessments.map((assessment) => `${assessment.label} ${assessment.weight}%`).join(" · ")}); ${created.enrolled} student(s) enrolled.` +
+                  `${planNotice} Final calculation is available after approval.`,
+              );
               setSelectedId(created.id);
               setOpenCode("");
             }, "", reload)
           }
         />
       </Card>
+      )}
 
       {selected && (
         <Card>
@@ -263,25 +409,70 @@ export function CourseManagementScreen({ navigation }: ScreenProps<"Tabs">) {
             disabled={busy || !(Number(coefficient) > 0)}
             onPress={() => run(() => academic.updateCourse(selected.id, { coefficient: Number(coefficient), teacherIds, batchIds }), "Course and class roster saved.", reload)}
           />
-          <Body small>{`Assessment weights · total ${weightsTotal(weights)}%`}</Body>
-          {selected.assessments.map((a) => (
-            <Field key={a.id} label={`${a.label} (%)`} value={weights[a.label] ?? ""} onChange={(v) => setWeights({ ...weights, [a.label]: v })} numeric />
+          <Section>Approved evaluation plan</Section>
+          {selected.assessments.map((assessment) => (
+            <View key={assessment.id} style={{ gap: 3 }}>
+              <Pair label={`${assessment.label} · ${assessment.weight}%`} value={assessment.method ?? "Method not yet specified"} />
+              {assessment.procedure && <Body small>{assessment.procedure}</Body>}
+            </View>
           ))}
-          <Button
-            secondary
-            label="Save weights"
-            disabled={busy || Math.abs(weightsTotal(weights) - 100) > 0.001}
-            onPress={() =>
-              run(
-                () => academic.setWeights(selected.id, Object.fromEntries(Object.entries(weights).map(([k, v]) => [k, Number(v) || 0]))),
-                "Assessment weights saved.",
-                reload,
-              )
-            }
-          />
+          {!selectedPlanConfigured && (
+            <Info
+              yellow
+              title={hasLegacyLevelThreeAssessments ? "Legacy Level 3 assessment plan needs approval" : selected.level === 3 ? "Level 3 assessment plan needs approval" : "Assessment plan needs approval"}
+              text={
+                hasLegacyLevelThreeAssessments
+                  ? "This existing offering keeps its original CA records and marks. A teacher must submit methods, procedures and weights for administrator approval before final calculation."
+                  : selected.level === 3
+                    ? "There are no preset Medians or Normal Session weights. A teacher must submit both methods and procedures for administrator approval before final calculation."
+                  : "A teacher must submit the methods, procedures and weights for every assessment. Administrator approval is required before final calculation."
+              }
+            />
+          )}
+          {hasLegacyLevelThreeAssessments && (
+            <Info
+              title="Legacy assessment history preserved"
+              text="This existing offering retains its CA 1 and CA 2 labels and marks. Newly opened Level 3 offerings use one combined Medians assessment."
+            />
+          )}
+          {selected.assessments.some((assessment) => assessment.proposal?.status === "PENDING") && (
+            <Card tone="soft">
+              <Heading icon="clipboard-outline">Teacher proposal · awaiting your decision</Heading>
+              {selected.assessments.map((assessment) => {
+                const proposal = assessment.proposal;
+                if (!proposal) return null;
+                return (
+                  <View key={assessment.id} style={{ gap: 3, paddingTop: 8 }}>
+                    <Pair label={`${assessment.label} · proposed ${proposal.weight}%`} value={proposal.method} />
+                    <Body small>{proposal.procedure}</Body>
+                  </View>
+                );
+              })}
+              <Field label="Reason for requesting changes" value={proposalReason} onChange={setProposalReason} multiline placeholder="Explain what the teacher should revise." />
+              <Button
+                label="Approve evaluation plan"
+                icon="checkmark-circle-outline"
+                disabled={busy}
+                onPress={() => run(() => academic.reviewAssessmentPlan(selected.id, "APPROVE"), "Evaluation plan approved.", reload)}
+              />
+              <Button
+                secondary
+                label="Request changes"
+                icon="return-down-back-outline"
+                disabled={busy || !proposalReason.trim()}
+                onPress={() =>
+                  run(
+                    () => academic.reviewAssessmentPlan(selected.id, "REQUEST_CHANGES", proposalReason.trim()),
+                    "Changes requested. The teacher can revise and resubmit the plan.",
+                    () => { setProposalReason(""); return reload(); },
+                  )
+                }
+              />
+            </Card>
+          )}
           {confirmDelete === selected.id ? (
             <Card tone="yellow">
-              <Body>{`Delete ${selected.code} for ${semester?.name}? Students are unenrolled and its assessments removed. A course that already has marks cannot be deleted.`}</Body>
+              <Body>{`Delete ${selected.code} for ${targetSemester?.name}? Students are unenrolled and its assessments removed. A course that already has marks cannot be deleted.`}</Body>
               <Button
                 label="Delete course offering"
                 icon="trash-outline"
@@ -302,39 +493,38 @@ export function CourseManagementScreen({ navigation }: ScreenProps<"Tabs">) {
         </Card>
       )}
 
-      <Section>Programme curriculum</Section>
-      <Chips
-        items={semesterNumbers}
-        labels={Object.fromEntries(semesterNumbers.map((n) => [n, `S${n} · L${Math.ceil(Number(n) / 2)}`]))}
-        value={cs}
-        onChange={setCs}
-      />
-      {curriculumSemester && (
-        <Card tone="soft">
-          <Pair label={`Semester S${curriculumSemester.curriculumSemester} credits`} value={String(curriculumSemester.credits)} />
-          <Pair label="Hours" value={formatHours(curriculumSemester.hours)} />
-        </Card>
-      )}
-      {curriculumSemester?.teachingUnits.map(unitCard)}
-      {!curriculumSemester && <Body>{`No teaching unit in S${cs} yet.`}</Body>}
-      <Link onPress={() => setUnitForm(!unitForm)}>{unitForm ? "Close" : `＋ Add a teaching unit to S${cs}`}</Link>
-      {unitForm && program && (
-        <Card tone="soft">
-          <Field label="Teaching unit code" value={unitCode} onChange={setUnitCode} placeholder="LP316" />
-          <Field label="Title" value={unitTitle} onChange={setUnitTitle} />
-          <Field label="Credits" value={unitCredits} onChange={setUnitCredits} numeric />
-          <Button
-            label="Add teaching unit"
-            disabled={busy || !unitCode.trim() || !unitTitle.trim() || !(Number(unitCredits) > 0)}
-            onPress={() =>
-              run(
-                () => programme.addTeachingUnit(program.id, { code: unitCode.trim(), title: unitTitle.trim(), credits: Number(unitCredits), curriculumSemester: Number(cs) }),
-                `${unitCode.toUpperCase()} added to S${cs}.`,
-                () => { setUnitCode(""); setUnitTitle(""); setUnitCredits(""); setUnitForm(false); return reload(); },
-              )
-            }
-          />
-        </Card>
+      {program && targetCurriculumSemester && (
+        <>
+          <Section>{`Programme curriculum · S${targetCurriculumSemester}`}</Section>
+          {curriculumSemester ? (
+            <Card tone="soft">
+              <Pair label={`Semester S${curriculumSemester.curriculumSemester} credits`} value={String(curriculumSemester.credits)} />
+              <Pair label="Hours" value={formatHours(curriculumSemester.hours)} />
+            </Card>
+          ) : (
+            <Body>{`No teaching unit in S${targetCurriculumSemester} yet.`}</Body>
+          )}
+          {curriculumSemester?.teachingUnits.map(unitCard)}
+          <Link onPress={() => setUnitForm(!unitForm)}>{unitForm ? "Close" : `＋ Add a teaching unit to S${cs}`}</Link>
+          {unitForm && (
+            <Card tone="soft">
+              <Field label="Teaching unit code" value={unitCode} onChange={setUnitCode} placeholder="LP316" />
+              <Field label="Title" value={unitTitle} onChange={setUnitTitle} />
+              <Field label="Credits" value={unitCredits} onChange={setUnitCredits} numeric />
+              <Button
+                label="Add teaching unit"
+                disabled={busy || !unitCode.trim() || !unitTitle.trim() || !(Number(unitCredits) > 0)}
+                onPress={() =>
+                  run(
+                    () => programme.addTeachingUnit(program.id, { code: unitCode.trim(), title: unitTitle.trim(), credits: Number(unitCredits), curriculumSemester: Number(cs) }),
+                    `${unitCode.toUpperCase()} added to S${cs}.`,
+                    () => { setUnitCode(""); setUnitTitle(""); setUnitCredits(""); setUnitForm(false); return reload(); },
+                  )
+                }
+              />
+            </Card>
+          )}
+        </>
       )}
       <Info
         title="Courses are dynamic"

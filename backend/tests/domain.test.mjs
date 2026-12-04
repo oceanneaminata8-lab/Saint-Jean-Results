@@ -5,9 +5,9 @@ import { assertReview, statusAfterCorrection, isFreshDraft, teacherNeedsAuthoris
 import { isUsable, newAuthorisation, GRANT_MS } from "../src/domain/authorisations/authorisation.mjs";
 import { courseMark, creditWeightedAverage, inputsAreCurrent } from "../src/domain/results/finalMark.mjs";
 import { competitionRanks } from "../src/domain/ranking/competitionRanking.mjs";
-import { checkWeights, assertCourseAccess } from "../src/domain/academic/course.mjs";
+import { checkWeights, assertCourseAccess, defaultAssessmentsFor } from "../src/domain/academic/course.mjs";
 import { parseYearLabel } from "../src/domain/academic/academicYear.mjs";
-import { visibleEnrolmentStatus, enrolmentChanges } from "../src/domain/students/student.mjs";
+import { visibleEnrolmentStatus, enrolmentChanges, isMatriculeForIntake, matriculePrefixForIntake } from "../src/domain/students/student.mjs";
 import { isEligible } from "../src/domain/identity/verification.mjs";
 import { can } from "../src/domain/identity/roles.mjs";
 
@@ -74,6 +74,13 @@ test("competition ranking shares positions for ties (FR13)", () => {
   assert.deepEqual(competitionRanks(rows).map((r) => [r.studentId, r.position]), [["a", 1], ["d", 1], ["s", 3], ["k", 4]]);
 });
 
+test("matricules use the admission-year prefix and three-digit sequence", () => {
+  assert.equal(matriculePrefixForIntake("2024–2025"), "2425L");
+  assert.equal(isMatriculeForIntake("2425L001", "2024–2025"), true);
+  assert.equal(isMatriculeForIntake("2425L001", "2025–2026"), false);
+  assert.equal(isMatriculeForIntake("2425L01", "2024–2025"), false);
+});
+
 test("academic rules: weights, years, course access, status visibility, eligibility, RBAC", () => {
   checkWeights({ a: 30, b: 70 });
   fails(() => checkWeights({ a: 30, b: 60 }), 422);
@@ -90,4 +97,18 @@ test("academic rules: weights, years, course access, status visibility, eligibil
   assert.ok(can("RESULTS_OFFICER", "marks:review"));
   assert.ok(!can("TEACHER", "marks:review"));
   assert.ok(!can("ADMIN", "results:own"));
+});
+
+test("level 3 uses Medians and Normal Session while earlier levels keep CA slots", () => {
+  const levelThree = defaultAssessmentsFor("course", (order) => `a${order}`, 3);
+  assert.deepEqual(levelThree.map(({ label, type, weight }) => [label, type, weight]), [
+    ["Medians", "MEDIAN", 0],
+    ["Normal session", "NORMAL_SESSION", 0],
+  ]);
+  const earlier = defaultAssessmentsFor("course", (order) => `b${order}`, 2);
+  assert.deepEqual(earlier.map(({ label, type }) => [label, type]), [
+    ["CA 1", "CA"],
+    ["CA 2", "CA"],
+    ["Normal session", "NORMAL_SESSION"],
+  ]);
 });

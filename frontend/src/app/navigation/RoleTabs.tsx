@@ -1,9 +1,12 @@
 // Bottom tabs of each role (Student, Teacher, Results Officer, Course Administrator, Administrator).
-import React from "react";
-import { Image, Pressable, View, Text, StyleSheet } from "react-native";
+import React, { useEffect, useRef } from "react";
+import { Animated, Easing, Image, Platform, Pressable, View, Text, StyleSheet, useWindowDimensions } from "react-native";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { useNavigation } from "@react-navigation/native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { LinearGradient } from "expo-linear-gradient";
 import { Icon, IconName, colors } from "../../ui/ui";
+import { APP_NAME } from "../../ui/theme";
 import { useMe } from "../../core/auth/AuthContext";
 import type { Role } from "../../domain/types";
 import { StudentHomeScreen } from "../../features/student/screens/StudentHomeScreen";
@@ -61,11 +64,56 @@ const TABS: Record<Role, TabSpec[]> = {
 
 const Tab = createBottomTabNavigator();
 
+function TabIcon({ icon, color, size, focused }: { icon: IconName; color: string; size: number; focused: boolean }) {
+  const focus = useRef(new Animated.Value(focused ? 1 : 0)).current;
+  const rotation = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    const useNativeDriver = Platform.OS !== "web";
+    Animated.spring(focus, { toValue: focused ? 1 : 0, useNativeDriver, speed: 22, bounciness: 8 }).start();
+    if (!focused) {
+      rotation.stopAnimation();
+      rotation.setValue(0);
+      return;
+    }
+    const shimmer = Animated.loop(
+      Animated.timing(rotation, { toValue: 1, duration: 8000, easing: Easing.linear, useNativeDriver }),
+    );
+    shimmer.start();
+    return () => shimmer.stop();
+  }, [focused, focus, rotation]);
+  const scale = focus.interpolate({ inputRange: [0, 1], outputRange: [1, 1.08] });
+  const lift = focus.interpolate({ inputRange: [0, 1], outputRange: [0, -3] });
+  const spin = rotation.interpolate({ inputRange: [0, 1], outputRange: ["0deg", "360deg"] });
+  return (
+    <Animated.View style={[styles.tabIcon, { transform: [{ translateY: lift }] }]}>
+      <Animated.View pointerEvents="none" style={[styles.tabIconHalo, { opacity: focus, transform: [{ rotate: spin }] }]}>
+        <LinearGradient
+          colors={["#FFFFFF", "#5BC8FF", "#2671F2", "#B6E9FF", "#FFFFFF"]}
+          start={{ x: 0.05, y: 0 }}
+          end={{ x: 0.95, y: 1 }}
+          style={styles.tabIconHaloGradient}
+        />
+      </Animated.View>
+      <Animated.View style={[styles.tabIconBubble, focused && styles.tabIconBubbleActive, { transform: [{ scale }] }]}>
+        {focused && (
+          <LinearGradient
+            colors={["#5FA9FF", "#2869E8", "#174CC0"]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            style={StyleSheet.absoluteFill}
+          />
+        )}
+        <Icon name={icon} color={focused ? "white" : color} size={size} />
+      </Animated.View>
+    </Animated.View>
+  );
+}
+
 function HeaderLogo() {
   return (
     <Image
       source={require("../../../assets/saint-jean-logo.png")}
-      accessibilityLabel="Saint Jean Ingénieur"
+      accessibilityLabel={APP_NAME}
       resizeMode="contain"
       style={{ width: 70, height: 34, marginLeft: 14 }}
     />
@@ -79,9 +127,10 @@ function NotificationBell() {
   if (me.user.role !== "STUDENT") return null;
   return (
     <Pressable
+      accessibilityRole="button"
       accessibilityLabel={`Notifications, ${unread} unread`}
       onPress={() => navigation.navigate("Notifications")}
-      style={styles.bell}
+      style={({ pressed }) => [styles.bell, pressed && styles.bellPressed]}
       hitSlop={10}
     >
       <Icon name={unread ? "notifications" : "notifications-outline"} size={22} />
@@ -96,18 +145,47 @@ function NotificationBell() {
 
 export function RoleTabs() {
   const me = useMe();
+  const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
+  const safeWidth = width - insets.left - insets.right;
+  const tabBarWidth = Math.min(Math.max(safeWidth - 32, 0), 680);
+  const tabBarLeft = insets.left + (safeWidth - tabBarWidth) / 2;
   return (
     <Tab.Navigator
       screenOptions={{
         headerLeft: () => <HeaderLogo />,
         headerRight: () => <NotificationBell />,
         headerTitleStyle: { color: colors.ink, fontWeight: "700", fontSize: 17 },
-        headerStyle: { backgroundColor: colors.bg },
+        headerStyle: { backgroundColor: "rgba(246,249,255,0.88)" },
         headerShadowVisible: false,
         tabBarActiveTintColor: colors.blue,
-        tabBarInactiveTintColor: colors.muted,
-        tabBarLabelStyle: { fontSize: 11, fontWeight: "600" },
-        tabBarStyle: { borderTopColor: colors.border, minHeight: 60, paddingTop: 4 },
+        tabBarInactiveTintColor: "#667A9D",
+        tabBarLabelStyle: { fontSize: 10, fontWeight: "700", marginTop: 1 },
+        tabBarItemStyle: { paddingVertical: 0 },
+        tabBarHideOnKeyboard: true,
+        tabBarStyle: {
+          position: "absolute",
+          bottom: Math.max(insets.bottom, 8) + 8,
+          left: tabBarLeft,
+          right: undefined,
+          width: tabBarWidth,
+          height: 82,
+          paddingTop: 7,
+          paddingBottom: 7,
+          backgroundColor: "transparent",
+          borderTopWidth: 0,
+          borderRadius: 30,
+          elevation: 0,
+          boxShadow: "0 12px 30px rgba(24,67,145,0.18), 0 3px 8px rgba(24,67,145,0.08)",
+        },
+        tabBarBackground: () => (
+          <LinearGradient
+            colors={["rgba(255,255,255,0.94)", "rgba(232,241,255,0.9)", "rgba(220,234,255,0.86)"]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            style={styles.tabBarGlass}
+          />
+        ),
       }}
     >
       {TABS[me.user.role].map((t) => (
@@ -118,7 +196,7 @@ export function RoleTabs() {
           options={{
             title: t.title,
             tabBarLabel: t.title.split(" ")[0] === "Profile" ? "Account" : t.name,
-            tabBarIcon: ({ color, size }) => <Icon name={t.icon} color={color} size={size} />,
+            tabBarIcon: ({ color, size, focused }) => <TabIcon icon={t.icon} color={color} size={size} focused={focused} />,
           }}
         />
       ))}
@@ -127,7 +205,14 @@ export function RoleTabs() {
 }
 
 const styles = StyleSheet.create({
-  bell: { marginRight: 16, padding: 4 },
+  bell: { marginRight: 16, padding: 6, borderRadius: 16 },
+  bellPressed: { backgroundColor: "rgba(24,91,221,0.12)", transform: [{ scale: 0.9 }], boxShadow: "0 0 0 3px rgba(24,91,221,0.1)" },
+  tabBarGlass: { position: "absolute", top: 0, right: 0, bottom: 0, left: 0, borderRadius: 30, borderWidth: 1, borderColor: "rgba(255,255,255,0.96)" },
+  tabIcon: { width: 54, height: 52, alignItems: "center", justifyContent: "center" },
+  tabIconHalo: { position: "absolute", top: 0, width: 52, height: 52, borderRadius: 26 },
+  tabIconHaloGradient: { flex: 1, borderRadius: 26 },
+  tabIconBubble: { width: 42, height: 42, borderRadius: 15, alignItems: "center", justifyContent: "center", overflow: "hidden", backgroundColor: "rgba(255,255,255,0.32)", borderWidth: 1, borderColor: "rgba(255,255,255,0.65)" },
+  tabIconBubbleActive: { borderColor: "rgba(255,255,255,0.82)", boxShadow: "0 5px 14px rgba(27,87,206,0.34), inset 0 1px 0 rgba(255,255,255,0.34)" },
   badge: {
     position: "absolute",
     top: -2,

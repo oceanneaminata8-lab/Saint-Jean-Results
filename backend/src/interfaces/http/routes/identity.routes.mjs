@@ -25,6 +25,7 @@ export function userRoutes(ctx) {
   const r = Router();
   const admin = [authenticate(ctx), authorize("accounts:manage")];
   r.get("/me", authenticate(ctx), handle((req) => users.me(ctx, req.user)));
+  r.patch("/me/profile-picture", authenticate(ctx), handle((req) => users.updateProfilePicture(ctx, req.user, req.body)));
   r.patch("/notifications/:id/read", authenticate(ctx), handle((req) => users.markNotificationRead(ctx, req.user, req.params.id)));
   r.get("/users", ...admin, handle((req) => users.listUsers(ctx, req.user, req.query)));
   // Active teachers (id, name) for course assignment by the Course Administrator.

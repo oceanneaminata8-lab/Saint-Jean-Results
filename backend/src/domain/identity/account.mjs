@@ -13,6 +13,7 @@ export const publicUser = (u) => ({
   id: u._id,
   name: u.name,
   email: u.email,
+  profilePicture: u.profilePicture ?? null,
   role: u.role,
   status: u.status,
   studentId: u.studentId ?? null,

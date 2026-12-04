@@ -12,11 +12,11 @@ const q = (params: Record<string, string | undefined>) => {
 export const auth = {
   login: (email: string, password: string) => request<T.Session>("/auth/login", "POST", { email, password }, false),
   logout: (refreshToken: string | null) => request("/auth/logout", "POST", { refreshToken }, false),
-  requestCode: (purpose: T.Purpose, email: string, matricule?: string) =>
+  requestCode: (purpose: T.Purpose, email: string, matricule?: string, batchYear?: string) =>
     request<T.Challenge>(
       purpose === "register" ? "/auth/register" : purpose === "invite" ? "/auth/invitation" : "/auth/forgot-password",
       "POST",
-      { email, ...(purpose === "register" ? { matricule } : {}) },
+      { email, ...(purpose === "register" ? { matricule, batchYear } : {}) },
       false,
     ),
   verify: (challengeId: string, code: string) =>
@@ -34,6 +34,8 @@ export const system = {
 
 export const me = {
   get: () => request<T.Me>("/me"),
+  updateProfilePicture: (profilePicture: string | null) =>
+    request("/me/profile-picture", "PATCH", { profilePicture }),
   readNotification: (id: string) => request(`/notifications/${id}/read`, "PATCH", {}),
 };
 
@@ -41,7 +43,11 @@ export const me = {
 export const academic = {
   overview: () => request<T.Academic>("/academic"),
   createYear: (label: string) => request("/years", "POST", { label }),
+  createBatch: (programId: string, yearId: string, label?: string) =>
+    request<T.Batch>("/batches", "POST", { programId, yearId, ...(label ? { label } : {}) }),
   setCurrentSemester: (id: string) => request(`/semesters/${id}/current`, "PATCH", {}),
+  setProgramLanguage: (id: string, language: NonNullable<T.Program["language"]>) =>
+    request(`/programs/${id}/language`, "PATCH", { language }),
   courses: (semesterId?: string, batchId?: string) => request<T.Course[]>(`/courses${q({ semesterId, batchId })}`),
   curriculum: (programId: string) => request<T.Curriculum>(`/programs/${programId}/curriculum`),
   programmeVersions: (programId: string) => request<T.ProgrammeVersion[]>(`/programs/${programId}/versions`),
@@ -58,12 +64,16 @@ export const academic = {
     request<T.Course & { enrolled: number }>("/courses", "POST", body),
   updateCourse: (id: string, body: { title?: string; coefficient?: number; teacherIds?: string[]; batchIds?: string[] }) =>
     request(`/courses/${id}`, "PATCH", body),
-  setWeights: (id: string, weights: Record<string, number>) =>
-    request(`/courses/${id}/assessments`, "PATCH", { weights }),
+  proposeAssessmentPlan: (
+    id: string,
+    assessments: { assessmentId: string; method: string; procedure: string; weight: number }[],
+  ) => request(`/courses/${id}/assessment-proposal`, "POST", { assessments }),
+  reviewAssessmentPlan: (id: string, action: "APPROVE" | "REQUEST_CHANGES", reason?: string) =>
+    request(`/courses/${id}/assessment-proposal`, "PATCH", { action, ...(reason ? { reason } : {}) }),
   deleteCourse: (id: string) => request<{ unenrolled: number }>(`/courses/${id}`, "DELETE"),
 };
 
-// Student's own data (FR8–FR13, NFR4) — identity comes from the token.
+// Student's own data (FR8 to FR13, NFR4). Identity comes from the token.
 export const student = {
   results: (semester?: string) => request<T.MyResults>(`/students/me/results${q({ semester })}`),
   status: () => request<T.StudentStatus>("/students/me/status"),
@@ -137,7 +147,7 @@ export const students = {
   list: (params: { courseId?: string; batchId?: string } = {}) => request<T.StudentRecord[]>(`/students${q(params)}`),
   update: (
     id: string,
-    body: Partial<{ name: string; enrolmentStatus: string; statusPublished: boolean; courseIds: string[]; batchId: string }>,
+    body: Partial<{ name: string; matricule: string; email: string; enrolmentStatus: string; statusPublished: boolean; courseIds: string[]; batchId: string }>,
   ) => request(`/students/${id}`, "PATCH", body),
   import: (records: Record<string, unknown>[]) => request<{ imported: number }>("/students/import", "POST", { records }),
 };
@@ -168,14 +178,15 @@ export const marks = {
 };
 export const authorisations = {
   list: () => request<T.Authorisation[]>("/modification-authorisations"),
-  decide: (id: string, decision: "GRANTED" | "DENIED") => request(`/modification-authorisations/${id}`, "PATCH", { decision }),
+  decide: (id: string, decision: "GRANTED" | "DENIED", decisionReason: string) =>
+    request(`/modification-authorisations/${id}`, "PATCH", { decision, decisionReason }),
 };
 
 // Final results and ranking (FR11, FR13)
 export const results = {
   list: (semesterId: string, batchId?: string) => request<T.OfficerFinal[]>(`/results${q({ semesterId, batchId })}`),
-  compute: (semesterId: string, batchId: string | undefined, weights?: Record<string, number>) =>
-    request("/results/compute", "POST", { semesterId, batchId, weights }),
+  compute: (semesterId: string, batchId?: string) =>
+    request("/results/compute", "POST", { semesterId, batchId }),
   validate: (semesterId: string, batchId?: string) => request("/results/validate", "POST", { semesterId, batchId }),
   publish: (semesterId: string, batchId?: string) => request("/results/publish", "POST", { semesterId, batchId }),
   computeRanking: (semesterId: string, batchId: string) => request("/rankings/compute", "POST", { semesterId, batchId }),

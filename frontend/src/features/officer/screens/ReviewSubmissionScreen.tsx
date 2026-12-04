@@ -2,7 +2,7 @@
 import React, { useLayoutEffect, useState } from "react";
 import { Pressable } from "react-native";
 import { Screen } from "../../../ui/Screen";
-import { Body, Button, Card, Field, Heading, Info, Pair, Tag } from "../../../ui/ui";
+import { Body, Button, Card, Field, Heading, Info, Pair, Tag, ui } from "../../../ui/ui";
 import { marks as marksApi } from "../../../core/api/endpoints";
 import { useAction, useQuery } from "../../../core/hooks/useApi";
 import type { ScreenProps } from "../../../app/navigation/types";
@@ -12,7 +12,7 @@ export function ReviewSubmissionScreen({ navigation, route }: ScreenProps<"Revie
   const sheet = useQuery(() => marksApi.sheet(courseId, assessmentId), [courseId, assessmentId]);
   const [returnOpen, setReturnOpen] = useState(false);
   const [reason, setReason] = useState("");
-  const { busy, notice, setNotice, run } = useAction();
+  const { busy, notice, noticeTone, setNotice, run } = useAction();
   const rows = sheet.data?.rows ?? [];
   const max = sheet.data?.course.maxScore ?? 20;
   const ids = (status: string) => rows.filter((r) => r.mark?.status === status).map((r) => r.mark!.id);
@@ -22,11 +22,11 @@ export function ReviewSubmissionScreen({ navigation, route }: ScreenProps<"Revie
   }, [navigation, sheet.data]);
   const inRange = rows.every((r) => r.mark?.score != null && r.mark.score >= 0 && r.mark.score <= max);
   return (
-    <Screen loading={sheet.loading && !sheet.data} error={sheet.error} onRefresh={sheet.reload} notice={notice} onDismissNotice={() => setNotice("")}>
+    <Screen loading={sheet.loading && !sheet.data} error={sheet.error} onRefresh={sheet.reload} notice={notice} noticeTone={noticeTone} onDismissNotice={() => setNotice("")}>
       <Card>
         <Heading icon="book-outline">{sheet.data?.course.title}</Heading>
         <Pair label="Coverage" value={`${rows.filter((r) => r.mark?.score != null).length} / ${rows.length} students`} />
-        <Pair label="Range check" value={inRange ? `All scores within 0–${max}` : "Review required"} />
+        <Pair label="Range check" value={inRange ? `All scores within 0 to ${max}` : "Review required"} />
         <Pair label="Submitted · Validated · Published" value={`${submitted.length} · ${ids("VALIDATED").length} · ${ids("PUBLISHED").length}`} />
       </Card>
       <Card>
@@ -36,8 +36,9 @@ export function ReviewSubmissionScreen({ navigation, route }: ScreenProps<"Revie
             key={r.student.id}
             disabled={!r.mark}
             onPress={() => r.mark && navigation.navigate("CorrectMark", { courseId, assessmentId, markId: r.mark.id })}
+            style={({ pressed }) => pressed && ui.pressFeedback}
           >
-            <Pair label={`${r.student.name} · ${r.student.matricule}`} value={r.mark?.score != null ? `${r.mark.score} / ${max} ✎` : "—"} />
+            <Pair label={`${r.student.name} · ${r.student.matricule}`} value={r.mark?.score != null ? `${r.mark.score} / ${max} ✎` : "Not entered"} />
             {r.mark && <Tag value={r.mark.status} />}
           </Pressable>
         ))}

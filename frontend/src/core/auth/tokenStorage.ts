@@ -6,8 +6,8 @@ import * as SecureStore from "expo-secure-store";
 const KEY = "saint-jean-refresh-token";
 const EMAIL_KEY = "saint-jean-remembered-email";
 
-// "Remember me": the institutional email is kept to prefill the sign-in form
-// (never the password — the system password manager offers that).
+// "Remember me": the institutional email is kept to prefill the sign-in form.
+// The system password manager stores passwords.
 export async function loadRememberedEmail(): Promise<string> {
   try {
     if (Platform.OS === "web") return globalThis.localStorage?.getItem(EMAIL_KEY) ?? "";
