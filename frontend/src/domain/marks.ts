@@ -42,17 +42,3 @@ export const STAGE_LABEL: Record<Stage, string> = {
   VALIDATED: "Validated",
   PUBLISHED: "Published",
 };
-
-// Students: exactly firstname.lastname@saintjeaningenieur.org (compound names joined with hyphens).
-export const STUDENT_EMAIL = /^[a-z]+(?:-[a-z]+)*\.[a-z]+(?:-[a-z]+)*@saintjeaningenieur\.org$/;
-export const isStudentEmail = (email: string) => STUDENT_EMAIL.test(email.trim().toLowerCase());
-export function studentEmailFor(firstName: string, lastName: string) {
-  const part = (s: string) =>
-    s
-      .normalize("NFD")
-      .replace(/[̀-ͯ]/g, "")
-      .toLowerCase()
-      .replace(/[^a-z]+/g, "-")
-      .replace(/^-+|-+$/g, "");
-  return firstName.trim() && lastName.trim() ? `${part(firstName)}.${part(lastName)}@saintjeaningenieur.org` : "";
-}

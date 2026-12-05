@@ -1,6 +1,7 @@
 // FR3 Institutional email verification (one-time code, 10 minutes, 5 attempts).
-import React, { useEffect, useState } from "react";
-import { Text, View } from "react-native";
+import React, { useEffect, useRef, useState } from "react";
+import { AppState, Text, View } from "react-native";
+import * as Clipboard from "expo-clipboard";
 import { auth } from "../../../core/api/endpoints";
 import { useAction } from "../../../core/hooks/useApi";
 import { GradientButton, glass } from "../../../ui/auth/AuthKit";
@@ -11,7 +12,7 @@ const RESEND_SECONDS = 60;
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
 export function VerifyCodeScreen({ navigation, route }: ScreenProps<"VerifyCode">) {
-  const { purpose, email, matricule, batchYear } = route.params;
+  const { purpose, email, student } = route.params;
   const [challenge, setChallenge] = useState(route.params.challenge);
   const [code, setCode] = useState("");
   const [info, setInfo] = useState("");
@@ -23,13 +24,32 @@ export function VerifyCodeScreen({ navigation, route }: ScreenProps<"VerifyCode"
     const t = setTimeout(() => setWait((w) => w - 1), 1000);
     return () => clearTimeout(t);
   }, [wait]);
-  const confirm = () =>
-    code.length === 6 &&
-    !busy &&
+  // The last code sent to the server: a stale copy of it in the clipboard is never re-filled (attempts are limited).
+  const tried = useRef("");
+  const confirm = () => {
+    if (code.length !== 6 || busy) return;
+    tried.current = code;
     run(async () => {
       const { activationToken } = await auth.verify(challenge.challengeId, code);
       navigation.replace("SetPassword", { purpose, challengeId: challenge.challengeId, activationToken });
     });
+  };
+  // An app cannot read the mailbox, so when the student copies the code in the mail app and comes back, fill it in.
+  useEffect(() => {
+    const sub = AppState.addEventListener("change", async (state) => {
+      if (state !== "active") return;
+      try {
+        const found = (await Clipboard.getStringAsync()).match(/\b(\d{6})\b/)?.[1];
+        if (found && found !== tried.current) setCode(found);
+      } catch {}
+    });
+    return () => sub.remove();
+  }, []);
+  // Six digits typed, pasted or auto-filled: confirm without another tap.
+  useEffect(() => {
+    if (code.length === 6) confirm();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [code]);
 
   return (
     <AuthScreen
@@ -64,7 +84,7 @@ export function VerifyCodeScreen({ navigation, route }: ScreenProps<"VerifyCode"
         disabled={busy || wait > 0}
         onPress={() =>
           run(async () => {
-            setChallenge(await auth.requestCode(purpose, email, matricule, batchYear));
+            setChallenge(await auth.requestCode(purpose, email, student));
             setCode("");
             setWait(RESEND_SECONDS);
             setInfo("A new code is on its way. Only the latest code works.");

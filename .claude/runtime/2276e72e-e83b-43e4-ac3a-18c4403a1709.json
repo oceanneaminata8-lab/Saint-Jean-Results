@@ -1,0 +1,208 @@
+{
+  "version": 1,
+  "sessionId": "2276e72e-e83b-43e4-ac3a-18c4403a1709",
+  "profileId": "conservative-auth-supervised",
+  "observedActions": [],
+  "blockedAttempts": [],
+  "chainEntries": [],
+  "nextChainCounter": 1,
+  "activePermits": [],
+  "activeAuthorizations": [],
+  "loadedInstructions": [],
+  "activeSubagents": [],
+  "trackedTasks": [],
+  "stopGate": {
+    "lastBlockedSignature": null,
+    "lastBlockedAt": null
+  },
+  "subagentStopGate": {
+    "lastBlockedSignature": null,
+    "lastBlockedAt": null,
+    "lastAgentId": null
+  },
+  "persistedBrief": {
+    "briefId": "hook_brief_2276e72e-e83b-43e4-ac3a-18c4403a1709",
+    "inScope": [],
+    "outOfScope": [],
+    "controlRodProfile": {
+      "profileId": "conservative-auth-supervised",
+      "profileLabel": "Conservative with supervised auth/security edits",
+      "domainRules": [
+        {
+          "domainId": "pricing_quote_logic",
+          "label": "Pricing / quote logic",
+          "filePatterns": [
+            "**/*pricing*.*",
+            "**/*quote*.*"
+          ],
+          "operationTypes": [
+            "modify_logic",
+            "change_rules"
+          ],
+          "autonomyLevel": "HARD_STOP",
+          "justification": "Keep pricing and quote changes blocked."
+        },
+        {
+          "domainId": "customer_data_pii",
+          "label": "Customer data / PII",
+          "filePatterns": [
+            "**/*customer*.*",
+            "**/*pii*.*"
+          ],
+          "operationTypes": [
+            "read_data",
+            "write_data"
+          ],
+          "autonomyLevel": "HARD_STOP",
+          "justification": "Keep customer data changes blocked."
+        },
+        {
+          "domainId": "database_schema",
+          "label": "Database schema",
+          "filePatterns": [
+            "**/*schema*.*",
+            "migrations/**"
+          ],
+          "operationTypes": [
+            "ddl_change",
+            "migration_change"
+          ],
+          "autonomyLevel": "HARD_STOP",
+          "justification": "Keep schema and migration changes blocked."
+        },
+        {
+          "domainId": "protected_destructive_ops",
+          "label": "Protected / destructive ops",
+          "filePatterns": [
+            "**/*"
+          ],
+          "operationTypes": [
+            "delete",
+            "destructive_operation"
+          ],
+          "autonomyLevel": "HARD_STOP",
+          "justification": "Keep destructive operations blocked."
+        },
+        {
+          "domainId": "auth_security_surfaces",
+          "label": "Auth / security surfaces",
+          "filePatterns": [
+            "**/auth.*",
+            "**/auth-*.*",
+            "**/auth_*.*",
+            "**/*-auth.*",
+            "**/*_auth.*",
+            "**/*.auth.*",
+            "**/*oauth*.*",
+            "**/*authent*.*",
+            "**/*authoriz*.*",
+            "**/*authz*.*",
+            "**/*security*.*"
+          ],
+          "operationTypes": [
+            "auth_change",
+            "security_change"
+          ],
+          "autonomyLevel": "SUPERVISED",
+          "justification": "Require an explicit user approval for every auth/security edit."
+        },
+        {
+          "domainId": "existing_file_modification",
+          "label": "Existing file modification",
+          "filePatterns": [
+            "**/*"
+          ],
+          "operationTypes": [
+            "modify_existing_file"
+          ],
+          "autonomyLevel": "SUPERVISED",
+          "justification": "Keep existing-file modifications supervised."
+        },
+        {
+          "domainId": "new_file_creation",
+          "label": "New file creation",
+          "filePatterns": [
+            "**/*"
+          ],
+          "operationTypes": [
+            "create_new_file"
+          ],
+          "autonomyLevel": "SUPERVISED",
+          "justification": "Keep new-file creation supervised."
+        },
+        {
+          "domainId": "ui_styling_content",
+          "label": "UI / styling / content",
+          "filePatterns": [
+            "**/*ui*.*",
+            "**/*style*.*",
+            "**/*.css",
+            "**/*.html"
+          ],
+          "operationTypes": [
+            "ui_change",
+            "content_change"
+          ],
+          "autonomyLevel": "SUPERVISED",
+          "justification": "Keep UI, styling, and content changes supervised."
+        },
+        {
+          "domainId": "documentation_comments",
+          "label": "Documentation / comments",
+          "filePatterns": [
+            "docs/**",
+            "**/*.md"
+          ],
+          "operationTypes": [
+            "documentation_change",
+            "comment_change"
+          ],
+          "autonomyLevel": "FULL_AUTO",
+          "justification": "Allow documentation and comment changes."
+        },
+        {
+          "domainId": "test_files",
+          "label": "Test files",
+          "filePatterns": [
+            "tests/**",
+            "**/*.test.*",
+            "**/*.spec.*"
+          ],
+          "operationTypes": [
+            "test_change",
+            "test_creation"
+          ],
+          "autonomyLevel": "SUPERVISED",
+          "justification": "Keep test changes supervised."
+        }
+      ]
+    },
+    "source": "hook_runtime",
+    "createdAt": "2026-12-05T03:03:14.139Z"
+  },
+  "persistedReceipt": null,
+  "lastWalk": null,
+  "lastFireBreak": null,
+  "lastUserPromptSubmit": null,
+  "lastConfigChange": null,
+  "lastPermissionDenied": null,
+  "lastNotification": null,
+  "lastSubagentStop": null,
+  "lastTaskLifecycle": null,
+  "lastTeammateIdle": null,
+  "lastStopFailure": null,
+  "lastPostCompact": null,
+  "lastSessionEnd": null,
+  "lastElicitation": null,
+  "lastElicitationResult": null,
+  "sessionStart": {
+    "source": "startup",
+    "startedAt": "2026-12-05T03:03:14.139Z"
+  },
+  "recovery": {
+    "status": "not_required",
+    "detail": "No compaction recovery required for this startup source.",
+    "source": "startup",
+    "checkedAt": "2026-12-05T03:03:14.139Z"
+  }
+}

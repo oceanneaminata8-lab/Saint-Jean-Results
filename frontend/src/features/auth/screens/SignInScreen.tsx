@@ -2,7 +2,7 @@
 // phone's password manager (Google Password Manager, Samsung Pass, browser)
 // suggests the saved institutional email and password and offers to save them.
 import React, { useEffect, useRef, useState } from "react";
-import { Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Image, KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -10,6 +10,7 @@ import { useAuth } from "../../../core/auth/AuthContext";
 import { loadRememberedEmail } from "../../../core/auth/tokenStorage";
 import { useAction } from "../../../core/hooks/useApi";
 import { APP_NAME } from "../../../ui/theme";
+import { GlassIcon } from "../../../ui/GlassIcon";
 import {
   AuthBackground,
   Checkbox,
@@ -44,7 +45,7 @@ export function SignInScreen({ navigation, route }: ScreenProps<"SignIn">) {
   return (
     <AuthBackground>
       <SafeAreaView style={{ flex: 1 }} edges={["top", "bottom"]}>
-        <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+        <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
           <ScrollView contentContainerStyle={s.scroll} keyboardShouldPersistTaps="handled">
             <View style={s.topBar}>
               {navigation.canGoBack() ? <GlassIconButton icon="chevron-back" label="Back" onPress={() => navigation.goBack()} /> : <View />}
@@ -62,7 +63,7 @@ export function SignInScreen({ navigation, route }: ScreenProps<"SignIn">) {
                     />
                   </View>
                   <LinearGradient colors={["#63B5FF", "#2869E8", "#1848BD"]} style={s.logoSeal}>
-                    <Ionicons name="sparkles" size={16} color="white" />
+                    <Ionicons name="school" size={17} color="white" />
                   </LinearGradient>
                 </View>
                 <Text style={s.brandName}>{APP_NAME}</Text>
@@ -120,7 +121,11 @@ export function SignInScreen({ navigation, route }: ScreenProps<"SignIn">) {
                 <GlassTile icon="mail-unread-outline" label="Staff invitation" color="#5B5BD6" onPress={() => navigation.navigate("RequestCode", { purpose: "invite" })} />
               </View>
 
-              <Text style={s.footer}>RESULTS  •  PROGRAMME  •  RANK</Text>
+              <View style={s.credit}>
+                <GlassIcon name="people" size={36} solid />
+                <Text style={s.creditLine}>BUILT FOR SAINT JEAN INGENIEUR STUDENTS</Text>
+                <Text style={s.creditBy}>BY SJI STUDENTS</Text>
+              </View>
             </View>
           </ScrollView>
         </KeyboardAvoidingView>
@@ -155,11 +160,14 @@ const s = StyleSheet.create({
   },
   logoSeal: { position: "absolute", right: -7, top: -7, width: 34, height: 34, borderRadius: 17, alignItems: "center", justifyContent: "center", borderWidth: 2, borderColor: "rgba(255,255,255,0.92)", boxShadow: "0 6px 14px rgba(30,91,255,0.3)" },
   brandName: { color: glass.ink, fontSize: 18, fontWeight: "800", letterSpacing: -0.2 },
-  brandCaption: { color: glass.blue, fontSize: 9, fontWeight: "800", letterSpacing: 2.3 },
+  brandCaption: { color: glass.blue, fontSize: 11, fontWeight: "800", letterSpacing: 2.3 },
   title: { fontSize: 34, fontWeight: "800", color: glass.ink, letterSpacing: -0.8, textAlign: "center" },
   subtitle: { fontSize: 14, letterSpacing: 0.6, color: glass.text, textAlign: "center" },
   between: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap" },
   link: { fontSize: 15, fontWeight: "600", color: glass.link },
   tiles: { flexDirection: "row", justifyContent: "center", gap: 22, flexWrap: "wrap" },
+  credit: { alignItems: "center", gap: 6, marginTop: 8 },
+  creditLine: { fontSize: 11, letterSpacing: 1.6, color: glass.text, fontWeight: "700", textAlign: "center" },
+  creditBy: { fontSize: 15, letterSpacing: 3, color: glass.blue, fontWeight: "900", textAlign: "center" },
   footer: { textAlign: "center", fontSize: 12, letterSpacing: 3.5, color: glass.text, fontWeight: "600", marginTop: 6 },
 });

@@ -8,12 +8,10 @@ const S1 = SEED_IDS.semester1;
 const S4 = SEED_IDS.pastSemesters[3]; // 2025–2026 semester 2 (S4 of cohort 2024), complete in the seed
 const BATCH = SEED_IDS.batch;
 
-test("student emails must be firstname.lastname@saintjeaningenieur.org", async (t) => {
+test("student records hold no email; the student proves one when registering", async (t) => {
   const f = await fixture(t);
   const u = await f.users();
   const base = { matricule: "2526L001", intake: "2025–2026" };
-  for (const email of ["new.student@institutsaintjean.org", "newstudent@saintjeaningenieur.org", "new.student2@saintjeaningenieur.org", "n.s.x@saintjeaningenieur.org"])
-    expectStatus(assert, await u.admin.post("/students/import", { records: [{ ...base, name: "New Student", email }] }), 422);
   expectStatus(
     assert,
     await u.admin.post("/students/import", { records: [{ ...base, matricule: "2425L001", name: "Wrong Intake", email: "wrong.intake@saintjeaningenieur.org" }] }),
@@ -24,30 +22,27 @@ test("student emails must be firstname.lastname@saintjeaningenieur.org", async (
     await u.admin.post("/students/import", { records: [{ ...base, matricule: "ISJ25-LP-0299", name: "Legacy Format", email: "legacy.format@saintjeaningenieur.org" }] }),
     422,
   );
-  // Derived from the names (accents and spaces handled) when the email is omitted.
+  // The record holds no email: the student proves theirs when registering.
   expectStatus(assert, await u.admin.post("/students/import", { records: [{ ...base, firstName: "Jean Paul", lastName: "Mbarga Ékotto" }] }), 200);
   const created = await f.db.collection("students").findOne({ matricule: "2526L001" });
-  assert.equal(created.email, "jean-paul.mbarga-ekotto@saintjeaningenieur.org");
+  assert.equal(created.email, undefined);
   assert.equal(created.name, "Jean Paul Mbarga Ékotto");
   assert.equal(created.joinedYearId, SEED_IDS.year);
   // Visible to the administration immediately, ready to register.
   const listed = (await u.admin.get("/students")).data.find((s) => s.matricule === "2526L001");
   assert.equal(listed.accountStatus, "NOT_REGISTERED");
   assert.ok(listed.courseIds.length > 0);
-  expectStatus(
-    assert,
-    await f.call("POST", "/auth/register", { body: { email: created.email, matricule: "2526L001", batchYear: "2024-2025" } }),
-    422,
-  );
+  const address = "jean.paul@example.org";
+  expectStatus(assert, await f.call("POST", "/auth/register", { body: { batchYear: "2025–2026", section: "ANGLOPHONE", email: address, matricule: "2526L001", name: "Someone Else" } }), 422);
   const ch = expectStatus(
     assert,
-    await f.call("POST", "/auth/register", { body: { email: created.email, matricule: "2526L001", batchYear: "2025-2026" } }),
+    await f.call("POST", "/auth/register", { body: { batchYear: "2025–2026", section: "ANGLOPHONE", email: address, matricule: "2526L001", name: "MBARGA EKOTTO Jean Paul" } }),
     200,
   );
   assert.match(ch.developmentCode, /^\d{6}$/);
-  expectStatus(assert, await f.call("POST", "/auth/register", { body: { email: "JeanPaul@saintjeaningenieur.org", matricule: "2526L001", batchYear: "2025-2026" } }), 422);
-  // The database refuses a malformed student email even if the application were bypassed.
-  await assert.rejects(() => f.db.collection("students").updateOne({ _id: "amina" }, { $set: { email: "amina@gmail.com" } }), /validation/i);
+  expectStatus(assert, await f.call("POST", "/auth/register", { body: { batchYear: "2025–2026", section: "ANGLOPHONE", email: address, matricule: "2526L999", name: "Jean Paul Mbarga Ékotto" } }), 422);
+  // The database refuses a malformed email even if the application were bypassed.
+  await assert.rejects(() => f.db.collection("students").updateOne({ _id: "amina" }, { $set: { email: "not-an-email" } }), /validation/i);
   // Staff keep any address of the institution.
   expectStatus(assert, await u.admin.post("/staff/invite", { name: "Exam Office", email: "exams@saintjeaningenieur.org", role: "RESULTS_OFFICER" }), 200);
 });

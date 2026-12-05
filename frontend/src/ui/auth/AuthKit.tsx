@@ -1,6 +1,6 @@
 // Soft "glass" visual kit of the authentication screens: decorative
 // background, frosted inputs, gradient call-to-action, checkbox and tiles.
-import React, { forwardRef, useState } from "react";
+import React, { forwardRef, useRef, useState } from "react";
 import { Pressable, StyleSheet, Text, TextInput, View, type TextInputProps, type ViewStyle } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
@@ -56,13 +56,20 @@ export const GlassField = forwardRef<TextInputRef, GlassFieldProps>(function Gla
 ) {
   const [visible, setVisible] = useState(false);
   const [focused, setFocused] = useState(false);
+  const inner = useRef<TextInputRef>(null);
+  const attach = (node: TextInputRef | null) => {
+    inner.current = node;
+    if (typeof ref === "function") ref(node);
+    else if (ref) ref.current = node;
+  };
   return (
-    <View style={[s.field, focused && s.fieldFocused]}>
-      <GlassIcon name={icon} size={40} active={focused} />
+    // The whole card focuses the input, so a tap on the icon, label or padding opens the keyboard too.
+    <Pressable accessible={false} onPress={() => inner.current?.focus()} style={[s.field, focused && s.fieldFocused]}>
+      <GlassIcon name={icon} size={44} active={focused} solid />
       <View style={s.fieldCopy}>
         <Text style={[s.fieldLabel, focused && s.fieldLabelFocused]}>{label}</Text>
         <TextInput
-          ref={ref}
+          ref={attach}
           accessibilityLabel={label}
           placeholder={placeholder ?? `Enter ${label.toLowerCase()}`}
           placeholderTextColor={glass.muted}
@@ -96,7 +103,7 @@ export const GlassField = forwardRef<TextInputRef, GlassFieldProps>(function Gla
           <Ionicons name={visible ? "eye-outline" : "eye-off-outline"} size={20} color={focused ? glass.blue : glass.text} />
         </Pressable>
       )}
-    </View>
+    </Pressable>
   );
 });
 
@@ -178,7 +185,7 @@ export function GlassTile({ icon, label, onPress, color = glass.blue }: { icon: 
       style={({ pressed }) => [s.tileButton, pressed && s.tileButtonPressed]}
     >
       <View style={s.tile}>
-        <GlassIcon name={icon} size={64} tone={tone} />
+        <GlassIcon name={icon} size={72} tone={tone} solid />
       </View>
       <Text style={s.tileLabel}>{label}</Text>
     </Pressable>
@@ -225,7 +232,7 @@ export function GlassNotice({ text, onDismiss, tone = "info" }: { text: string; 
         { backgroundColor: isError ? "rgba(255,242,241,0.94)" : "rgba(237,244,255,0.94)", borderColor: isError ? "rgba(198,40,40,0.24)" : "rgba(30,91,255,0.18)" },
       ]}
     >
-      <GlassIcon name={isError ? "alert-circle" : "information-circle"} size={38} tone={isError ? "rose" : "blue"} />
+      <GlassIcon name={isError ? "alert-circle" : "information-circle"} size={38} tone={isError ? "rose" : "blue"} solid />
       <View style={{ flex: 1, gap: 3 }}>
         <Text style={[s.noticeTitle, { color }]}>{isError ? "Please check this" : "Helpful update"}</Text>
         <Text style={{ fontSize: 14, lineHeight: 20, color: glass.ink }}>{text}</Text>
@@ -291,10 +298,10 @@ const s = StyleSheet.create({
   checkLabel: { marginLeft: 12, fontSize: 15, color: glass.ink },
   rule: { flex: 1, height: 1, backgroundColor: glass.line },
   spaced: { fontSize: 12, letterSpacing: 3, color: glass.text, fontWeight: "600" },
-  tile: { ...frost, width: 70, height: 70, borderRadius: 20, alignItems: "center", justifyContent: "center" },
+  tile: { ...frost, width: 84, height: 84, borderRadius: 24, alignItems: "center", justifyContent: "center" },
   tileButton: { alignItems: "center", gap: 8, borderRadius: 20 },
   tileButtonPressed: { transform: [{ scale: 0.96 }], boxShadow: "0 0 0 4px rgba(30,91,255,0.1), 0 12px 24px rgba(30,91,255,0.2)" },
-  tileLabel: { fontSize: 12, fontWeight: "600", color: glass.text, textAlign: "center", maxWidth: 96 },
+  tileLabel: { fontSize: 13, fontWeight: "700", color: glass.ink, textAlign: "center", maxWidth: 110 },
   iconButton: { ...frost, width: 48, height: 48, borderRadius: 16, alignItems: "center", justifyContent: "center" },
   iconButtonPressed: { backgroundColor: "rgba(225,237,255,0.98)", borderColor: "rgba(30,91,255,0.36)", transform: [{ scale: 0.92 }], boxShadow: "0 0 0 4px rgba(30,91,255,0.12), 0 10px 20px rgba(30,91,255,0.2)" },
   bar: { flex: 1, height: 6, borderRadius: 3 },

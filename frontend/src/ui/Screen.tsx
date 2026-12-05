@@ -1,7 +1,7 @@
 // Standard scrollable screen with pull-to-refresh, a dismissible notice and
 // the secure-access footer.
 import React from "react";
-import { ImageBackground, KeyboardAvoidingView, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ImageBackground, KeyboardAvoidingView, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { APP_NAME } from "./theme";
 import { Body, Busy, Icon, colors } from "./ui";
@@ -39,7 +39,7 @@ export function Screen({
       />
       <View pointerEvents="none" style={styles.orbTop} />
       <View pointerEvents="none" style={styles.orbBottom} />
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
         <ScrollView
           style={styles.scroll}
           contentContainerStyle={styles.content}

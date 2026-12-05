@@ -17,21 +17,30 @@ const TONES: Record<GlassTone, { fill: [string, string]; glyph: string; border: 
   onDark: { fill: ["rgba(255,255,255,0.34)", "rgba(255,255,255,0.12)"], glyph: "#FFFFFF", border: "rgba(255,255,255,0.45)", shadow: "rgba(0,0,0,0.18)" },
 };
 
-export function GlassIcon({ name, size = 40, tone = "blue", active = false }: { name: IconName; size?: number; tone?: GlassTone; active?: boolean }) {
+// Solid variant: saturated gradient with a white glyph, for icons that must stand out.
+const SOLID: Partial<Record<GlassTone, [string, string, string]>> = {
+  blue: ["#3F7DFF", "#1E5BFF", "#1440C8"],
+  violet: ["#7C5CF0", "#6A45E0", "#4A2BB8"],
+  green: ["#4CCB8A", "#1D7A46", "#14582F"],
+  rose: ["#FF7A92", "#D23A5E", "#A22545"],
+};
+
+export function GlassIcon({ name, size = 40, tone = "blue", active = false, solid = false }: { name: IconName; size?: number; tone?: GlassTone; active?: boolean; solid?: boolean }) {
   const t = TONES[tone];
+  const strong = solid ? SOLID[tone] : undefined;
   const radius = Math.round(size * 0.34);
   return (
     <View
       style={[
         s.tile,
-        { width: size, height: size, borderRadius: radius, borderColor: t.border, boxShadow: `0 ${Math.round(size * 0.14)}px ${Math.round(size * 0.34)}px ${t.shadow}` },
+        { width: size, height: size, borderRadius: radius, borderColor: strong ? "rgba(255,255,255,0.7)" : t.border, boxShadow: `0 ${Math.round(size * 0.14)}px ${Math.round(size * 0.34)}px ${strong ? t.glyph + "66" : t.shadow}` },
         active && { borderColor: t.glyph, boxShadow: `0 0 0 3px ${t.shadow}, 0 ${Math.round(size * 0.18)}px ${Math.round(size * 0.38)}px ${t.shadow}` },
       ]}
     >
-      <LinearGradient colors={t.fill} start={{ x: 0.1, y: 0 }} end={{ x: 0.9, y: 1 }} style={[StyleSheet.absoluteFill, { borderRadius: radius }]} />
+      <LinearGradient colors={strong ?? t.fill} start={{ x: 0.1, y: 0 }} end={{ x: 0.9, y: 1 }} style={[StyleSheet.absoluteFill, { borderRadius: radius }]} />
       {/* glossy highlight along the top edge */}
-      <View pointerEvents="none" style={[s.gloss, { borderTopLeftRadius: radius, borderTopRightRadius: radius, height: size * 0.46 }]} />
-      <Ionicons name={name} size={Math.round(size * 0.5)} color={t.glyph} />
+      <View pointerEvents="none" style={[s.gloss, { borderTopLeftRadius: radius, borderTopRightRadius: radius, height: size * 0.46 }, strong && { backgroundColor: "rgba(255,255,255,0.16)" }]} />
+      <Ionicons name={name} size={Math.round(size * (strong ? 0.54 : 0.5))} color={strong ? "#FFFFFF" : t.glyph} />
     </View>
   );
 }

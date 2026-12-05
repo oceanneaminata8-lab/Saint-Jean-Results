@@ -12,11 +12,11 @@ const q = (params: Record<string, string | undefined>) => {
 export const auth = {
   login: (email: string, password: string) => request<T.Session>("/auth/login", "POST", { email, password }, false),
   logout: (refreshToken: string | null) => request("/auth/logout", "POST", { refreshToken }, false),
-  requestCode: (purpose: T.Purpose, email: string, matricule?: string, batchYear?: string) =>
+  requestCode: (purpose: T.Purpose, email: string, student?: T.RegisterDetails) =>
     request<T.Challenge>(
       purpose === "register" ? "/auth/register" : purpose === "invite" ? "/auth/invitation" : "/auth/forgot-password",
       "POST",
-      { email, ...(purpose === "register" ? { matricule, batchYear } : {}) },
+      { email, ...(purpose === "register" ? student : {}) },
       false,
     ),
   verify: (challengeId: string, code: string) =>

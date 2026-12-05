@@ -39,11 +39,3 @@ test("weights and labels", () => {
   assert.equal(scoreLabel(null), "Not published");
   assert.equal(scoreLabel(14, 20), "14 / 20");
 });
-import { isStudentEmail, studentEmailFor } from "../src/domain/marks.ts";
-test("student emails are firstname.lastname@saintjeaningenieur.org", () => {
-  assert.equal(studentEmailFor("Jean Paul", "Mbarga Ékotto"), "jean-paul.mbarga-ekotto@saintjeaningenieur.org");
-  assert.equal(studentEmailFor("", "Ndi"), "");
-  assert.ok(isStudentEmail("amina.ndi@saintjeaningenieur.org"));
-  for (const bad of ["amina@saintjeaningenieur.org", "amina.ndi@institutsaintjean.org", "amina.ndi2@saintjeaningenieur.org", "a.b.c@saintjeaningenieur.org"])
-    assert.equal(isStudentEmail(bad), false, bad);
-});

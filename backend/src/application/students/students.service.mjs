@@ -1,7 +1,7 @@
 // Use cases: student records and academic status (FR4, FR12), official CSV
 // import, and the student's own published results (FR8–FR13, NFR4).
 import { requireThat, forbidden } from "../../shared/errors.mjs";
-import { boolean, identifier, integer, oneOf, optionalText, studentEmail, studentEmailFor, text } from "../../shared/validation.mjs";
+import { boolean, email, identifier, integer, oneOf, optionalText, text } from "../../shared/validation.mjs";
 import { ROLES } from "../../domain/identity/roles.mjs";
 import { ENROLMENT_STATUSES, PUBLICATION, enrolmentChanges, isMatriculeForIntake, newStudentRecord, visibleEnrolmentStatus } from "../../domain/students/student.mjs";
 import { assertIntake, cohortLabel, curriculumSemesterOf, isStudyLevel, levelInYear, yearStart } from "../../domain/academic/curriculum.mjs";
@@ -94,7 +94,7 @@ export async function updateStudent(ctx, actor, studentId, body) {
       changes.matricule = matricule;
     }
     if (body.email !== undefined) {
-      const address = studentEmail(body.email);
+      const address = email(body.email);
       if (address !== student.email) {
         const account = await users.findOne({ studentId: student._id }, { session });
         requireThat(!account, 409, "A registered student email can only be changed through a verified identity update.");
@@ -176,26 +176,21 @@ export async function importStudents(ctx, actor, body) {
     let count = 0;
     for (const row of body.records) {
       const matricule = text(row.matricule, "matricule", 50).toUpperCase();
-      // Name: "name", or "firstName" + "lastName". Email: firstname.lastname@saintjeaningenieur.org
-      // (derived from the names when the column is empty).
+      // Name: "name", or "firstName" + "lastName". No email: the student proves theirs when registering.
       const firstName = optionalText(row.firstName, "first name", 80);
       const lastName = optionalText(row.lastName, "last name", 80);
       const name = row.name ? text(row.name, "student name") : text([firstName, lastName].filter(Boolean).join(" "), "student name");
-      const address = studentEmail(row.email || (firstName && lastName ? studentEmailFor(firstName, lastName) : ""));
       const existing = await students.findByMatricule(matricule, { session });
       if (existing) {
         if (actor.role === ROLES.ADMIN && Array.isArray(actor.managedProgramIds) && !actor.managedProgramIds.includes("*"))
           requireThat(actor.managedProgramIds.includes(existing.programId), 403, "This student is outside your administrator scope.");
         requireThat(body.update === true, 409, `Duplicate institutional record: ${matricule}`);
-        requireThat(existing.email === address, 422, "Institutional email changes require a separate identity verification process.");
         await students.updateById(existing._id, { name, firstName, lastName }, { session });
         // The signed-in account shows the same name as the institutional record.
         await ctx.repos.users.updateOne({ studentId: existing._id }, { $set: { name } }, { session });
         count++;
         continue;
       }
-      requireThat(!(await students.findByEmail(address, { session })), 409, "Email already belongs to another student.");
-      requireThat(!(await ctx.repos.users.findByEmail(address, { session })), 409, `${address} already belongs to a staff account.`);
       // Programme: code or name; optional when only one programme exists.
       const programValue = optionalText(row.programme, "programme");
       const program = programValue
@@ -242,7 +237,7 @@ export async function importStudents(ctx, actor, body) {
         // Default enrolment: every course of the student's level this year (both semesters).
         courseIds = await courses.distinct("_id", { programId: program._id, academicYearId: currentYear._id, level }, { session });
       await students.insert(
-        newStudentRecord({ id: ctx.id(), matricule, email: address, name, firstName, lastName, programId: program._id, batchId: batch._id, level, courseIds, joinedYearId: currentYear._id }),
+        newStudentRecord({ id: ctx.id(), matricule, name, firstName, lastName, programId: program._id, batchId: batch._id, level, courseIds, joinedYearId: currentYear._id }),
         { session },
       );
       touchedBatches.add(batch._id);

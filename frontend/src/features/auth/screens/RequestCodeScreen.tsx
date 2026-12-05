@@ -1,25 +1,26 @@
 // UC2 Register with matricule (FR2) / password recovery / staff invitation.
 import React, { useRef, useState } from "react";
-import { Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+import { isAcademicYearLabel, matriculeExampleForIntake } from "../../../domain/curriculum";
+import type { Section } from "../../../domain/types";
 import { auth } from "../../../core/api/endpoints";
 import { useAction } from "../../../core/hooks/useApi";
-import { isAcademicYearLabel, matriculeExampleForIntake } from "../../../domain/curriculum";
-import { isStudentEmail } from "../../../domain/marks";
 import { GlassField, GradientButton, glass, type IconName, type TextInputRef } from "../../../ui/auth/AuthKit";
 import { AuthScreen, GlassCard, TextLink } from "../../../ui/auth/AuthLayout";
 import type { ScreenProps } from "../../../app/navigation/types";
 
 const STAFF_EMAIL = /^[^\s@]+@saintjeaningenieur\.org$/i;
+const ANY_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const COPY: Record<"register" | "invite" | "reset", { icon: IconName; title: string; subtitle: string; cardTitle: string; cardText: string; action: string }> = {
   register: {
     icon: "person-add-outline",
     title: "Create your account",
-    subtitle: "Enter the admission batch and details on your official student record.",
+    subtitle: "Enter the details on your official student record and a working email.",
     cardTitle: "Use your official record",
-    cardText: "Your matricule and email must match the student record assigned to your admission batch.",
-    action: "Verify and send code",
+    cardText: "Your batch year, section, matricule and name must match your student record. We send a code to your email to confirm it is yours; it is then saved on your record.",
+    action: "Send verification code",
   },
   invite: {
     icon: "mail-unread-outline",
@@ -43,27 +44,32 @@ export function RequestCodeScreen({ navigation, route }: ScreenProps<"RequestCod
   const { purpose } = route.params;
   const [email, setEmail] = useState("");
   const [matricule, setMatricule] = useState("");
+  const [name, setName] = useState("");
   const [batchYear, setBatchYear] = useState("");
+  const [section, setSection] = useState<Section | "">("");
+  const batchRef = useRef<TextInputRef>(null);
+  const nameRef = useRef<TextInputRef>(null);
   const matriculeRef = useRef<TextInputRef>(null);
   const emailRef = useRef<TextInputRef>(null);
   const { busy, notice, setNotice, run } = useAction();
   const copy = COPY[purpose];
-  const address = email.trim().toLowerCase();
-  const normalizedBatchYear = batchYear.trim();
-  const batchYearValid = isAcademicYearLabel(normalizedBatchYear);
-  const matriculeExample = matriculeExampleForIntake(normalizedBatchYear);
-  const emailValid = purpose === "register" ? isStudentEmail(address) : STAFF_EMAIL.test(address);
-  const ready = emailValid && (purpose !== "register" || (batchYearValid && !!matricule.trim()));
+  // Staff: "firstname.lastname" typed without an "@" is completed with the institutional domain.
+  const typed = email.trim().toLowerCase();
+  const address = purpose !== "register" && /^[a-z0-9]+([._-][a-z0-9]+)*$/.test(typed) ? `${typed}@saintjeaningenieur.org` : typed;
+  const emailValid = purpose === "invite" ? STAFF_EMAIL.test(address) : ANY_EMAIL.test(address);
+  const year = batchYear.trim();
+  const yearValid = isAcademicYearLabel(year);
+  const ready = emailValid && (purpose !== "register" || (!!name.trim() && !!matricule.trim() && yearValid && !!section));
   const submit = () =>
     ready &&
     !busy &&
     run(async () => {
-      const normalizedMatricule = matricule.trim().toUpperCase();
-      const challenge = await auth.requestCode(purpose, address, normalizedMatricule, normalizedBatchYear);
+      const student = section ? { matricule: matricule.trim().toUpperCase(), name: name.trim(), batchYear: year, section } : undefined;
+      const challenge = await auth.requestCode(purpose, address, student);
       navigation.navigate("VerifyCode", {
         purpose,
         email: address,
-        ...(purpose === "register" ? { matricule: normalizedMatricule, batchYear: normalizedBatchYear } : {}),
+        student,
         challenge,
       });
     });
@@ -79,26 +85,63 @@ export function RequestCodeScreen({ navigation, route }: ScreenProps<"RequestCod
     >
       {purpose === "register" && (
         <GlassField
+          ref={batchRef}
           icon="calendar-outline"
-          label="Admission batch year"
+          label="Batch year (admission)"
           value={batchYear}
           onChangeText={setBatchYear}
           placeholder="2024-2025"
-          autoCapitalize="none"
+          returnKeyType="next"
+          submitBehavior="submit"
+          onSubmitEditing={() => nameRef.current?.focus()}
+        />
+      )}
+      {purpose === "register" && !!year && (
+        <Text style={{ fontSize: 13, lineHeight: 19, color: yearValid ? glass.muted : glass.danger, paddingHorizontal: 6 }}>
+          {yearValid ? `Matricule example for this batch: ${matriculeExampleForIntake(year)}.` : "Enter a valid academic year, such as 2024-2025."}
+        </Text>
+      )}
+      {purpose === "register" && (
+        <View style={{ flexDirection: "row", gap: 12 }}>
+          {(["ANGLOPHONE", "FRANCOPHONE"] as const).map((value) => {
+            const on = section === value;
+            return (
+              <Pressable
+                key={value}
+                accessibilityRole="radio"
+                accessibilityState={{ selected: on }}
+                onPress={() => setSection(value)}
+                style={{
+                  flex: 1,
+                  minHeight: 56,
+                  borderRadius: 20,
+                  alignItems: "center",
+                  justifyContent: "center",
+                  backgroundColor: on ? glass.blue : "rgba(255,255,255,0.7)",
+                  borderWidth: 1,
+                  borderColor: on ? glass.blue : glass.line,
+                }}
+              >
+                <Text style={{ fontSize: 15, fontWeight: "700", color: on ? "#FFFFFF" : glass.ink }}>
+                  {value === "ANGLOPHONE" ? "Anglophone" : "Francophone"}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
+      )}
+      {purpose === "register" && (
+        <GlassField
+          ref={nameRef}
+          icon="person-outline"
+          label="Full name"
+          value={name}
+          onChangeText={setName}
+          autoCapitalize="words"
           returnKeyType="next"
           submitBehavior="submit"
           onSubmitEditing={() => matriculeRef.current?.focus()}
         />
-      )}
-      {purpose === "register" && batchYearValid && (
-        <Text style={{ fontSize: 13, lineHeight: 19, color: glass.muted, paddingHorizontal: 6 }}>
-          Matricule example for this batch: {matriculeExample}. Use the exact matricule assigned to you.
-        </Text>
-      )}
-      {purpose === "register" && !!normalizedBatchYear && !batchYearValid && (
-        <Text style={{ fontSize: 13, lineHeight: 19, color: glass.danger, paddingHorizontal: 6 }}>
-          Enter a valid academic year, such as 2024-2025.
-        </Text>
       )}
       {purpose === "register" && (
         <GlassField
@@ -116,41 +159,27 @@ export function RequestCodeScreen({ navigation, route }: ScreenProps<"RequestCod
       <GlassField
         ref={emailRef}
         icon="mail-outline"
-        label="Institutional email"
+        label={purpose === "invite" ? "Institutional email" : "Email"}
         value={email}
         onChangeText={setEmail}
         keyboardType="email-address"
         autoComplete="email"
         textContentType="username"
         returnKeyType="send"
+        onBlur={() => typed && setEmail(address)}
         onSubmitEditing={submit}
         trailing={emailValid ? <Ionicons name="checkmark-circle" size={22} color={glass.success} /> : null}
       />
-      {purpose === "register" && !address && (
-        <Text style={{ fontSize: 13, lineHeight: 19, color: glass.muted, paddingHorizontal: 6 }}>
-          Example: 2425L001 · jean.dupont@saintjeaningenieur.org
-        </Text>
-      )}
       {!!address && !emailValid && (
         <View style={{ flexDirection: "row", gap: 8, paddingHorizontal: 6 }}>
           <Ionicons name="alert-circle-outline" size={18} color={glass.danger} />
           <Text style={{ flex: 1, fontSize: 13, lineHeight: 19, color: glass.danger }}>
-            {purpose === "register"
-              ? "Use exactly firstname.lastname@saintjeaningenieur.org (compound names joined with hyphens)."
-              : "Use your @saintjeaningenieur.org address."}
+            {purpose === "invite" ? "Use your @saintjeaningenieur.org address." : "Enter a valid email address."}
           </Text>
         </View>
       )}
 
-      <GlassCard icon="shield-checkmark-outline" title={copy.cardTitle} text={copy.cardText}>
-        {purpose === "register" && (
-          // Shown on two lines so the address never breaks in the middle of a word.
-          <View style={{ marginTop: 6, alignSelf: "flex-start", borderRadius: 12, paddingVertical: 8, paddingHorizontal: 12, backgroundColor: "rgba(231,239,255,0.9)" }}>
-            <Text style={{ fontSize: 14, fontWeight: "700", color: glass.blue }}>firstname.lastname</Text>
-            <Text style={{ fontSize: 14, fontWeight: "600", color: glass.text }}>@saintjeaningenieur.org</Text>
-          </View>
-        )}
-      </GlassCard>
+      <GlassCard icon="shield-checkmark-outline" title={copy.cardTitle} text={copy.cardText} />
 
       <GradientButton label={busy ? "Sending…" : copy.action} icon="paper-plane-outline" disabled={busy || !ready} onPress={submit} />
       <TextLink onPress={() => navigation.navigate("SignIn")}>Already have an account? Sign in</TextLink>

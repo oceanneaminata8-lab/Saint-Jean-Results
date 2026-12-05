@@ -267,6 +267,8 @@ export type AuditLog = {
 export type Mail = { id: string; to: string; subject: string; body: string; status: string; createdAt: string };
 export type Challenge = { challengeId: string; message: string; developmentCode?: string };
 export type Purpose = "register" | "reset" | "invite";
+export type Section = "ANGLOPHONE" | "FRANCOPHONE";
+export type RegisterDetails = { matricule: string; name: string; batchYear: string; section: Section };
 
 export type Attestation = {
   id: string;

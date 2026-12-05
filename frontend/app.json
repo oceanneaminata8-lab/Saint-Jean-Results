@@ -13,7 +13,7 @@
         }
       ]
     ],
-    "android": { "package": "org.institutsaintjean.results" },
+    "android": { "package": "org.institutsaintjean.results", "softwareKeyboardLayoutMode": "resize" },
     "ios": { "bundleIdentifier": "org.institutsaintjean.results", "supportsTablet": true },
     "web": { "bundler": "metro" }
   }

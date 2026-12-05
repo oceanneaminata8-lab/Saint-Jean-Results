@@ -54,6 +54,13 @@ test("official curriculum sync updates active offerings while preserving history
     },
   );
   await f.db.collection("courses").updateOne({ _id: historicalCourseId }, { $set: { title: "Historical title" } });
+  // Administrator additions that the sync must keep: an extra course in the unit and a new intake year.
+  const officialCourseBefore = TEACHING_UNITS.find((unit) => unit.code === "LP212").courses.find((course) => course.code === "INP2133");
+  await f.db.collection("teachingUnits").updateOne(
+    { _id: unitId },
+    { $push: { courses: { ...officialCourseBefore, code: "CUSTOM1", title: "Custom course" } } },
+  );
+  await f.db.collection("programs").updateOne({ _id: PROGRAM._id }, { $addToSet: { intakes: "2030–2031" } });
 
   const studentBefore = await f.db.collection("students").findOne({ _id: "brice" });
   const marksBefore = await f.db.collection("marks").countDocuments({ courseId: currentCourseId });
@@ -82,6 +89,8 @@ test("official curriculum sync updates active offerings while preserving history
   assert.deepEqual(currentAfter.teacherIds, currentBefore.teacherIds);
   assert.deepEqual(currentAfter.batchIds, currentBefore.batchIds);
   assert.equal(historicalAfter.title, "Historical title");
+  assert.ok(unitAfter.courses.some((course) => course.code === "CUSTOM1"), "custom course kept");
+  assert.ok((await f.db.collection("programs").findOne({ _id: PROGRAM._id })).intakes.includes("2030–2031"), "added intake kept");
   assert.deepEqual(studentAfter.courseIds, studentBefore.courseIds);
   assert.equal(await f.db.collection("marks").countDocuments({ courseId: currentCourseId }), marksBefore);
   assert.equal(await f.db.collection("assessments").countDocuments({ courseId: currentCourseId }), assessmentsBefore);

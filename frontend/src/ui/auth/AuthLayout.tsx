@@ -6,7 +6,6 @@ import {
   Animated,
   Easing,
   KeyboardAvoidingView,
-  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -61,7 +60,7 @@ export function AuthScreen({
   return (
     <AuthBackground>
       <SafeAreaView style={{ flex: 1 }} edges={["top", "bottom"]}>
-        <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+        <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
           <ScrollView contentContainerStyle={s.scroll} keyboardShouldPersistTaps="handled">
             <View style={s.topBar}>
               {onBack ? <GlassIconButton icon="chevron-back" label="Back" onPress={onBack} /> : <View />}
@@ -71,7 +70,7 @@ export function AuthScreen({
               <Reveal style={{ alignItems: "center", gap: 18 }}>
                 <View style={s.badge}>
                   <LinearGradient colors={["rgba(255,255,255,0.95)", "rgba(226,235,255,0.75)"]} style={s.badgeInner}>
-                    <GlassIcon name={icon} size={64} active />
+                    <GlassIcon name={icon} size={64} active solid />
                   </LinearGradient>
                 </View>
                 <View style={{ alignItems: "center", gap: 8 }}>
@@ -97,7 +96,7 @@ export function GlassCard({ icon, title, text, tone = "info", children }: { icon
   const iconTone = tone === "dev" ? "green" : "blue";
   return (
     <View style={[s.card, tone === "dev" && { borderColor: "rgba(29,122,70,0.25)" }]}>
-      <GlassIcon name={icon} size={40} tone={iconTone} />
+      <GlassIcon name={icon} size={40} tone={iconTone} solid />
       <View style={{ flex: 1, gap: 4 }}>
         <Text style={s.cardTitle}>{title}</Text>
         {!!text && <Text style={s.cardText}>{text}</Text>}
@@ -117,7 +116,7 @@ export function GlassButton({ label, icon, onPress, disabled = false }: { label:
       onPress={onPress}
       style={({ pressed }) => [s.secondary, pressed && s.secondaryPressed, { opacity: disabled ? 0.5 : 1 }]}
     >
-      <GlassIcon name={icon} size={32} />
+      <GlassIcon name={icon} size={32} solid />
       <Text style={s.secondaryText}>{label}</Text>
     </Pressable>
   );

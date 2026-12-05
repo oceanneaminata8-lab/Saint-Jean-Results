@@ -12,7 +12,6 @@ import { ROLE_LABEL, type Program, type Role, type StudentRecord } from "../../.
 import { useAction, useQuery } from "../../../core/hooks/useApi";
 import { parseStudentCsv } from "../../../domain/csv";
 import { levelInYear, matriculeExampleForIntake, yearStart } from "../../../domain/curriculum";
-import { isStudentEmail, studentEmailFor } from "../../../domain/marks";
 import { ProfileAvatar } from "../../../ui/ProfileAvatar";
 
 type Tab = "STUDENTS" | "STAFF";
@@ -48,7 +47,6 @@ export function AccountsScreen() {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
-  const [emailEdited, setEmailEdited] = useState(false);
   const [matricule, setMatricule] = useState("");
   const [staffRole, setStaffRole] = useState<Role>("TEACHER");
   const [selectedProgramId, setSelectedProgramId] = useState("");
@@ -63,7 +61,6 @@ export function AccountsScreen() {
   const [editing, setEditing] = useState("");
   const [editName, setEditName] = useState("");
   const [editMatricule, setEditMatricule] = useState("");
-  const [editEmail, setEditEmail] = useState("");
   const [editBatchId, setEditBatchId] = useState("");
   const { busy, notice, noticeTone, setNotice, run } = useAction();
 
@@ -77,13 +74,12 @@ export function AccountsScreen() {
   const batchYears = (academicData?.years ?? []).filter((y) => batchProgram?.intakes.includes(y.label));
   const batchOptions = (academicData?.batches ?? []).filter((b) => allowedProgramIds.includes(b.programId));
   // Students: firstname.lastname@saintjeaningenieur.org, derived from the names unless edited.
-  const studentEmail = emailEdited ? email : studentEmailFor(firstName, lastName);
   const admissionYear = intake || program?.intakes.at(-1) || "";
   const matriculeExample = matriculeExampleForIntake(admissionYear);
   const matriculeValid = !!matriculeExample && new RegExp(`^${matriculeExample.slice(0, 4)}L\\d{3}$`).test(matricule.trim().toUpperCase());
-  const emailValid = tab === "STUDENTS" ? isStudentEmail(studentEmail) : STAFF_EMAIL.test(email.trim());
+  const emailValid = STAFF_EMAIL.test(email.trim());
   const formReady = tab === "STUDENTS"
-    ? !!firstName.trim() && !!lastName.trim() && matriculeValid && emailValid && !!program
+    ? !!firstName.trim() && !!lastName.trim() && matriculeValid && !!program
     : !!name.trim() && emailValid && (staffRole !== "ADMIN" || managedProgramIds.length > 0);
   const match = (text: string) => text.toLowerCase().includes(query.toLowerCase());
   const currentYear = academicData?.years.find((y) => y.id === academicData.current.yearId)?.label;
@@ -146,7 +142,6 @@ export function AccountsScreen() {
     setEditing(editing === s.id ? "" : s.id);
     setEditName(s.name);
     setEditMatricule(s.matricule);
-    setEditEmail(s.email ?? "");
     setEditBatchId(s.batchId);
   };
   const filteredStudents = (data?.students ?? []).filter((s) => {
@@ -241,28 +236,13 @@ export function AccountsScreen() {
               <Chips items={program.intakes} value={intake} onChange={setIntake} />
             </>
           )}
-          <Field
-            label="Institutional email"
-            value={tab === "STUDENTS" ? studentEmail : email}
-            onChange={(v) => {
-              setEmail(v);
-              if (tab === "STUDENTS") setEmailEdited(true);
-            }}
-            email
-            placeholder={tab === "STUDENTS" ? "firstname.lastname@saintjeaningenieur.org" : "name@saintjeaningenieur.org"}
-          />
-          {!!(tab === "STUDENTS" ? studentEmail : email) && !emailValid && (
-            <Body small>
-              {tab === "STUDENTS"
-                ? "Student emails must be exactly firstname.lastname@saintjeaningenieur.org (compound names joined with hyphens)."
-                : "Use an @saintjeaningenieur.org address."}
-            </Body>
-          )}
-          {tab === "STUDENTS" && emailEdited && (
-            <Link onPress={() => setEmailEdited(false)}>Use the email derived from the names</Link>
+          {tab === "STUDENTS" && (
+            <Body small>No email is entered: the student gives a working one when creating their account, and confirms it with a code.</Body>
           )}
           {tab === "STAFF" && (
             <>
+              <Field label="Institutional email" value={email} onChange={setEmail} email placeholder="name@saintjeaningenieur.org" />
+              {!!email && !emailValid && <Body small>Use an @saintjeaningenieur.org address.</Body>}
               <Chips items={STAFF} labels={ROLE_LABEL} value={staffRole} onChange={(role) => { setStaffRole(role); setManagedProgramIds([]); }} />
               {staffRole === "ADMIN" && (
                 <>
@@ -286,17 +266,16 @@ export function AccountsScreen() {
                   tab === "STAFF"
                     ? usersApi.invite(name, email, staffRole, staffRole === "ADMIN" ? managedProgramIds : undefined)
                     : studentsApi.import([
-                        { firstName: firstName.trim(), lastName: lastName.trim(), matricule: matricule.trim().toUpperCase(), email: studentEmail, programme: program?.code, intake: admissionYear },
+                        { firstName: firstName.trim(), lastName: lastName.trim(), matricule: matricule.trim().toUpperCase(), programme: program?.code, intake: admissionYear },
                       ]),
                 tab === "STAFF"
                   ? "Invitation queued. The staff member must verify their email and choose a password."
-                  : `Student record added for ${studentEmail}. The student can now create their account with this matricule and email.`,
+                  : `Student record added. Give ${firstName.trim()} ${lastName.trim()} the matricule ${matricule.trim().toUpperCase()}: they create their account with it, their name and a working email.`,
                 () => {
                   setName("");
                   setFirstName("");
                   setLastName("");
                   setEmail("");
-                  setEmailEdited(false);
                   setMatricule("");
                   setManagedProgramIds([]);
                   return reload();
@@ -422,12 +401,7 @@ export function AccountsScreen() {
                       {!!editMatricule && !matriculeMatchesIntake(editMatricule, intakeLabelForBatch(editBatchId)) && (
                         <Body small>{`Use the matricule format for ${intakeLabelForBatch(editBatchId)} (for example ${matriculeExampleForIntake(intakeLabelForBatch(editBatchId))}).`}</Body>
                       )}
-                      <Field label="Institutional email" value={editEmail} onChange={setEditEmail} email editable={!s.accountId} />
-                      {s.accountId ? (
-                        <Body small>A registered account keeps its verified email. Email changes must go through identity verification.</Body>
-                      ) : (
-                        !!editEmail && !isStudentEmail(editEmail) && <Body small>Use firstname.lastname@saintjeaningenieur.org.</Body>
-                      )}
+                      {!!s.email && <Body small>{`Verified email: ${s.email}`}</Body>}
                       <Body small>Batch</Body>
                       <Chips
                         items={batchOptions.filter((b) => b.programId === s.programId).map((b) => b.id)}
@@ -441,8 +415,7 @@ export function AccountsScreen() {
                         disabled={
                           busy ||
                           !editName.trim() ||
-                          (editMatricule !== s.matricule && !matriculeMatchesIntake(editMatricule, intakeLabelForBatch(editBatchId))) ||
-                          (editEmail !== (s.email ?? "") && (Boolean(s.accountId) || !isStudentEmail(editEmail)))
+                          (editMatricule !== s.matricule && !matriculeMatchesIntake(editMatricule, intakeLabelForBatch(editBatchId)))
                         }
                         onPress={() =>
                           run(
@@ -450,7 +423,6 @@ export function AccountsScreen() {
                               name: editName,
                               batchId: editBatchId,
                               ...(editMatricule !== s.matricule ? { matricule: editMatricule.trim().toUpperCase() } : {}),
-                              ...(editEmail !== (s.email ?? "") ? { email: editEmail.trim().toLowerCase() } : {}),
                             }),
                             "Student record saved.",
                             reload,
@@ -548,7 +520,7 @@ export function AccountsScreen() {
                   }}
                 />
               )}
-              <Field label="CSV contents" value={csv} onChange={setCsv} multiline placeholder="matricule,name,email,programme,intake" />
+              <Field label="CSV contents" value={csv} onChange={setCsv} multiline placeholder="matricule,name,programme,intake" />
               <Button
                 label="Validate and import records"
                 disabled={busy || !csv.trim()}

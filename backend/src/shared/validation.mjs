@@ -44,32 +44,6 @@ export function institutionalEmail(value, message) {
   return address;
 }
 
-// Students: exactly firstname.lastname@saintjeaningenieur.org (lower case letters;
-// a compound first or last name is joined with hyphens, e.g. jean-paul.mbarga-ekotto).
-const STUDENT_EMAIL = /^[a-z]+(?:-[a-z]+)*\.[a-z]+(?:-[a-z]+)*@saintjeaningenieur\.org$/;
-export function studentEmail(value) {
-  const address = email(value);
-  requireThat(
-    STUDENT_EMAIL.test(address),
-    422,
-    "Student emails must be firstname.lastname@saintjeaningenieur.org.",
-    "INVALID_STUDENT_EMAIL",
-  );
-  return address;
-}
-
-// "Jean Paul", "Mbarga Ekotto" → "jean-paul.mbarga-ekotto@saintjeaningenieur.org"
-export function studentEmailFor(firstName, lastName) {
-  const part = (s) =>
-    String(s)
-      .normalize("NFD")
-      .replace(/[̀-ͯ]/g, "")
-      .toLowerCase()
-      .replace(/[^a-z]+/g, "-")
-      .replace(/^-+|-+$/g, "");
-  return `${part(firstName)}.${part(lastName)}${INSTITUTION_DOMAIN}`;
-}
-
 export function passwordRule(value) {
   requireThat(
     typeof value === "string" &&

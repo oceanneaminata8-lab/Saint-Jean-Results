@@ -1,14 +1,14 @@
 // Route names and parameters of every screen.
 import type { NavigatorScreenParams } from "@react-navigation/native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
-import type { Challenge, Purpose } from "../../domain/types";
+import type { Challenge, Purpose, RegisterDetails } from "../../domain/types";
 
 export type RootStackParamList = {
   // Signed out (UC2, Figure 4)
   Welcome: undefined;
   SignIn: { notice?: string } | undefined;
   RequestCode: { purpose: Purpose };
-  VerifyCode: { purpose: Purpose; email: string; matricule?: string; batchYear?: string; challenge: Challenge };
+  VerifyCode: { purpose: Purpose; email: string; student?: RegisterDetails; challenge: Challenge };
   SetPassword: { purpose: Purpose; challengeId: string; activationToken: string };
   // Signed in: role tabs + detail screens
   Tabs: NavigatorScreenParams<Record<string, undefined>> | undefined;

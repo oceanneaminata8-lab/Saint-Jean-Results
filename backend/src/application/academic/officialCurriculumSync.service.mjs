@@ -1,11 +1,10 @@
 import { PROGRAM, TEACHING_UNITS } from "../../infrastructure/database/curriculum/lp-adde-2019.mjs";
 import { yearStart } from "../../domain/academic/curriculum.mjs";
-import { invalidateOfferingResults, audit } from "../shared.mjs";
+import { invalidateOfferingResults, audit, SYSTEM_ACTOR } from "../shared.mjs";
 
-const SYSTEM = { _id: "system", name: "Official curriculum sync", role: "SYSTEM" };
-const PROGRAM_FIELDS = Object.fromEntries(
-  Object.entries(PROGRAM).filter(([key]) => !["_id", "status", "publishedAt", "publishedBy", "language"].includes(key)),
-);
+// Administrators own these after the first run (intakes grow with each new admission year).
+const ADMIN_OWNED = ["_id", "status", "publishedAt", "publishedBy", "language", "intakes"];
+const PROGRAM_FIELDS = Object.fromEntries(Object.entries(PROGRAM).filter(([key]) => !ADMIN_OWNED.includes(key)));
 const CANONICAL_CODES = new Set(TEACHING_UNITS.flatMap((unit) => unit.courses.map((course) => course.code)));
 
 const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
@@ -33,7 +32,7 @@ export async function synchronizeOfficialCurriculum(ctx) {
     const existingProgram = await programs.findById(PROGRAM._id, { session });
     const programChanges = changedFields(existingProgram, PROGRAM_FIELDS);
     if (!existingProgram || Object.keys(programChanges).length) {
-      const initialStatus = existingProgram ? {} : { status: PROGRAM.status, publishedAt: null, publishedBy: null };
+      const initialStatus = existingProgram ? {} : { status: PROGRAM.status, publishedAt: null, publishedBy: null, intakes: PROGRAM.intakes };
       await programs.updateOne(
         { _id: PROGRAM._id },
         { $set: { ...PROGRAM_FIELDS, ...initialStatus } },
@@ -124,7 +123,7 @@ export async function synchronizeOfficialCurriculum(ctx) {
     };
 
     if (report.programCreated || teachingUnitsCreated || teachingUnitsUpdated || report.offeringsUpdated)
-      await audit(ctx, session, SYSTEM, "OFFICIAL_CURRICULUM_SYNCHRONIZED", PROGRAM._id, null, {
+      await audit(ctx, session, SYSTEM_ACTOR, "OFFICIAL_CURRICULUM_SYNCHRONIZED", PROGRAM._id, null, {
         code: PROGRAM.code,
         version: PROGRAM.version,
         ...report,

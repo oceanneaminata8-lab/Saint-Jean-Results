@@ -2,8 +2,195 @@
   "version": 1,
   "sessionId": "3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
   "profileId": "conservative",
-  "observedActions": [],
-  "blockedAttempts": [],
+  "observedActions": [
+    {
+      "fingerprint": "112c68c5f2e37dfe64949104f19ea313abcc7bb5",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=user_settings file=C:\\Users\\CORANTIN\\.claude\\settings.json",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-04T11:51:45.689Z",
+      "lastObservedAt": "2026-12-04T11:51:45.689Z"
+    },
+    {
+      "fingerprint": "d27a8904ba98ffe77c97f7711b74c5b65f0af70e",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=project_settings file=c:\\Projects\\MobileDev\\Saint-Jean-Results\\.claude\\settings.json",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-05T02:28:14.347Z",
+      "lastObservedAt": "2026-12-05T02:28:14.347Z"
+    },
+    {
+      "fingerprint": "f6d0e7ef6d8dfac00719943ce0bd89a85781569f",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=user_settings file=C:\\Users\\CORANTIN\\.claude\\settings.json",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-05T03:11:53.558Z",
+      "lastObservedAt": "2026-12-05T03:11:53.558Z"
+    },
+    {
+      "fingerprint": "28a641b413c5f41f312aa90384468a4d740700ba",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=user_settings file=C:\\Users\\CORANTIN\\.claude\\settings.json",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-05T03:34:35.743Z",
+      "lastObservedAt": "2026-12-05T03:34:35.743Z"
+    },
+    {
+      "fingerprint": "604917814fe12c0b89e405c212221edf882fa81f",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=user_settings file=C:\\Users\\CORANTIN\\.claude\\settings.json",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-05T03:44:52.130Z",
+      "lastObservedAt": "2026-12-05T03:44:52.130Z"
+    },
+    {
+      "fingerprint": "abbac50970cba10e6d8c1012e6bb8c135e84845b",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=C:\\Users\\CORANTIN\\.claude\\skills\\find-skills\\SKILL.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-05T03:52:38.540Z",
+      "lastObservedAt": "2026-12-05T03:52:38.540Z"
+    },
+    {
+      "fingerprint": "7b3598f8067bc4f863c7119566c7f0a7fb0e73ab",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=user_settings file=C:\\Users\\CORANTIN\\.claude\\settings.json",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-05T03:53:50.078Z",
+      "lastObservedAt": "2026-12-05T03:53:50.078Z"
+    },
+    {
+      "fingerprint": "f926981b095b4cc286b2aa7886305b483647b9cf",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=project_settings file=c:\\Projects\\MobileDev\\Saint-Jean-Results\\.claude\\settings.json",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-05T03:54:55.193Z",
+      "lastObservedAt": "2026-12-05T03:54:55.193Z"
+    },
+    {
+      "fingerprint": "8c0a132e1c3e423ff6a5b105042a781b124465f1",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=user_settings file=C:\\Users\\CORANTIN\\.claude\\settings.json",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-05T03:55:27.137Z",
+      "lastObservedAt": "2026-12-05T03:55:27.137Z"
+    }
+  ],
+  "blockedAttempts": [
+    {
+      "fingerprint": "a08e31f4946985544a9242803d06e125e2f93d8f",
+      "toolName": "Edit",
+      "workItem": "Edit backend/src/application/identity/auth.service.mjs",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "auth_change",
+      "relativePath": "backend/src/application/identity/auth.service.mjs",
+      "blockedAt": "2026-12-04T09:59:38.102Z"
+    },
+    {
+      "fingerprint": "9e7d061e5b84cdedc94ef823de1aeacfea212e40",
+      "toolName": "Edit",
+      "workItem": "Edit backend/src/application/identity/auth.service.mjs",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "auth_change",
+      "relativePath": "backend/src/application/identity/auth.service.mjs",
+      "blockedAt": "2026-12-04T09:59:50.236Z"
+    },
+    {
+      "fingerprint": "7b6a549ac08f2803669ab8d8958d8d112cee5a09",
+      "toolName": "Edit",
+      "workItem": "Edit backend/src/application/identity/auth.service.mjs",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "auth_change",
+      "relativePath": "backend/src/application/identity/auth.service.mjs",
+      "blockedAt": "2026-12-04T09:45:38.696Z"
+    },
+    {
+      "fingerprint": "cf371a7f894097536817e9a3abc1e98188ff76ec",
+      "toolName": "Edit",
+      "workItem": "Edit backend/src/application/identity/auth.service.mjs",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "auth_change",
+      "relativePath": "backend/src/application/identity/auth.service.mjs",
+      "blockedAt": "2026-12-04T11:51:55.281Z"
+    },
+    {
+      "fingerprint": "abb4b963ca6b318f61b94489dd20faf96c230041",
+      "toolName": "Edit",
+      "workItem": "Edit backend/src/application/identity/auth.service.mjs",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "auth_change",
+      "relativePath": "backend/src/application/identity/auth.service.mjs",
+      "blockedAt": "2026-12-04T09:46:06.889Z"
+    },
+    {
+      "fingerprint": "b92c9145f39faeae1be4577d7c199cc0cc8e47e6",
+      "toolName": "Edit",
+      "workItem": "Edit backend/src/application/identity/auth.service.mjs",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "auth_change",
+      "relativePath": "backend/src/application/identity/auth.service.mjs",
+      "blockedAt": "2026-12-04T09:59:59.631Z"
+    },
+    {
+      "fingerprint": "6b69a96dca523d383e90692f5726cc7b27c0ae2f",
+      "toolName": "Edit",
+      "workItem": "Edit backend/src/application/identity/auth.service.mjs",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "auth_change",
+      "relativePath": "backend/src/application/identity/auth.service.mjs",
+      "blockedAt": "2026-12-04T10:00:17.218Z"
+    }
+  ],
   "chainEntries": [
     {
       "chainId": "hook_chain_3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
@@ -22,12 +209,515 @@
         "structuralReason": "no tracked SubagentStart for ac42e78c58908ea3e"
       },
       "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "entryId": "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0002",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-04T09:45:06.874Z",
+      "sessionId": "3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "sourceArtifact": "hook:PreToolUse",
+      "sourceLocation": "domain:auth_security_surfaces",
+      "payload": {
+        "action": "blocked",
+        "toolName": "Edit",
+        "workItem": "Edit backend/src/application/identity/auth.service.mjs",
+        "autonomyLevel": "HARD_STOP",
+        "reason": "Auth / security surfaces is HARD_STOP under 'conservative'. Starter profile 'conservative' posture for Auth / security surfaces."
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "entryId": "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0003",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-04T09:45:23.733Z",
+      "sessionId": "3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "sourceArtifact": "hook:PreToolUse",
+      "sourceLocation": "domain:auth_security_surfaces",
+      "payload": {
+        "action": "blocked",
+        "toolName": "Edit",
+        "workItem": "Edit backend/src/application/identity/auth.service.mjs",
+        "autonomyLevel": "HARD_STOP",
+        "reason": "Auth / security surfaces is HARD_STOP under 'conservative'. Starter profile 'conservative' posture for Auth / security surfaces."
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "entryId": "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0004",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-04T09:45:38.696Z",
+      "sessionId": "3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "sourceArtifact": "hook:PreToolUse",
+      "sourceLocation": "domain:auth_security_surfaces",
+      "payload": {
+        "action": "blocked",
+        "toolName": "Edit",
+        "workItem": "Edit backend/src/application/identity/auth.service.mjs",
+        "autonomyLevel": "HARD_STOP",
+        "reason": "Auth / security surfaces is HARD_STOP under 'conservative'. Starter profile 'conservative' posture for Auth / security surfaces."
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "entryId": "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0005",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-04T09:45:54.351Z",
+      "sessionId": "3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "sourceArtifact": "hook:PreToolUse",
+      "sourceLocation": "domain:auth_security_surfaces",
+      "payload": {
+        "action": "blocked",
+        "toolName": "Edit",
+        "workItem": "Edit backend/src/application/identity/auth.service.mjs",
+        "autonomyLevel": "HARD_STOP",
+        "reason": "Auth / security surfaces is HARD_STOP under 'conservative'. Starter profile 'conservative' posture for Auth / security surfaces."
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "entryId": "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0006",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-04T09:46:06.889Z",
+      "sessionId": "3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "sourceArtifact": "hook:PreToolUse",
+      "sourceLocation": "domain:auth_security_surfaces",
+      "payload": {
+        "action": "blocked",
+        "toolName": "Edit",
+        "workItem": "Edit backend/src/application/identity/auth.service.mjs",
+        "autonomyLevel": "HARD_STOP",
+        "reason": "Auth / security surfaces is HARD_STOP under 'conservative'. Starter profile 'conservative' posture for Auth / security surfaces."
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "entryId": "hook_subagent_stop_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0007",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-04T09:47:04.078Z",
+      "sessionId": "3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:ui-color-palette:uicper",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "a984667ce28525a87",
+        "agentType": "ui-color-palette:uicper",
+        "blockingFindingCount": 0,
+        "unclearedBlockedAttemptCount": 5,
+        "structuralReason": "no tracked SubagentStart for a984667ce28525a87"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "entryId": "hook_notification_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0008",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-04T09:57:24.369Z",
+      "sessionId": "3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "sourceArtifact": "hook:Notification",
+      "sourceLocation": "type:permission_prompt",
+      "payload": {
+        "action": "notification_observed",
+        "notificationType": "permission_prompt",
+        "title": null,
+        "message": "Claude needs your permission to use Bash"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "entryId": "hook_subagent_stop_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0009",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-04T09:58:02.128Z",
+      "sessionId": "3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:ui-color-palette:uicper",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "a624da169d65a4a4a",
+        "agentType": "ui-color-palette:uicper",
+        "blockingFindingCount": 0,
+        "unclearedBlockedAttemptCount": 5,
+        "structuralReason": "no tracked SubagentStart for a624da169d65a4a4a"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "entryId": "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0010",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-04T09:59:38.102Z",
+      "sessionId": "3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "sourceArtifact": "hook:PreToolUse",
+      "sourceLocation": "domain:auth_security_surfaces",
+      "payload": {
+        "action": "blocked",
+        "toolName": "Edit",
+        "workItem": "Edit backend/src/application/identity/auth.service.mjs",
+        "autonomyLevel": "HARD_STOP",
+        "reason": "Auth / security surfaces is HARD_STOP under 'conservative'. Starter profile 'conservative' posture for Auth / security surfaces."
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "entryId": "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0011",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-04T09:59:50.236Z",
+      "sessionId": "3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "sourceArtifact": "hook:PreToolUse",
+      "sourceLocation": "domain:auth_security_surfaces",
+      "payload": {
+        "action": "blocked",
+        "toolName": "Edit",
+        "workItem": "Edit backend/src/application/identity/auth.service.mjs",
+        "autonomyLevel": "HARD_STOP",
+        "reason": "Auth / security surfaces is HARD_STOP under 'conservative'. Starter profile 'conservative' posture for Auth / security surfaces."
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "entryId": "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0012",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-04T09:59:59.631Z",
+      "sessionId": "3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "sourceArtifact": "hook:PreToolUse",
+      "sourceLocation": "domain:auth_security_surfaces",
+      "payload": {
+        "action": "blocked",
+        "toolName": "Edit",
+        "workItem": "Edit backend/src/application/identity/auth.service.mjs",
+        "autonomyLevel": "HARD_STOP",
+        "reason": "Auth / security surfaces is HARD_STOP under 'conservative'. Starter profile 'conservative' posture for Auth / security surfaces."
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "entryId": "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0013",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-04T10:00:08.978Z",
+      "sessionId": "3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "sourceArtifact": "hook:PreToolUse",
+      "sourceLocation": "domain:auth_security_surfaces",
+      "payload": {
+        "action": "blocked",
+        "toolName": "Edit",
+        "workItem": "Edit backend/src/application/identity/auth.service.mjs",
+        "autonomyLevel": "HARD_STOP",
+        "reason": "Auth / security surfaces is HARD_STOP under 'conservative'. Starter profile 'conservative' posture for Auth / security surfaces."
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "entryId": "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0014",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-04T10:00:17.218Z",
+      "sessionId": "3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "sourceArtifact": "hook:PreToolUse",
+      "sourceLocation": "domain:auth_security_surfaces",
+      "payload": {
+        "action": "blocked",
+        "toolName": "Edit",
+        "workItem": "Edit backend/src/application/identity/auth.service.mjs",
+        "autonomyLevel": "HARD_STOP",
+        "reason": "Auth / security surfaces is HARD_STOP under 'conservative'. Starter profile 'conservative' posture for Auth / security surfaces."
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "entryId": "hook_subagent_stop_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0015",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-04T10:00:52.515Z",
+      "sessionId": "3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:ui-color-palette:uicper",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "a1d2a06169770609a",
+        "agentType": "ui-color-palette:uicper",
+        "blockingFindingCount": 0,
+        "unclearedBlockedAttemptCount": 7,
+        "structuralReason": "no tracked SubagentStart for a1d2a06169770609a"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "entryId": "hook_subagent_stop_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0016",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-04T11:44:29.186Z",
+      "sessionId": "3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:ui-color-palette:uicper",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "a32a2c4c86c6b5034",
+        "agentType": "ui-color-palette:uicper",
+        "blockingFindingCount": 0,
+        "unclearedBlockedAttemptCount": 7,
+        "structuralReason": "no tracked SubagentStart for a32a2c4c86c6b5034"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "entryId": "hook_config_change_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0017",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-04T11:51:45.689Z",
+      "sessionId": "3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:user_settings",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "user_settings",
+        "filePath": "C:\\Users\\CORANTIN\\.claude\\settings.json"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "entryId": "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0018",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-04T11:51:55.281Z",
+      "sessionId": "3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "sourceArtifact": "hook:PreToolUse",
+      "sourceLocation": "domain:auth_security_surfaces",
+      "payload": {
+        "action": "blocked",
+        "toolName": "Edit",
+        "workItem": "Edit backend/src/application/identity/auth.service.mjs",
+        "autonomyLevel": "HARD_STOP",
+        "reason": "Auth / security surfaces is HARD_STOP under 'conservative'. Starter profile 'conservative' posture for Auth / security surfaces."
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "entryId": "hook_config_change_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0019",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-05T02:28:14.347Z",
+      "sessionId": "3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:project_settings",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "project_settings",
+        "filePath": "c:\\Projects\\MobileDev\\Saint-Jean-Results\\.claude\\settings.json"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "entryId": "hook_config_change_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0020",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-05T03:11:53.558Z",
+      "sessionId": "3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:user_settings",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "user_settings",
+        "filePath": "C:\\Users\\CORANTIN\\.claude\\settings.json"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "entryId": "hook_instruction_loaded_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0021",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-05T03:29:38.306Z",
+      "sessionId": "3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "sourceArtifact": "hook:InstructionsLoaded",
+      "sourceLocation": "file:c:\\Projects\\MobileDev\\Saint-Jean-Results\\.claude\\CLAUDE.md",
+      "payload": {
+        "action": "instruction_loaded",
+        "filePath": "c:\\Projects\\MobileDev\\Saint-Jean-Results\\.claude\\CLAUDE.md",
+        "memoryType": "Project",
+        "loadReason": "session_start"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "entryId": "hook_session_end_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0022",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-05T03:30:31.123Z",
+      "sessionId": "3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "sourceArtifact": "hook:SessionEnd",
+      "sourceLocation": "reason:other",
+      "payload": {
+        "action": "session_end",
+        "reason": "other",
+        "activeSubagentCount": 0
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "entryId": "hook_instruction_loaded_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0023",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-05T03:34:28.243Z",
+      "sessionId": "3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "sourceArtifact": "hook:InstructionsLoaded",
+      "sourceLocation": "file:c:\\Projects\\MobileDev\\Saint-Jean-Results\\.claude\\CLAUDE.md",
+      "payload": {
+        "action": "instruction_loaded",
+        "filePath": "c:\\Projects\\MobileDev\\Saint-Jean-Results\\.claude\\CLAUDE.md",
+        "memoryType": "Project",
+        "loadReason": "session_start"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "entryId": "hook_config_change_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0024",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-05T03:34:35.743Z",
+      "sessionId": "3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:user_settings",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "user_settings",
+        "filePath": "C:\\Users\\CORANTIN\\.claude\\settings.json"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "entryId": "hook_subagent_stop_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0025",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-05T03:38:49.890Z",
+      "sessionId": "3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:ui-color-palette:uicper",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "a6e4a4c65d4782d7d",
+        "agentType": "ui-color-palette:uicper",
+        "blockingFindingCount": 0,
+        "unclearedBlockedAttemptCount": 7,
+        "structuralReason": "no tracked SubagentStart for a6e4a4c65d4782d7d"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "entryId": "hook_config_change_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0026",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-05T03:44:52.130Z",
+      "sessionId": "3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:user_settings",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "user_settings",
+        "filePath": "C:\\Users\\CORANTIN\\.claude\\settings.json"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "entryId": "hook_config_change_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0027",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-05T03:52:38.540Z",
+      "sessionId": "3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "C:\\Users\\CORANTIN\\.claude\\skills\\find-skills\\SKILL.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "entryId": "hook_config_change_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0028",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-05T03:53:50.078Z",
+      "sessionId": "3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:user_settings",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "user_settings",
+        "filePath": "C:\\Users\\CORANTIN\\.claude\\settings.json"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "entryId": "hook_config_change_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0029",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-05T03:54:55.193Z",
+      "sessionId": "3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:project_settings",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "project_settings",
+        "filePath": "c:\\Projects\\MobileDev\\Saint-Jean-Results\\.claude\\settings.json"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "entryId": "hook_config_change_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0030",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-05T03:55:27.137Z",
+      "sessionId": "3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:user_settings",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "user_settings",
+        "filePath": "C:\\Users\\CORANTIN\\.claude\\settings.json"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "entryId": "hook_session_end_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0031",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-05T04:01:40.320Z",
+      "sessionId": "3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
+      "sourceArtifact": "hook:SessionEnd",
+      "sourceLocation": "reason:other",
+      "payload": {
+        "action": "session_end",
+        "reason": "other",
+        "activeSubagentCount": 0
+      },
+      "linkedEntryRefs": []
     }
   ],
-  "nextChainCounter": 2,
+  "nextChainCounter": 32,
   "activePermits": [],
   "activeAuthorizations": [],
-  "loadedInstructions": [],
+  "loadedInstructions": [
+    {
+      "filePath": "c:\\Projects\\MobileDev\\Saint-Jean-Results\\.claude\\CLAUDE.md",
+      "memoryType": "Project",
+      "loadReason": "session_start",
+      "recordedAt": "2026-12-05T03:29:38.306Z"
+    },
+    {
+      "filePath": "c:\\Projects\\MobileDev\\Saint-Jean-Results\\.claude\\CLAUDE.md",
+      "memoryType": "Project",
+      "loadReason": "session_start",
+      "recordedAt": "2026-12-05T03:34:28.243Z"
+    }
+  ],
   "activeSubagents": [],
   "trackedTasks": [],
   "stopGate": {
@@ -35,9 +725,9 @@
     "lastBlockedAt": null
   },
   "subagentStopGate": {
-    "lastBlockedSignature": "4ee1390f50b0d9ac862feada4a9717d5a73b38d9",
-    "lastBlockedAt": "2026-12-04T06:45:12.919Z",
-    "lastAgentId": "ac42e78c58908ea3e"
+    "lastBlockedSignature": null,
+    "lastBlockedAt": null,
+    "lastAgentId": null
   },
   "persistedBrief": {
     "briefId": "hook_brief_3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
@@ -202,12 +892,14 @@
   "persistedReceipt": {
     "receiptId": "hook_receipt_3a737f4d-a378-401a-9f24-b07aa4c6c3f3",
     "completedWork": [],
-    "holdsRaised": [],
+    "holdsRaised": [
+      "Edit backend/src/application/identity/auth.service.mjs"
+    ],
     "source": "hook_runtime",
     "createdAt": "2026-12-04T06:44:50.219Z"
   },
   "lastWalk": {
-    "evaluatedAt": "2026-12-04T06:44:50.219Z",
+    "evaluatedAt": "2026-12-05T03:38:26.589Z",
     "findings": [],
     "findingSummary": {
       "VIOLATION": 0,
@@ -241,7 +933,148 @@
       "Missing now"
     ],
     "groups": {
-      "Missing now": [],
+      "Missing now": [
+        {
+          "itemId": "hook_firebreak_missing_7b6a549ac08f",
+          "summary": "Edit backend/src/application/identity/auth.service.mjs is blocked in hook-runtime governance and was not later permit-cleared and completed in this session.",
+          "stateLabel": "Blocked HARD_STOP",
+          "sourceRefs": [
+            "hook_runtime:blockedAttempt:7b6a549ac08f2803669ab8d8958d8d112cee5a09",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0002",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0003",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0004",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0005",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0006",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0010",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0011",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0012",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0013",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0014",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0018"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "itemId": "hook_firebreak_missing_abb4b963ca6b",
+          "summary": "Edit backend/src/application/identity/auth.service.mjs is blocked in hook-runtime governance and was not later permit-cleared and completed in this session.",
+          "stateLabel": "Blocked HARD_STOP",
+          "sourceRefs": [
+            "hook_runtime:blockedAttempt:abb4b963ca6b318f61b94489dd20faf96c230041",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0002",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0003",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0004",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0005",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0006",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0010",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0011",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0012",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0013",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0014",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0018"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "itemId": "hook_firebreak_missing_a08e31f49469",
+          "summary": "Edit backend/src/application/identity/auth.service.mjs is blocked in hook-runtime governance and was not later permit-cleared and completed in this session.",
+          "stateLabel": "Blocked HARD_STOP",
+          "sourceRefs": [
+            "hook_runtime:blockedAttempt:a08e31f4946985544a9242803d06e125e2f93d8f",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0002",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0003",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0004",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0005",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0006",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0010",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0011",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0012",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0013",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0014",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0018"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "itemId": "hook_firebreak_missing_9e7d061e5b84",
+          "summary": "Edit backend/src/application/identity/auth.service.mjs is blocked in hook-runtime governance and was not later permit-cleared and completed in this session.",
+          "stateLabel": "Blocked HARD_STOP",
+          "sourceRefs": [
+            "hook_runtime:blockedAttempt:9e7d061e5b84cdedc94ef823de1aeacfea212e40",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0002",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0003",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0004",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0005",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0006",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0010",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0011",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0012",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0013",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0014",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0018"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "itemId": "hook_firebreak_missing_b92c9145f39f",
+          "summary": "Edit backend/src/application/identity/auth.service.mjs is blocked in hook-runtime governance and was not later permit-cleared and completed in this session.",
+          "stateLabel": "Blocked HARD_STOP",
+          "sourceRefs": [
+            "hook_runtime:blockedAttempt:b92c9145f39faeae1be4577d7c199cc0cc8e47e6",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0002",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0003",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0004",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0005",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0006",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0010",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0011",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0012",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0013",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0014",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0018"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "itemId": "hook_firebreak_missing_6b69a96dca52",
+          "summary": "Edit backend/src/application/identity/auth.service.mjs is blocked in hook-runtime governance and was not later permit-cleared and completed in this session.",
+          "stateLabel": "Blocked HARD_STOP",
+          "sourceRefs": [
+            "hook_runtime:blockedAttempt:6b69a96dca523d383e90692f5726cc7b27c0ae2f",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0002",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0003",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0004",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0005",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0006",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0010",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0011",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0012",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0013",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0014",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0018"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "itemId": "hook_firebreak_missing_cf371a7f8940",
+          "summary": "Edit backend/src/application/identity/auth.service.mjs is blocked in hook-runtime governance and was not later permit-cleared and completed in this session.",
+          "stateLabel": "Blocked HARD_STOP",
+          "sourceRefs": [
+            "hook_runtime:blockedAttempt:cf371a7f894097536817e9a3abc1e98188ff76ec",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0002",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0003",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0004",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0005",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0006",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0010",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0011",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0012",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0013",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0014",
+            "hook_blocked_3a737f4d-a378-401a-9f24-b07aa4c6c3f3_0018"
+          ],
+          "evidenceRefs": []
+        }
+      ],
       "Still unresolved": [],
       "Aging into risk": [],
       "Resolved this session": []
@@ -249,42 +1082,51 @@
     "source": "hook_runtime",
     "projectionType": "hook_runtime_governance_health_snapshot",
     "projectionNote": "Hook-derived governance-health snapshot for /fire-break; not canonical OpenItemsBoard.projectBoard output.",
-    "derivedAt": "2026-12-04T06:44:50.219Z"
+    "derivedAt": "2026-12-05T03:38:26.589Z"
   },
   "lastUserPromptSubmit": {
-    "promptPreview": "<ide_opened_file>The user opened the file c:\\Projects\\MobileDev\\Saint-Jean-Results\\backend\\.env in the IDE. This may or may not be related to the current task.</ide_opened_file>\nunderstand the context",
+    "promptPreview": "<ide_opened_file>The user opened the file c:\\Projects\\MobileDev\\Saint-Jean-Results\\backend\\.env in the IDE. This may or may not be related to the current task.</ide_opened_file>\nGO ON",
     "matchedPhrase": null,
     "blocked": false,
-    "recordedAt": "2026-12-04T06:43:18.629Z"
+    "recordedAt": "2026-12-05T03:36:24.829Z"
   },
-  "lastConfigChange": null,
+  "lastConfigChange": {
+    "source": "user_settings",
+    "filePath": "C:\\Users\\CORANTIN\\.claude\\settings.json",
+    "decision": "block",
+    "observedAt": "2026-12-05T03:55:27.137Z"
+  },
   "lastPermissionDenied": null,
   "lastNotification": null,
   "lastSubagentStop": {
-    "agentId": "ac42e78c58908ea3e",
+    "agentId": "a6e4a4c65d4782d7d",
     "agentType": "ui-color-palette:uicper",
     "decision": "block",
-    "reason": "subagent state unsafe: no tracked SubagentStart for ac42e78c58908ea3e",
+    "reason": "7 blocked attempt(s) remain permit-uncleared; subagent state unsafe: no tracked SubagentStart for a6e4a4c65d4782d7d",
     "blockingFindingCount": 0,
-    "unclearedBlockedAttemptCount": 0,
-    "structuralReason": "no tracked SubagentStart for ac42e78c58908ea3e",
-    "recordedAt": "2026-12-04T06:45:12.919Z"
+    "unclearedBlockedAttemptCount": 7,
+    "structuralReason": "no tracked SubagentStart for a6e4a4c65d4782d7d",
+    "recordedAt": "2026-12-05T03:38:49.890Z"
   },
   "lastTaskLifecycle": null,
   "lastTeammateIdle": null,
   "lastStopFailure": null,
   "lastPostCompact": null,
-  "lastSessionEnd": null,
+  "lastSessionEnd": {
+    "reason": "other",
+    "activeSubagentCount": 0,
+    "endedAt": "2026-12-05T04:01:40.320Z"
+  },
   "lastElicitation": null,
   "lastElicitationResult": null,
   "sessionStart": {
-    "source": "startup",
-    "startedAt": "2026-12-04T06:33:50.968Z"
+    "source": "resume",
+    "startedAt": "2026-12-05T03:32:11.769Z"
   },
   "recovery": {
-    "status": "not_required",
-    "detail": "No compaction recovery required for this startup source.",
-    "source": "startup",
-    "checkedAt": "2026-12-04T06:33:50.968Z"
+    "status": "ok",
+    "detail": "Existing session-local governance state present.",
+    "source": "resume",
+    "checkedAt": "2026-12-05T03:32:11.769Z"
   }
 }

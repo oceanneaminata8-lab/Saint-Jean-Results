@@ -51,7 +51,7 @@ npm.cmd test                # backend (38 tests) + frontend (12 tests)
 - `GET /api/health` reports the connection state (`database.connected`, last heartbeat).
 - `npm.cmd run dev` supervises the API and restarts it if it exits; the Docker database has `restart: always`.
 - To use the **MongoDB service installed on Windows** (port 27017) instead of Docker, run once in an
-  administrator PowerShell: `powershell -ExecutionPolicy Bypass -File scriptssetup-local-mongodb.ps1`
+  administrator PowerShell: `powershell -ExecutionPolicy Bypass -File "<project folder>\scripts\setup-local-mongodb.ps1"` (use the full path)
   (add `-MigrateFromDocker` to copy the Docker data). It turns the service into a single-node replica set
   (transactions require one), sets it to start automatically and restart on failure, and writes
   `MONGODB_URI` into `backend/.env`.
@@ -86,20 +86,20 @@ never be committed or shared in chat.
 
 ### Institutional emails and student records
 
-- **Students**: exactly `firstname.lastname@saintjeaningenieur.org` (lower case; compound names joined
-  with hyphens, accents removed — *Jean Paul Mbarga Ékotto* → `jean-paul.mbarga-ekotto@…`). Enforced by the API,
-  the app and the MongoDB validator of `students`.
+- **Students**: the record holds no email. The student gives a working email when creating the account and
+  proves it with a one-time code; the verified email is then saved on the record and the account.
 - New student matricules follow the admission academic year: `YYYYLNNN` (for example
   `2425L001` for a student admitted in 2024–2025). The year portion must match the selected intake.
   Administrators can create an admission batch first, then add student records as students arrive; imports
   also create a missing cohort automatically.
 - **Staff**: any `@saintjeaningenieur.org` address.
 - The Administrator adds a student (first name, last name, matricule, year of admission) under
-  *Accounts → Students → ＋ Add*, or imports a CSV (`matricule,firstName,lastName[,email,intake,…]`).
-  The email is derived from the names. The record is visible immediately, assigned to its batch, and enrolled in the courses offered to that batch,
-  and the student creates the account with *Create account* by entering the admission batch year,
-  matricule and institutional email from that record. The API checks that the year matches the official batch
-  before sending the verification code.
+  *Accounts → Students → ＋ Add*, or imports a CSV (`matricule,firstName,lastName[,intake,…]`).
+  The record is visible immediately, assigned to its batch, and enrolled in the courses offered to that batch.
+  The student creates the account with *Create account* by entering batch year, section (Anglophone or
+  Francophone), name, matricule and email. The API matches the active record by matricule and name (case, accents
+  and name order ignored), checks the batch year and, once the programme has a language section, that section,
+  then sends the code.
 - Staff invited as **Administrators** must be assigned one or more programmes. Their student lists, student edits,
   account access changes, batches, course rosters and programme documents are restricted to those programmes.
   The original bootstrap administrator remains unrestricted until an administrator assigns it a programme scope.
@@ -282,7 +282,7 @@ target `_id`.
 | | `batches` (cohorts) | label `LP-ADDE-2024`, programId, yearId = year of admission | unique label; unique (programId, yearId) |
 | | `courses` (offerings) | _id `INP3286-2026`, code, title, coefficient, hours, maxScore, semesterId, level, curriculumSemester, teachingUnit{id, code, title, credits}, batchIds[], teacherIds[] | unique (code, semesterId) |
 | | `assessments` | courseId, type CA / NORMAL_SESSION, label, weight | weights per course = 100 % |
-| Students | `students` | matricule, email (firstname.lastname@saintjeaningenieur.org), firstName, lastName, joinedYearId, programId, batchId, enrolmentStatus, statusPublication, courseIds[] | unique matricule; unique email |
+| Students | `students` | matricule, email (set at registration), firstName, lastName, joinedYearId, programId, batchId, enrolmentStatus, statusPublication, courseIds[] | unique matricule; unique email when set |
 | Marks | `marks` | studentId, courseId, assessmentId, semesterId, score, status, version | unique (student, course, assessment); index (studentId, academicYearId, semesterId, status) |
 | | `markModificationAuthorisations` | markId, requestedBy, decision, expiresAt, used, active | one active per mark (partial unique) |
 | Results | `finalResults` | _id = studentId:semesterId, teachingUnits[{average, validated, creditsEarned}], finalAverage, creditsEarned/creditsTotal, inputs[], status, position, rankingStatus | index (semesterId, batchId, finalAverage) |

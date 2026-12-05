@@ -1,12 +1,13 @@
-// Use cases: log in (UC1), refresh, log out, register with batch and matricule (UC2),
+// Use cases: log in (UC1), refresh, log out, register with matricule and name (UC2),
 // verify institutional email (FR3), activate, reset or change a password.
 import { randomInt } from "node:crypto";
 import { requireThat, HttpError } from "../../shared/errors.mjs";
-import { email, identifier, passwordRule, studentEmail, text } from "../../shared/validation.mjs";
+import { email, identifier, oneOf, passwordRule, text } from "../../shared/validation.mjs";
 import { token, digest, otpDigest, passwordHash, passwordMatches } from "../../infrastructure/security/crypto.mjs";
 import { signAccessToken } from "../../infrastructure/security/jwt.mjs";
 import { canSignIn, newStudentAccount, publicUser } from "../../domain/identity/account.mjs";
 import { ROLES } from "../../domain/identity/roles.mjs";
+import { sameName } from "../../domain/students/student.mjs";
 import { parseYearLabel } from "../../domain/academic/academicYear.mjs";
 import {
   CODE_MINUTES,
@@ -76,27 +77,45 @@ export async function logout(ctx, body) {
   return { ok: true };
 }
 
+// The record's batch (admission year) must be the one given, and its programme's language section must match
+// the chosen one. A programme whose section the administration has not set yet accepts either.
+async function inBatchAndSection(ctx, student, batchYear, section, session) {
+  const batch = await ctx.repos.batches.findById(student.batchId, { session });
+  const year = batch && (await ctx.repos.years.findById(batch.yearId, { session }));
+  const program = await ctx.repos.programs.findById(student.programId, { session });
+  const stream = program?.language ?? "UNASSIGNED";
+  return year?.label === batchYear && (stream === "UNASSIGNED" || stream === section);
+}
+
 export async function startChallenge(ctx, body, purpose, ip) {
-  // Student registration verifies the official email, matricule and admission batch.
-  const admissionYear = purpose === "register" ? parseYearLabel(body.batchYear).label : null;
-  const address = purpose === "register" ? studentEmail(body.email) : email(body.email);
+  // Student registration: the active record is found by matricule and registered name. The record has
+  // no email; owning the one given here is proved by the code sent to it.
+  const address = email(body.email);
+  const matricule = purpose === "register" ? text(body.matricule, "matricule", 50).toUpperCase() : null;
+  const name = purpose === "register" ? text(body.name, "name") : null;
+  const batchYear = purpose === "register" ? parseYearLabel(body.batchYear).label : null;
+  const section = purpose === "register" ? oneOf(body.section, ["ANGLOPHONE", "FRANCOPHONE"], "section") : null;
   await consumeRateLimit(ctx, `challenge:${ip}:${address}`, 5, "Too many verification requests. Try again later.");
+  if (matricule) await consumeRateLimit(ctx, `challenge-matricule:${matricule}`, 10, "Too many attempts for this matricule. Try again later.");
   return ctx.tx(async (session) => {
     const { students, users, verifications } = ctx.repos;
-    const candidate =
-      purpose === "register"
-        ? await students.findActiveIdentity(text(body.matricule, "matricule", 50).toUpperCase(), address, { session })
-        : null;
-    let student = candidate;
-    if (candidate) {
-      const batch = await ctx.repos.batches.findById(candidate.batchId, { session });
-      const intake = batch ? await ctx.repos.years.findById(batch.yearId, { session }) : null;
-      if (intake?.label !== admissionYear) student = null;
+    let student = null;
+    if (matricule) {
+      const candidate = await students.findOne({ matricule, enrolmentStatus: "ACTIVE" }, { session });
+      if (candidate && sameName(candidate.name, name) && (await inBatchAndSection(ctx, candidate, batchYear, section, session))) {
+        const emailOwner = await students.findByEmail(address, { session });
+        const taken = (await users.findByStudentId(candidate._id, { session })) || (emailOwner && emailOwner._id !== candidate._id);
+        if (!taken) student = candidate;
+      }
     }
     const user = await users.findByEmail(address, { session });
     if (!isEligible(purpose, { student, user })) {
       if (purpose === "register")
-        throw new HttpError(422, "The active institutional record does not match, or an account already exists.", "REGISTRATION_REFUSED");
+        throw new HttpError(
+          422,
+          "No active student record matches this matricule and name, or an account already exists. Contact the administration.",
+          "REGISTRATION_REFUSED",
+        );
       return { challengeId: ctx.id(), message: NEUTRAL_MESSAGE[purpose] };
     }
     const recent = await verifications.findRecent(address, purpose, new Date(ctx.clock() - RESEND_DELAY_MS), { session });
@@ -174,12 +193,20 @@ export async function activate(ctx, body) {
     requireThat(row, 422, "Verify your email again before setting a password.", "CODE_EXPIRED");
     let user;
     if (row.purpose === "register") {
-      const student = await students.findOne({ _id: row.studentId, email: row.email, enrolmentStatus: "ACTIVE" }, { session });
+      const student = await students.findOne({ _id: row.studentId, enrolmentStatus: "ACTIVE" }, { session });
+      const emailOwner = student && (await students.findByEmail(row.email, { session }));
       const taken =
         student &&
-        ((await users.findByEmail(row.email, { session })) || (await users.findByStudentId(student._id, { session })));
+        ((await users.findByEmail(row.email, { session })) ||
+          (await users.findByStudentId(student._id, { session })) ||
+          (emailOwner && emailOwner._id !== student._id));
       requireThat(student && !taken, 409, "The institutional record is no longer eligible.");
-      user = await users.insert(newStudentAccount({ id: ctx.id(), student, passwordHash: hashed, now: ctx.now() }), { session });
+      // The verified email now belongs to the record and to the account.
+      await students.updateById(student._id, { email: row.email }, { session });
+      user = await users.insert(
+        newStudentAccount({ id: ctx.id(), student: { ...student, email: row.email }, passwordHash: hashed, now: ctx.now() }),
+        { session },
+      );
     } else if (row.purpose === "invite") {
       user = await users.findOneAndUpdate(
         { _id: row.userId, status: "DISABLED", verified: false, invitationActive: true, role: { $ne: ROLES.STUDENT } },
