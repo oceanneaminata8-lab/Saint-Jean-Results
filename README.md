@@ -167,6 +167,13 @@ snapshots. Students and staff can select and download available year-specific pr
 **Programme** tab. The visual programme-PDF and transcript layouts will be updated to match the
 institutional reference documents when supplied.
 
+To apply the official 02/07/2019 curriculum to an existing database, run
+`npm run sync:curriculum` from `backend`. The command creates a backup first, updates the programme
+and its teaching-unit/course catalogue, then aligns matching offerings in the current and future
+academic years. Offerings whose level, semester or teaching unit differ from the official
+curriculum are not moved; they are listed under `needsReview` for an administrator to reopen. It is safe to rerun: teacher assignments, batches, assessments, marks, enrolments,
+custom curriculum entries, publication settings and past-year offerings are preserved.
+
 Final results follow LMD rules: a course mark combines its assessments with the approved weights;
 a **TU average** weights its courses by **coefficient**; the **semester average** weights the TUs by
 **credits**; a TU is validated, and its credits earned, at **10/20**. The pass mark and the

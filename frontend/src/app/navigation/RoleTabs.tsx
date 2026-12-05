@@ -1,7 +1,7 @@
 // Bottom tabs of each role (Student, Teacher, Results Officer, Course Administrator, Administrator).
 import React, { useEffect, useRef } from "react";
 import { Animated, Easing, Image, Platform, Pressable, View, Text, StyleSheet, useWindowDimensions } from "react-native";
-import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import { createBottomTabNavigator, type BottomTabBarButtonProps } from "@react-navigation/bottom-tabs";
 import { useNavigation } from "@react-navigation/native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { LinearGradient } from "expo-linear-gradient";
@@ -64,7 +64,7 @@ const TABS: Record<Role, TabSpec[]> = {
 
 const Tab = createBottomTabNavigator();
 
-function TabIcon({ icon, color, size, focused }: { icon: IconName; color: string; size: number; focused: boolean }) {
+function TabIcon({ icon, size, focused }: { icon: IconName; size: number; focused: boolean }) {
   const focus = useRef(new Animated.Value(focused ? 1 : 0)).current;
   const rotation = useRef(new Animated.Value(0)).current;
   useEffect(() => {
@@ -103,9 +103,21 @@ function TabIcon({ icon, color, size, focused }: { icon: IconName; color: string
             style={StyleSheet.absoluteFill}
           />
         )}
-        <Icon name={icon} color={focused ? "white" : color} size={size} />
+        <Icon name={icon} color={focused ? "white" : colors.blue} size={size} />
       </Animated.View>
     </Animated.View>
+  );
+}
+
+function TabBarButton({ style, ...props }: BottomTabBarButtonProps) {
+  const [hovered, setHovered] = React.useState(false);
+  return (
+    <Pressable
+      {...props}
+      onHoverIn={() => setHovered(true)}
+      onHoverOut={() => setHovered(false)}
+      style={[style, hovered && styles.tabButtonHovered]}
+    />
   );
 }
 
@@ -165,7 +177,7 @@ export function RoleTabs() {
         tabBarHideOnKeyboard: true,
         tabBarStyle: {
           position: "absolute",
-          bottom: Math.max(insets.bottom, 8) + 8,
+          bottom: Math.max(insets.bottom, 8) + 2,
           left: tabBarLeft,
           right: undefined,
           width: tabBarWidth,
@@ -196,7 +208,8 @@ export function RoleTabs() {
           options={{
             title: t.title,
             tabBarLabel: t.title.split(" ")[0] === "Profile" ? "Account" : t.name,
-            tabBarIcon: ({ color, size, focused }) => <TabIcon icon={t.icon} color={color} size={size} focused={focused} />,
+            tabBarIcon: ({ size, focused }) => <TabIcon icon={t.icon} size={size} focused={focused} />,
+            tabBarButton: (props) => <TabBarButton {...props} />,
           }}
         />
       ))}
@@ -207,11 +220,12 @@ export function RoleTabs() {
 const styles = StyleSheet.create({
   bell: { marginRight: 16, padding: 6, borderRadius: 16 },
   bellPressed: { backgroundColor: "rgba(24,91,221,0.12)", transform: [{ scale: 0.9 }], boxShadow: "0 0 0 3px rgba(24,91,221,0.1)" },
+  tabButtonHovered: { backgroundColor: "rgba(24,91,221,0.09)", borderRadius: 20, boxShadow: "0 0 0 1px rgba(24,91,221,0.14)" },
   tabBarGlass: { position: "absolute", top: 0, right: 0, bottom: 0, left: 0, borderRadius: 30, borderWidth: 1, borderColor: "rgba(255,255,255,0.96)" },
   tabIcon: { width: 54, height: 52, alignItems: "center", justifyContent: "center" },
   tabIconHalo: { position: "absolute", top: 0, width: 52, height: 52, borderRadius: 26 },
   tabIconHaloGradient: { flex: 1, borderRadius: 26 },
-  tabIconBubble: { width: 42, height: 42, borderRadius: 15, alignItems: "center", justifyContent: "center", overflow: "hidden", backgroundColor: "rgba(255,255,255,0.32)", borderWidth: 1, borderColor: "rgba(255,255,255,0.65)" },
+  tabIconBubble: { width: 42, height: 42, borderRadius: 15, alignItems: "center", justifyContent: "center", overflow: "hidden", backgroundColor: "rgba(237,244,255,0.86)", borderWidth: 1, borderColor: "rgba(78,133,236,0.42)", boxShadow: "0 3px 9px rgba(24,91,221,0.12)" },
   tabIconBubbleActive: { borderColor: "rgba(255,255,255,0.82)", boxShadow: "0 5px 14px rgba(27,87,206,0.34), inset 0 1px 0 rgba(255,255,255,0.34)" },
   badge: {
     position: "absolute",

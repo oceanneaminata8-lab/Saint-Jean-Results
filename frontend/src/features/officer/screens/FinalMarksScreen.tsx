@@ -4,14 +4,14 @@ import React, { useState } from "react";
 import { View } from "react-native";
 import { Screen } from "../../../ui/Screen";
 import { PeriodPicker } from "../../../ui/PeriodPicker";
-import { Body, Button, Card, Heading, Info, Pair, Tag } from "../../../ui/ui";
+import { Body, Button, Card, Heading, Hero, Info, Pair, Tag } from "../../../ui/ui";
 import { useAcademic } from "../../../core/academic/AcademicContext";
 import { academic, results } from "../../../core/api/endpoints";
 import { useAction, useQuery } from "../../../core/hooks/useApi";
 import { BatchPicker } from "../BatchPicker";
 
 export function FinalMarksScreen() {
-  const { semester } = useAcademic();
+  const { semester, periodLabel, data: academicData } = useAcademic();
   const [batchId, setBatchId] = useState("");
   const { data, loading, error, reload } = useQuery(async () => {
     if (!semester || !batchId) return null;
@@ -31,10 +31,17 @@ export function FinalMarksScreen() {
       : finals.every((f) => f.status !== "DRAFT")
         ? "VALIDATED"
         : "DRAFT";
+  const batch = academicData?.batches.find((item) => item.id === batchId);
   return (
     <Screen loading={loading && !data} error={error} onRefresh={reload} notice={notice} noticeTone={noticeTone} onDismissNotice={() => setNotice("")}>
-      <PeriodPicker />
-      <BatchPicker value={batchId} onChange={setBatchId} />
+        <Hero
+          label="Final marks"
+          detail={`${batch?.label ?? "Select a batch"} · ${periodLabel}`}
+          value={`${finals.length} students`}
+          extra={`${incompletePlans.length} course plans need approval`}
+        />
+        <PeriodPicker />
+        <BatchPicker value={batchId} onChange={setBatchId} />
       <Card>
         <Heading icon="options-outline">Course assessment plans</Heading>
         <Body small>Calculation requires an administrator-approved plan for every course.</Body>

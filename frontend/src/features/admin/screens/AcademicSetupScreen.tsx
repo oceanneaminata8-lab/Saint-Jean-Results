@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { View } from "react-native";
 import { Screen } from "../../../ui/Screen";
 import { PeriodPicker } from "../../../ui/PeriodPicker";
-import { Body, Button, Card, Chips, Field, Heading, Info, Link, Pair, Tag } from "../../../ui/ui";
+import { Body, Button, Card, Chips, Field, Heading, Hero, Info, Link, Pair, Tag } from "../../../ui/ui";
 import { useAcademic } from "../../../core/academic/AcademicContext";
 import { useMe } from "../../../core/auth/AuthContext";
 import { academic, programme } from "../../../core/api/endpoints";
@@ -33,6 +33,12 @@ export function AcademicSetupScreen({ navigation }: ScreenProps<"Tabs">) {
 
   return (
     <Screen loading={!structure} onRefresh={reload} notice={notice} noticeTone={noticeTone} onDismissNotice={() => setNotice("")}>
+      <Hero
+        label="Academic setup"
+        detail="Manage academic years and semesters"
+        value={periodLabel}
+        extra="Select the active period below."
+      />
       <PeriodPicker />
       <Card>
         <Heading icon="calendar-outline">Academic calendar</Heading>

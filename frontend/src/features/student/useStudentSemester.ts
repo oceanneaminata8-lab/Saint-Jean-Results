@@ -1,24 +1,27 @@
 // Loads the student's enrolled courses and own published results for the
 // selected semester (Figure 7: the student id comes from the token).
-import { useAcademic } from "../../core/academic/AcademicContext";
 import { academic, student } from "../../core/api/endpoints";
 import type { Course, MyResults } from "../../domain/types";
 import { useQuery } from "../../core/hooks/useApi";
 
-export function useStudentSemester() {
-  const { semester } = useAcademic();
-  const semesterId = semester?.id;
-  const query = useQuery(async () => {
-    if (!semesterId) return { courses: [] as Course[], results: { marks: [], finals: [] } as MyResults };
+export function useStudentSemester(semesterId: string | null) {
+  const query = useQuery<{ semesterId: string | null; courses: Course[]; results: MyResults }>(async () => {
+    if (!semesterId)
+      return {
+        semesterId: null,
+        courses: [],
+        results: { marks: [], finals: [] },
+      };
     const [courses, results] = await Promise.all([academic.courses(semesterId), student.results(semesterId)]);
-    return { courses, results };
+    return { semesterId, courses, results };
   }, [semesterId]);
-  const courses = query.data?.courses ?? [];
-  const marks = query.data?.results.marks ?? [];
-  const finals = query.data?.results.finals ?? [];
+  const data = query.data?.semesterId === semesterId ? query.data : null;
+  const courses = data?.courses ?? [];
+  const marks = data?.results.marks ?? [];
+  const finals = data?.results.finals ?? [];
   const markFor = (courseId: string, assessmentId: string) =>
     marks.find((m) => m.courseId === courseId && m.assessmentId === assessmentId);
-  return { ...query, courses, marks, finals, markFor };
+  return { ...query, data, loading: query.loading || (!data && !query.error), courses, marks, finals, markFor };
 }
 
 export function useStudentHistory() {

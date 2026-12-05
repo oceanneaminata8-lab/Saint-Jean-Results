@@ -20,6 +20,44 @@ export const curriculumSemesterOf = (level: number, semesterNumber: number) => (
 
 export const levelLabel = (level: number) => `L${level}`;
 
+export type StudentAcademicPeriod = {
+  level: number;
+  semesterId: string;
+  semesterNumber: number;
+  curriculumSemester: number;
+  academicYearId: string;
+  yearLabel: string;
+  semesterName: string;
+  label: string;
+};
+
+export function studentAcademicPeriods(data: Academic | null, programId: string | null | undefined, batchId: string | null | undefined) {
+  if (!data || !programId || !batchId) return [];
+  const batch = data.batches.find((item) => item.id === batchId && item.programId === programId);
+  const intake = batch && data.years.find((year) => year.id === batch.yearId);
+  const program = data.programs.find((item) => item.id === programId);
+  if (!intake || !program) return [];
+
+  return Array.from({ length: program.durationYears }, (_, index) => index + 1).flatMap((level) => {
+    const academicYearStart = yearStart(intake.label) + level - 1;
+    const year = data.years.find((item) => yearStart(item.label) === academicYearStart);
+    if (!year) return [];
+    return data.semesters
+      .filter((semester) => semester.yearId === year.id)
+      .sort((a, b) => a.number - b.number)
+      .map((semester) => ({
+        level,
+        semesterId: semester.id,
+        semesterNumber: semester.number,
+        curriculumSemester: curriculumSemesterOf(level, semester.number),
+        academicYearId: year.id,
+        yearLabel: year.label,
+        semesterName: semester.name,
+        label: `${semester.name} · ${year.label}`,
+      }));
+  });
+}
+
 // Cohorts studying in a given academic year, with their level.
 export function cohortsInYear(data: Academic | null, yearId: string | undefined) {
   if (!data || !yearId) return [];

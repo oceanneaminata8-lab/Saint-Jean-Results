@@ -38,14 +38,14 @@ export function AttestationsScreen() {
 
   return (
     <Screen loading={loading && !data} error={error} onRefresh={reload} notice={notice} noticeTone={noticeTone} onDismissNotice={() => setNotice("")}>
-      <PeriodPicker />
-      <BatchPicker value={batchId} onChange={setBatchId} />
       <Hero
         label="Attestations of rank"
         detail={`${batch?.label ?? "Class"} · ${periodLabel}`}
         value={`${signed.length} / ${rows.length} signed`}
         extra={`${pending.length} awaiting signature${outdated.length ? ` · ${outdated.length} to reissue` : ""}`}
       />
+      <PeriodPicker />
+      <BatchPicker value={batchId} onChange={setBatchId} />
       <Button
         label={rows.length ? "Reissue for this class (after corrections)" : "Issue attestations for this class"}
         icon="ribbon-outline"

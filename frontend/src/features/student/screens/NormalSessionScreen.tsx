@@ -2,20 +2,24 @@
 import React from "react";
 import { Pressable } from "react-native";
 import { Screen } from "../../../ui/Screen";
-import { PeriodPicker } from "../../../ui/PeriodPicker";
 import { Body, Button, Card, Heading, Hero, Info, Pair, ui } from "../../../ui/ui";
-import { useAcademic } from "../../../core/academic/AcademicContext";
 import { useStudentSemester } from "../useStudentSemester";
+import { StudentPeriodPicker, useStudentPeriod } from "../StudentPeriodPicker";
 import type { ScreenProps } from "../../../app/navigation/types";
 
 export function NormalSessionScreen({ navigation }: ScreenProps<"NormalSession">) {
-  const { semester } = useAcademic();
-  const { courses, marks, loading, error, reload } = useStudentSemester();
-  const session = marks.filter((m) => m.assessmentType === "NORMAL_SESSION");
+  const [period, setPeriod] = useStudentPeriod();
+  const { marks, loading, error, reload } = useStudentSemester(period?.semesterId ?? null);
+  const session = period ? marks.filter((mark) => mark.assessmentType === "NORMAL_SESSION") : [];
   return (
-    <Screen loading={loading && !courses.length} error={error} onRefresh={reload}>
-      <PeriodPicker />
-      <Hero label="Examination results" detail="Officially published marks" value={semester?.name ?? "Select a semester"} />
+    <Screen loading={loading && !!period} error={error} onRefresh={reload}>
+      <Hero
+        label="Examination results"
+        detail={period?.label ?? "Select your level, then a semester"}
+        value={period ? `${session.length} results` : "Choose your level"}
+        extra="Officially published marks"
+      />
+      <StudentPeriodPicker value={period} onChange={setPeriod} />
       {session.map((m) => (
         <Pressable
           key={m.id}
@@ -29,7 +33,7 @@ export function NormalSessionScreen({ navigation }: ScreenProps<"NormalSession">
           </Card>
         </Pressable>
       ))}
-      {!session.length && !loading && <Info title="No published examination results" text="Try another semester or wait for publication." />}
+      {period && !session.length && !loading && <Info title="No published examination results" text="Try another semester or wait for publication." />}
       <Button secondary label="View final results" icon="stats-chart-outline" onPress={() => navigation.navigate("FinalResults")} />
     </Screen>
   );

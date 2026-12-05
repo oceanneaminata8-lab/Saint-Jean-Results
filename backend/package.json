@@ -5,6 +5,7 @@
   "scripts": {
     "start": "node --env-file-if-exists=.env src/main.mjs",
     "seed": "node --env-file-if-exists=.env src/interfaces/cli/seed.mjs",
+    "sync:curriculum": "node --env-file-if-exists=.env src/interfaces/cli/sync-curriculum.mjs",
     "backup": "node --env-file-if-exists=.env src/interfaces/cli/backup.mjs",
     "restore": "node --env-file-if-exists=.env src/interfaces/cli/restore.mjs",
     "bootstrap-admin": "node --env-file-if-exists=.env src/interfaces/cli/bootstrap-admin.mjs",

@@ -2,47 +2,43 @@
 import React from "react";
 import { Text, StyleSheet } from "react-native";
 import { Screen } from "../../../ui/Screen";
-import { PeriodPicker } from "../../../ui/PeriodPicker";
 import { Body, Card, Heading, Hero, Info, Link, Pair, colors } from "../../../ui/ui";
-import { useAcademic } from "../../../core/academic/AcademicContext";
+import { StudentPeriodPicker, useStudentPeriod } from "../StudentPeriodPicker";
 import { student } from "../../../core/api/endpoints";
 import { useAction, useQuery } from "../../../core/hooks/useApi";
 import { attestations } from "../../../core/api/endpoints";
 
 export function AcademicStatusScreen() {
-  const { semester, periodLabel } = useAcademic();
+  const [period, setPeriod] = useStudentPeriod();
   const { data, loading, error, reload } = useQuery(
     async () => {
       const [status, positions, signed] = await Promise.all([
         student.status(),
-        semester ? student.position(semester.id) : Promise.resolve([]),
+        period ? student.position(period.semesterId) : Promise.resolve([]),
         student.attestations(),
       ]);
-      return { status, positions, signed };
+      return { status, positions, signed, semesterId: period?.semesterId ?? null };
     },
-    [semester?.id],
+    [period?.semesterId],
   );
   const { notice, noticeTone, setNotice, run } = useAction();
   const status = data?.status;
   const level = status?.level ? `Level ${status.level}` : status?.programmeCompleted ? "Programme completed" : "Not in the programme this year";
-  const rank = data?.positions[0];
+  const rank = data?.semesterId === period?.semesterId ? data?.positions[0] : undefined;
   return (
     <Screen loading={loading && !data} error={error} onRefresh={reload} notice={notice} noticeTone={noticeTone} onDismissNotice={() => setNotice("")}>
-      <PeriodPicker />
-      {status?.enrolmentStatus ? (
-        <Hero
-          label="Enrolment status"
-          detail={`${status.program} · ${level}`}
-          value={status.enrolmentStatus === "ACTIVE" ? "Active student" : status.enrolmentStatus}
-        />
-      ) : (
-        <Info title="Status not published" text="Contact the academic office for your enrolment status." />
-      )}
+      <Hero
+        label="Enrolment status"
+        detail={status ? `${status.program} · ${level}${period ? ` · ${period.label}` : ""}` : "Student enrolment and academic record"}
+        value={status?.enrolmentStatus === "ACTIVE" ? "Active student" : status?.enrolmentStatus ?? "Status not published"}
+      />
+      <StudentPeriodPicker value={period} onChange={setPeriod} />
+      {!status?.enrolmentStatus && <Info title="Status not published" text="Contact the academic office for your enrolment status." />}
       <Card>
         <Heading icon="ribbon-outline">Your batch position</Heading>
         <Text style={styles.rank}>{rank ? `${rank.position} / ${rank.total}` : "Awaiting publication"}</Text>
         <Body small>
-          {status?.batch} · {periodLabel}
+          {status?.batch} · {period?.label ?? "Select a level and semester"}
         </Body>
         <Body small>
           {rank

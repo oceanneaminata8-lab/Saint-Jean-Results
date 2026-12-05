@@ -33,8 +33,8 @@ export function ApprovalQueueScreen({ navigation }: ScreenProps<"Tabs">) {
   }
   return (
     <Screen loading={loading && !data} error={error} onRefresh={reload}>
-      <PeriodPicker />
       <Hero label="Ready for your review" detail={periodLabel} value={`${groups.size} lists`} extra="Review → Validate → Publish" />
+      <PeriodPicker />
       <Chips items={["SUBMITTED", "VALIDATED", "PUBLISHED"] as Stage[]} labels={STAGE_LABEL} value={status} onChange={setStatus} />
       {[...groups.values()].map((g) => {
         const course = data?.courses.find((c) => c.id === g.courseId);

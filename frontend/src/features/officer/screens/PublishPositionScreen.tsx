@@ -22,14 +22,14 @@ export function PublishPositionScreen() {
   const batch = academicData?.batches.find((b) => b.id === batchId);
   return (
     <Screen loading={loading && !data} error={error} onRefresh={reload} notice={notice} noticeTone={noticeTone} onDismissNotice={() => setNotice("")}>
-      <PeriodPicker />
-      <BatchPicker value={batchId} onChange={setBatchId} />
       <Hero
         label={batch?.label ?? "Selected batch"}
         detail={periodLabel}
         value={`${finals.length} students`}
         extra={`${finals.filter((f) => f.status === "PUBLISHED").length} published final results`}
       />
+      <PeriodPicker />
+      <BatchPicker value={batchId} onChange={setBatchId} />
       <Card>
         <Heading icon="ribbon-outline">Ranking configuration</Heading>
         <Pair label="Population" value="Complete active batch" />
