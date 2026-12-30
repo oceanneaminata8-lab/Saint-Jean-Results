@@ -54,7 +54,7 @@ export function createClient(uri) {
   return new MongoClient(uri, {
     appName: "saint-jean-results",
     serverSelectionTimeoutMS: 5000, // fail fast (503) instead of hanging requests
-    connectTimeoutMS: 5000,
+    connectTimeoutMS: 15000, // also the heartbeat timeout: 5 s raised false "connection lost" alarms on a busy machine
     heartbeatFrequencyMS: 5000, // detect outages and recoveries quickly
     retryWrites: true,
     retryReads: true,

@@ -88,7 +88,7 @@ test("registration needs the active matricule and registered name, proves the em
   expectStatus(assert, await f.call("POST", "/auth/register", { body: who }), 422);
 });
 
-test("verification locks after five wrong codes and expires after ten minutes", async (t) => {
+test("verification locks after five wrong codes and expires after 25 minutes", async (t) => {
   const f = await fixture(t);
   const who = { email: "kevin.new@example.org", matricule: "ISJ24-LP-0145", name: "Kevin Abena", batchYear: "2024–2025", section: "ANGLOPHONE" };
   const ch = (await f.call("POST", "/auth/register", { body: who })).data;
@@ -97,7 +97,7 @@ test("verification locks after five wrong codes and expires after ten minutes", 
   expectStatus(assert, await f.call("POST", "/auth/verify", { body: { challengeId: ch.challengeId, code: ch.developmentCode } }), 422);
   f.advance(61_000);
   const again = (await f.call("POST", "/auth/register", { body: who })).data;
-  f.advance(600_001);
+  f.advance(25 * 60_000 + 1);
   expectStatus(assert, await f.call("POST", "/auth/verify", { body: { challengeId: again.challengeId, code: again.developmentCode } }), 422);
 });
 

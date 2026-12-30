@@ -11,10 +11,19 @@
         {
           "photosPermission": "Allow Saint Jean Results to let you choose a profile photo."
         }
-      ]
+      ],
+      "expo-sharing"
     ],
-    "android": { "package": "org.institutsaintjean.results", "softwareKeyboardLayoutMode": "resize" },
-    "ios": { "bundleIdentifier": "org.institutsaintjean.results", "supportsTablet": true },
-    "web": { "bundler": "metro" }
+    "android": {
+      "package": "org.institutsaintjean.results",
+      "softwareKeyboardLayoutMode": "resize"
+    },
+    "ios": {
+      "bundleIdentifier": "org.institutsaintjean.results",
+      "supportsTablet": true
+    },
+    "web": {
+      "bundler": "metro"
+    }
   }
 }

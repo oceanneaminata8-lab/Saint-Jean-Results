@@ -5,16 +5,17 @@ import { newAcademicYear, parseYearLabel, semestersOf } from "../../domain/acade
 import { assertIntake, cohortLabel } from "../../domain/academic/curriculum.mjs";
 import { toApi } from "../../container.mjs";
 import { audit } from "../shared.mjs";
-import { assertProgramScope } from "./programScope.mjs";
+import { assertWholeProgram, isNarrowed, managedBatches } from "./programScope.mjs";
 
 export async function overview(ctx, user) {
   const { years, semesters, programs, batches } = ctx.repos;
   const scoped = user.role === "ADMIN" && Array.isArray(user.managedProgramIds) && !user.managedProgramIds.includes("*");
+  const scope = await managedBatches(ctx, user);
   const [y, s, p, b] = await Promise.all([
     years.find(),
     semesters.find(),
     programs.find(scoped ? { _id: { $in: user.managedProgramIds } } : {}),
-    batches.find(scoped ? { programId: { $in: user.managedProgramIds } } : {}),
+    batches.find(scope ? { _id: { $in: scope } } : {}),
   ]);
   y.sort((a, c) => c.label.localeCompare(a.label));
   s.sort((a, c) => a.number - c.number);
@@ -29,11 +30,8 @@ export async function overview(ctx, user) {
 
 export const list = async (ctx, repository, user) => {
   const scoped = user.role === "ADMIN" && Array.isArray(user.managedProgramIds) && !user.managedProgramIds.includes("*");
-  const filter = scoped && repository === "programs"
-    ? { _id: { $in: user.managedProgramIds } }
-    : scoped && repository === "batches"
-      ? { programId: { $in: user.managedProgramIds } }
-      : {};
+  const scope = repository === "batches" ? await managedBatches(ctx, user) : null;
+  const filter = scoped && repository === "programs" ? { _id: { $in: user.managedProgramIds } } : scope ? { _id: { $in: scope } } : {};
   return (await ctx.repos[repository].find(filter)).map(toApi);
 };
 
@@ -58,7 +56,7 @@ export async function setCurrentSemester(ctx, actor, semesterId) {
 }
 
 export async function createProgram(ctx, actor, body) {
-  requireThat(!Array.isArray(actor.managedProgramIds) || actor.managedProgramIds.includes("*"), 403, "Only an unrestricted administrator can create a programme.");
+  requireThat((!Array.isArray(actor.managedProgramIds) || actor.managedProgramIds.includes("*")) && !isNarrowed(actor), 403, "Only an unrestricted administrator can create a programme.");
   requireThat(Array.isArray(body.intakes ?? []), 422, "List the intake years that follow the programme.");
   const program = {
     _id: ctx.id(),
@@ -84,7 +82,7 @@ export async function setProgramLanguage(ctx, actor, programId, body) {
   return ctx.tx(async (session) => {
     const program = await ctx.repos.programs.findById(identifier(programId, "programme"), { session });
     requireThat(program, 404, "Programme not found.");
-    assertProgramScope(actor, program._id);
+    assertWholeProgram(actor, program._id);
     await ctx.repos.programs.updateById(program._id, { language }, { session });
     await audit(ctx, session, actor, "PROGRAM_LANGUAGE_UPDATED", program._id, { language: program.language ?? "UNASSIGNED" }, { language });
     return { ok: true, language };
@@ -96,7 +94,7 @@ export async function createBatch(ctx, actor, body) {
     const program = await ctx.repos.programs.findById(identifier(body.programId, "programme"), { session });
     const year = await ctx.repos.years.findById(identifier(body.yearId, "academic year"), { session });
     requireThat(program && year, 422, "Select a valid programme and year of admission.");
-    assertProgramScope(actor, program._id);
+    assertWholeProgram(actor, program._id);
     assertIntake(program, year.label);
     const batch = {
       _id: ctx.id(),

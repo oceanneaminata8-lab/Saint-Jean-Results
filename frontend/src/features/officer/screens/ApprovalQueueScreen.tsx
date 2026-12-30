@@ -10,9 +10,11 @@ import { academic, enquiries, marks as marksApi } from "../../../core/api/endpoi
 import type { Stage } from "../../../domain/types";
 import { useQuery } from "../../../core/hooks/useApi";
 import { STAGE_LABEL } from "../../../domain/marks";
+import { tr, useLang } from "../../../core/i18n/i18n";
 import type { ScreenProps } from "../../../app/navigation/types";
 
 export function ApprovalQueueScreen({ navigation }: ScreenProps<"Tabs">) {
+  useLang();
   const { semester, periodLabel } = useAcademic();
   const [status, setStatus] = useState<Stage>("SUBMITTED");
   const { data, loading, error, reload } = useQuery(async () => {
@@ -33,7 +35,7 @@ export function ApprovalQueueScreen({ navigation }: ScreenProps<"Tabs">) {
   }
   return (
     <Screen loading={loading && !data} error={error} onRefresh={reload}>
-      <Hero label="Ready for your review" detail={periodLabel} value={`${groups.size} lists`} extra="Review → Validate → Publish" />
+      <Hero label={tr("Ready for your review", "Prêtes pour votre examen")} detail={periodLabel} value={tr(`${groups.size} lists`, `${groups.size} listes`)} extra={tr("Review → Validate → Publish", "Examiner → Valider → Publier")} />
       <PeriodPicker />
       <Chips items={["SUBMITTED", "VALIDATED", "PUBLISHED"] as Stage[]} labels={STAGE_LABEL} value={status} onChange={setStatus} />
       {[...groups.values()].map((g) => {
@@ -48,23 +50,23 @@ export function ApprovalQueueScreen({ navigation }: ScreenProps<"Tabs">) {
             <Card>
               <Heading icon="book-outline">{course?.title ?? g.courseId}</Heading>
               <Body small>
-                {course?.code} · {assessment?.label}
+                {course?.code} · {g.assessmentId === course?.resit?.id ? tr("Resit session", "Session de rattrapage") : assessment?.label}
               </Body>
-              <Pair label={STAGE_LABEL[status]} value={`${g.count} marks ›`} />
+              <Pair label={STAGE_LABEL[status]} value={tr(`${g.count} marks ›`, `${g.count} notes ›`)} />
             </Card>
           </Pressable>
         );
       })}
       {!groups.size && !loading && (
-        <Info title="No lists in this category" text="New assessment lists appear here when teachers submit their marks." />
+        <Info title={tr("No lists in this category", "Aucune liste dans cette catégorie")} text={tr("New assessment lists appear here when teachers submit their marks.", "Les nouvelles listes d'évaluation apparaissent ici lorsque les enseignants soumettent leurs notes.")} />
       )}
       <Button
         secondary
-        label={`Student mark enquiries · ${data?.open ?? 0} open`}
+        label={tr(`Student reports · marks · ${data?.open ?? 0} open`, `Signalements des étudiants · notes · ${data?.open ?? 0} ouvert(s)`)}
         icon="chatbubble-ellipses-outline"
         onPress={() => navigation.navigate("StudentEnquiries")}
       />
-      <Button secondary label="Students’ academic status" icon="people-outline" onPress={() => navigation.navigate("StudentStatusAdmin")} />
+      <Button secondary label={tr("Students’ academic status", "Situation académique des étudiants")} icon="people-outline" onPress={() => navigation.navigate("StudentStatusAdmin")} />
     </Screen>
   );
 }

@@ -1,10 +1,11 @@
 // Standard scrollable screen with pull-to-refresh, a dismissible notice and
 // the secure-access footer.
 import React from "react";
-import { ImageBackground, KeyboardAvoidingView, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Image, KeyboardAvoidingView, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { APP_NAME } from "./theme";
 import { Body, Busy, Icon, colors } from "./ui";
+import { tr, useLang } from "../core/i18n/i18n";
 
 export function Screen({
   children,
@@ -25,13 +26,10 @@ export function Screen({
   loading?: boolean;
   error?: string;
 }) {
+  useLang();
   return (
-    <ImageBackground
-      source={require("../../assets/study-office-background.png")}
-      resizeMode="cover"
-      imageStyle={styles.backgroundImage}
-      style={styles.background}
-    >
+    <View style={styles.background}>
+      <Image source={require("../../assets/study-office-background.png")} resizeMode="cover" style={[StyleSheet.absoluteFill, styles.backgroundImage]} />
       <LinearGradient
         pointerEvents="none"
         colors={["rgba(243,247,255,0.62)", "rgba(234,241,255,0.72)", "rgba(248,250,255,0.84)"]}
@@ -47,15 +45,15 @@ export function Screen({
           refreshControl={onRefresh ? <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[colors.blue]} /> : undefined}
         >
           {!!notice && <Notice text={notice} tone={noticeTone} onDismiss={onDismissNotice} />}
-          {!!error && <Notice title="Couldn't load this page" text={error} tone="error" action={onRefresh ? "Try again" : undefined} onAction={onRefresh} />}
+          {!!error && <Notice title={tr("Couldn't load this page", "Impossible de charger cette page")} text={error} tone="error" action={onRefresh ? tr("Try again", "Réessayer") : undefined} onAction={onRefresh} />}
           {loading ? <Busy /> : children}
           <View style={styles.footer}>
             <Icon name="lock-closed-outline" size={13} color={colors.muted} />
-            <Body small>{APP_NAME} · Secure academic access</Body>
+            <Body small>{APP_NAME} · {tr("Secure academic access", "Accès académique sécurisé")}</Body>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
-    </ImageBackground>
+    </View>
   );
 }
 
@@ -74,11 +72,12 @@ export function Notice({
   onAction?: () => void;
   onDismiss?: () => void;
 }) {
+  useLang();
   const config = {
-    success: { icon: "checkmark-circle" as const, title: "Action completed", color: colors.success, background: "#EAF7F0", border: "#C9E9D7" },
-    error: { icon: "alert-circle" as const, title: "Action needs attention", color: colors.danger, background: "#FFF0EF", border: "#F2CECB" },
-    warning: { icon: "warning" as const, title: "Please review", color: colors.warning, background: "#FFF7E5", border: "#F0DCA8" },
-    info: { icon: "information-circle" as const, title: "Academic office update", color: colors.blue, background: "#EDF4FF", border: "#D5E4FF" },
+    success: { icon: "checkmark-circle" as const, title: tr("Action completed", "Action effectuée"), color: colors.success, background: "#EAF7F0", border: "#C9E9D7" },
+    error: { icon: "alert-circle" as const, title: tr("Action needs attention", "Action à vérifier"), color: colors.danger, background: "#FFF0EF", border: "#F2CECB" },
+    warning: { icon: "warning" as const, title: tr("Please review", "Veuillez vérifier"), color: colors.warning, background: "#FFF7E5", border: "#F0DCA8" },
+    info: { icon: "information-circle" as const, title: tr("Academic office update", "Information du service de la scolarité"), color: colors.blue, background: "#EDF4FF", border: "#D5E4FF" },
   }[tone];
   return (
     <View style={[styles.notice, { backgroundColor: config.background, borderColor: config.border }]} accessibilityRole="alert">
@@ -98,7 +97,7 @@ export function Notice({
       {!!onDismiss && (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Dismiss message"
+          accessibilityLabel={tr("Dismiss message", "Fermer le message")}
           onPress={onDismiss}
           hitSlop={8}
           style={({ pressed }) => [styles.noticeClose, pressed && styles.noticeClosePressed]}

@@ -17,6 +17,7 @@ import {
   SUBJECTS,
   isEligible,
 } from "../../domain/identity/verification.mjs";
+import { sectionLang, translate, userLang } from "../../shared/i18n.mjs";
 import { audit, consumeRateLimit, queueMail } from "../shared.mjs";
 
 const DAY = 86400000;
@@ -43,6 +44,7 @@ async function issueTokens(ctx, user, session) {
 // FR4: disabling, password reset or change revokes every token of the account.
 export async function revokeAll(ctx, session, userId) {
   await ctx.repos.users.bumpTokenVersion(userId, { session });
+  await ctx.repos.users.updateById(userId, { pushTokens: [] }, { session });
   await ctx.repos.refreshTokens.revokeAllOf(userId, { session });
 }
 
@@ -87,7 +89,8 @@ async function inBatchAndSection(ctx, student, batchYear, section, session) {
   return year?.label === batchYear && (stream === "UNASSIGNED" || stream === section);
 }
 
-export async function startChallenge(ctx, body, purpose, ip) {
+// `lang` is the language of the request; the code email follows the section (registration) or the account.
+export async function startChallenge(ctx, body, purpose, ip, lang = "en") {
   // Student registration: the active record is found by matricule and registered name. The record has
   // no email; owning the one given here is proved by the code sent to it.
   const address = email(body.email);
@@ -116,7 +119,7 @@ export async function startChallenge(ctx, body, purpose, ip) {
           "No active student record matches this matricule and name, or an account already exists. Contact the administration.",
           "REGISTRATION_REFUSED",
         );
-      return { challengeId: ctx.id(), message: NEUTRAL_MESSAGE[purpose] };
+      return { challengeId: ctx.id(), message: translate(NEUTRAL_MESSAGE[purpose], lang) };
     }
     const recent = await verifications.findRecent(address, purpose, new Date(ctx.clock() - RESEND_DELAY_MS), { session });
     requireThat(!recent, 429, "Wait one minute before requesting another code.", "RATE_LIMITED");
@@ -131,6 +134,7 @@ export async function startChallenge(ctx, body, purpose, ip) {
         purpose,
         studentId: student?._id ?? null,
         userId: user?._id ?? null,
+        ...(section ? { section } : {}),
         codeHash: otpDigest(ctx.config.secret, challengeId, code),
         attempts: 0,
         verified: false,
@@ -145,14 +149,39 @@ export async function startChallenge(ctx, body, purpose, ip) {
       session,
       address,
       SUBJECTS[purpose],
-      `Your verification code is ${code}. It expires in ${CODE_MINUTES} minutes. Do not share this code.`,
+      {
+        en: `Your verification code is ${code}. It expires in ${CODE_MINUTES} minutes. Do not share this code.`,
+        fr: `Votre code de vérification est ${code}. Il expire dans ${CODE_MINUTES} minutes. Ne le communiquez à personne.`,
+      },
+      { expiresAt, minutes: CODE_MINUTES, programme: student ? await programmeCard(ctx, { ...student, section }, session) : null },
+      purpose === "register" ? sectionLang(section) : userLang(user, lang),
     );
     return {
       challengeId,
-      message: NEUTRAL_MESSAGE[purpose],
+      message: translate(NEUTRAL_MESSAGE[purpose], lang),
       ...(!ctx.config.production && ctx.config.emailMode === "development" ? { developmentCode: code } : {}),
     };
   });
+}
+
+// The programme the student is joining, shown in the verification email.
+async function programmeCard(ctx, student, session) {
+  const [program, batch] = await Promise.all([
+    ctx.repos.programs.findById(student.programId, { session }),
+    ctx.repos.batches.findById(student.batchId, { session }),
+  ]);
+  const intake = batch && (await ctx.repos.years.findById(batch.yearId, { session }));
+  return {
+    name: student.name,
+    matricule: student.matricule,
+    programme: program?.name ?? "",
+    code: program?.code ?? "",
+    degree: program?.degree ?? "",
+    years: program?.durationYears ?? null,
+    batch: batch?.label ?? "",
+    intake: intake?.label ?? "",
+    section: { FRANCOPHONE: "Francophone", ANGLOPHONE: "Anglophone" }[student.section ?? program?.language] ?? "",
+  };
 }
 
 export async function verifyCode(ctx, body, ip) {
@@ -176,7 +205,8 @@ export async function verifyCode(ctx, body, ip) {
   return { activationToken, purpose: row.purpose };
 }
 
-export async function activate(ctx, body) {
+// `lang`: the language the invited staff member chose on the activation screens (kept on the account).
+export async function activate(ctx, body, lang = "en") {
   const hashed = await passwordHash(body.password);
   return ctx.tx(async (session) => {
     const { verifications, users, students } = ctx.repos;
@@ -202,15 +232,17 @@ export async function activate(ctx, body) {
           (emailOwner && emailOwner._id !== student._id));
       requireThat(student && !taken, 409, "The institutional record is no longer eligible.");
       // The verified email now belongs to the record and to the account.
-      await students.updateById(student._id, { email: row.email }, { session });
+      // The section chosen at registration is kept on the record and sets the account language.
+      const section = row.section ?? student.section;
+      await students.updateById(student._id, { email: row.email, ...(section ? { section } : {}) }, { session });
       user = await users.insert(
-        newStudentAccount({ id: ctx.id(), student: { ...student, email: row.email }, passwordHash: hashed, now: ctx.now() }),
+        newStudentAccount({ id: ctx.id(), student: { ...student, email: row.email, section }, passwordHash: hashed, now: ctx.now() }),
         { session },
       );
     } else if (row.purpose === "invite") {
       user = await users.findOneAndUpdate(
         { _id: row.userId, status: "DISABLED", verified: false, invitationActive: true, role: { $ne: ROLES.STUDENT } },
-        { $set: { passwordHash: hashed, status: "ACTIVE", verified: true, invitationActive: false } },
+        { $set: { passwordHash: hashed, status: "ACTIVE", verified: true, invitationActive: false, language: lang === "fr" ? "fr" : "en" } },
         { session },
       );
       requireThat(user, 422, "This invitation is unavailable.");

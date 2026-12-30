@@ -1,6 +1,8 @@
 // Shared layout of the liquid-glass authentication screens (create account,
 // verification, staff invitation, password reset): background, back button,
 // header badge, titles that scale to the screen, notices and content column.
+import { tr, useLang } from "../../core/i18n/i18n";
+import { LanguageToggle } from "../LanguageToggle";
 import React, { useEffect, useRef } from "react";
 import {
   Animated,
@@ -54,6 +56,7 @@ export function AuthScreen({
   onDismissError?: () => void;
   children: React.ReactNode;
 }) {
+  useLang();
   const { width } = useWindowDimensions();
   // Titles scale down on narrow phones so they never clip or wrap awkwardly.
   const titleSize = width < 360 ? 26 : width < 400 ? 29 : 32;
@@ -63,8 +66,11 @@ export function AuthScreen({
         <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
           <ScrollView contentContainerStyle={s.scroll} keyboardShouldPersistTaps="handled">
             <View style={s.topBar}>
-              {onBack ? <GlassIconButton icon="chevron-back" label="Back" onPress={onBack} /> : <View />}
-              <Text style={s.brandText}>{APP_NAME}</Text>
+              {onBack ? <GlassIconButton icon="chevron-back" label={tr("Back", "Retour")} onPress={onBack} /> : <View />}
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+                <Text style={s.brandText}>{APP_NAME}</Text>
+                <LanguageToggle />
+              </View>
             </View>
             <View style={s.column}>
               <Reveal style={{ alignItems: "center", gap: 18 }}>
@@ -138,10 +144,11 @@ export function TextLink({ children, onPress }: { children: string; onPress: () 
 // Six frosted cells for the one-time code; the hidden input keeps SMS/email
 // code autofill (one-time-code) working.
 export function GlassCodeInput({ value, onChange }: { value: string; onChange: (s: string) => void }) {
+  useLang();
   const ref = useRef<React.ComponentRef<typeof TextInput>>(null);
   const [focused, setFocused] = React.useState(false);
   return (
-    <Pressable onPress={() => ref.current?.focus()} accessibilityLabel="Enter verification code">
+    <Pressable onPress={() => ref.current?.focus()} accessibilityLabel={tr("Enter verification code", "Saisir le code de vérification")}>
       <View style={{ flexDirection: "row", gap: 8 }}>
         {Array.from({ length: 6 }, (_, i) => {
           const active = focused && value.length === i && i < 6;
@@ -155,7 +162,7 @@ export function GlassCodeInput({ value, onChange }: { value: string; onChange: (
       </View>
       <TextInput
         ref={ref}
-        accessibilityLabel="Six digit verification code"
+        accessibilityLabel={tr("Six digit verification code", "Code de vérification à six chiffres")}
         value={value}
         onChangeText={(v) => onChange(v.replace(/\D/g, "").slice(0, 6))}
         keyboardType="number-pad"

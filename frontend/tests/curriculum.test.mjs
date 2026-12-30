@@ -9,6 +9,11 @@ test("cohort levels follow the year of admission", () => {
   assert.equal(curriculumSemesterOf(2, 2), 4);
   assert.equal(isAcademicYearLabel("2024-2025"), true);
   assert.equal(isAcademicYearLabel("2024-2026"), false);
+  // The academic-year form relies on this: en dash and outer spaces accepted, inner spaces refused (server rule).
+  assert.equal(isAcademicYearLabel("2027–2028"), true);
+  assert.equal(isAcademicYearLabel(" 2027-2028 "), true);
+  assert.equal(isAcademicYearLabel("2027 - 2028"), false);
+  assert.equal(isAcademicYearLabel("dddd-dddd"), false);
   assert.equal(matriculeExampleForIntake("2024–2025"), "2425L001");
   assert.equal(matriculeExampleForIntake("2024-2026"), "");
   const data = {

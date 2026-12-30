@@ -11,6 +11,8 @@ import { loadRememberedEmail } from "../../../core/auth/tokenStorage";
 import { useAction } from "../../../core/hooks/useApi";
 import { APP_NAME } from "../../../ui/theme";
 import { GlassIcon } from "../../../ui/GlassIcon";
+import { LanguageToggle } from "../../../ui/LanguageToggle";
+import { tr, useLang } from "../../../core/i18n/i18n";
 import {
   AuthBackground,
   Checkbox,
@@ -26,6 +28,7 @@ import {
 import type { ScreenProps } from "../../../app/navigation/types";
 
 export function SignInScreen({ navigation, route }: ScreenProps<"SignIn">) {
+  useLang();
   const { signIn } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -48,7 +51,8 @@ export function SignInScreen({ navigation, route }: ScreenProps<"SignIn">) {
         <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
           <ScrollView contentContainerStyle={s.scroll} keyboardShouldPersistTaps="handled">
             <View style={s.topBar}>
-              {navigation.canGoBack() ? <GlassIconButton icon="chevron-back" label="Back" onPress={() => navigation.goBack()} /> : <View />}
+              {navigation.canGoBack() ? <GlassIconButton icon="chevron-back" label={tr("Back", "Retour")} onPress={() => navigation.goBack()} /> : <View />}
+              <LanguageToggle />
             </View>
 
             <View style={s.column}>
@@ -57,7 +61,7 @@ export function SignInScreen({ navigation, route }: ScreenProps<"SignIn">) {
                   <View style={s.logoInner}>
                     <Image
                       source={require("../../../../assets/saint-jean-logo.png")}
-                      accessibilityLabel={`${APP_NAME} institutional logo`}
+                      accessibilityLabel={tr(`${APP_NAME} institutional logo`, `Logo institutionnel de ${APP_NAME}`)}
                       resizeMode="contain"
                       style={{ width: 150, height: 92 }}
                     />
@@ -67,12 +71,12 @@ export function SignInScreen({ navigation, route }: ScreenProps<"SignIn">) {
                   </LinearGradient>
                 </View>
                 <Text style={s.brandName}>{APP_NAME}</Text>
-                <Text style={s.brandCaption}>OFFICIAL ACADEMIC PORTAL</Text>
+                <Text style={s.brandCaption}>{tr("OFFICIAL ACADEMIC PORTAL", "PORTAIL ACADÉMIQUE OFFICIEL")}</Text>
               </View>
 
               <View style={{ alignItems: "center", gap: 10 }}>
-                <Text style={s.title}>Welcome back</Text>
-                <Text style={s.subtitle}>Sign in to your academic account</Text>
+                <Text style={s.title}>{tr("Welcome back", "Bienvenue")}</Text>
+                <Text style={s.subtitle}>{tr("Sign in to your academic account", "Connectez-vous à votre compte académique")}</Text>
               </View>
 
               {!!info && <GlassNotice text={info} onDismiss={() => setInfo("")} />}
@@ -81,7 +85,7 @@ export function SignInScreen({ navigation, route }: ScreenProps<"SignIn">) {
               <View style={{ gap: 16 }}>
                 <GlassField
                   icon="person-outline"
-                  label="Institutional email"
+                  label={tr("Institutional email", "E-mail institutionnel")}
                   value={email}
                   onChangeText={setEmail}
                   keyboardType="email-address"
@@ -94,7 +98,7 @@ export function SignInScreen({ navigation, route }: ScreenProps<"SignIn">) {
                 <GlassField
                   ref={passwordRef}
                   icon="lock-closed-outline"
-                  label="Password"
+                  label={tr("Password", "Mot de passe")}
                   secure
                   value={password}
                   onChangeText={setPassword}
@@ -106,25 +110,25 @@ export function SignInScreen({ navigation, route }: ScreenProps<"SignIn">) {
               </View>
 
               <View style={s.between}>
-                <Checkbox checked={remember} onChange={setRemember} label="Remember me" />
+                <Checkbox checked={remember} onChange={setRemember} label={tr("Remember me", "Se souvenir de moi")} />
                 <Pressable accessibilityRole="link" hitSlop={8} onPress={() => navigation.navigate("RequestCode", { purpose: "reset" })}>
-                  <Text style={s.link}>Forgot password?</Text>
+                  <Text style={s.link}>{tr("Forgot password?", "Mot de passe oublié ?")}</Text>
                 </Pressable>
               </View>
 
-              <GradientButton label={busy ? "Signing in…" : "Sign in"} busy={busy} disabled={busy || !ready} onPress={submit} />
+              <GradientButton label={busy ? tr("Signing in…", "Connexion en cours…") : tr("Sign in", "Se connecter")} busy={busy} disabled={busy || !ready} onPress={submit} />
 
-              <Divider label="OR GET STARTED" />
+              <Divider label={tr("OR GET STARTED", "OU COMMENCEZ ICI")} />
 
               <View style={s.tiles}>
-                <GlassTile icon="person-add-outline" label="Create student account" onPress={() => navigation.navigate("RequestCode", { purpose: "register" })} />
-                <GlassTile icon="mail-unread-outline" label="Staff invitation" color="#5B5BD6" onPress={() => navigation.navigate("RequestCode", { purpose: "invite" })} />
+                <GlassTile icon="person-add-outline" label={tr("Create student account", "Créer un compte étudiant")} onPress={() => navigation.navigate("RequestCode", { purpose: "register" })} />
+                <GlassTile icon="mail-unread-outline" label={tr("Staff invitation", "Invitation du personnel")} color="#5B5BD6" onPress={() => navigation.navigate("RequestCode", { purpose: "invite" })} />
               </View>
 
               <View style={s.credit}>
                 <GlassIcon name="people" size={36} solid />
-                <Text style={s.creditLine}>BUILT FOR SAINT JEAN INGENIEUR STUDENTS</Text>
-                <Text style={s.creditBy}>BY SJI STUDENTS</Text>
+                <Text style={s.creditLine}>{tr("BUILT FOR SAINT JEAN INGENIEUR STUDENTS", "CONÇU POUR LES ÉTUDIANTS DE SAINT JEAN INGÉNIEUR")}</Text>
+                <Text style={s.creditBy}>{tr("BY SJI STUDENTS", "PAR DES ÉTUDIANTS DE SJI")}</Text>
               </View>
             </View>
           </ScrollView>

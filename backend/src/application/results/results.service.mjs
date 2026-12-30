@@ -55,6 +55,7 @@ export async function compute(ctx, actor, body) {
     const population = enrolled.filter((s) => semesterCourses.some((c) => s.courseIds.includes(c._id)));
     requireThat(population.length > 0, 422, "No courses in this semester for these students.");
     const allAssessments = await assessments.findForCourses(semesterCourses.map((c) => c._id), { session });
+    const resits = await assessments.findResits(semesterCourses.map((c) => c._id), { session });
     for (const course of semesterCourses) {
       const courseAssessments = allAssessments.filter((assessment) => assessment.courseId === course._id);
       requireThat(
@@ -70,7 +71,7 @@ export async function compute(ctx, actor, body) {
       const own = semesterCourses.filter((c) => student.courseIds.includes(c._id));
       requireThat(own.length > 0, 422, `No courses in this semester for ${student.matricule}.`);
       const parts = own.map((course) =>
-        courseMark({ student, course, assessments: allAssessments.filter((a) => a.courseId === course._id), marks: allMarks }),
+        courseMark({ student, course, assessments: [...allAssessments, ...resits].filter((a) => a.courseId === course._id), marks: allMarks }),
       );
       const _id = finalResultId(student._id, semester._id);
       const before = await finalResults.findById(_id, { session });
@@ -117,7 +118,7 @@ export async function transition(ctx, actor, body, to) {
       requireThat(inputsAreCurrent(row, current), 409, "Assessment marks changed. Recalculate the final results.");
       await ctx.repos.finalResults.updateById(row._id, { status: to }, { session });
       await audit(ctx, session, actor, `FINAL_${to}`, row._id, { status: row.status }, { status: to });
-      if (to === FINAL_STATUS.PUBLISHED) await notify(ctx, session, row.studentId, "Final results published", semester.name);
+      if (to === FINAL_STATUS.PUBLISHED) await notify(ctx, session, row.studentId, { en: "Final results published", fr: "Résultats finaux publiés" }, semester.name, "FINAL", { screen: "FinalResults" });
     }
     return { updated: rows.length };
   });

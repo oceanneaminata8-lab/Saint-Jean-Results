@@ -16,12 +16,18 @@ export class EnquiryRepository extends Repository {
   }
 }
 
+export class ReportAttachmentRepository extends Repository {
+  constructor(db, clock) {
+    super(db, "reportAttachments", clock);
+  }
+}
+
 export class MailOutboxRepository extends Repository {
   constructor(db, clock) {
     super(db, "mailOutbox", clock);
   }
-  queue({ id, to, subject, body }, options) {
-    return this.insert({ _id: id, to, subject, body, status: "PENDING", attempts: 0 }, options);
+  queue({ id, to, subject, body, details = null, lang = "en" }, options) {
+    return this.insert({ _id: id, to, subject, body, lang, ...(details ? { details } : {}), status: "PENDING", attempts: 0 }, options);
   }
   pending(limit = 50) {
     return this.find({ status: "PENDING", attempts: { $lt: 5 } }, { limit });

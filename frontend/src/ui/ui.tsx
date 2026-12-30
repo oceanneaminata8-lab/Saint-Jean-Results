@@ -1,10 +1,11 @@
 // Basic UI building blocks (NFR1: simple, consistent, readable on phones).
 import React, { useState } from "react";
-import { View, Text, Pressable, TextInput, StyleSheet, ActivityIndicator, ImageBackground, useWindowDimensions, type TextInputProps } from "react-native";
+import { View, Text, Pressable, TextInput, StyleSheet, ActivityIndicator, Image, useWindowDimensions, type TextInputProps } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
 import { GlassIcon } from "./GlassIcon";
 import { colors } from "./theme";
+import { tr, useLang } from "../core/i18n/i18n";
 
 export { colors };
 export type IconName = React.ComponentProps<typeof Ionicons>["name"];
@@ -37,7 +38,7 @@ export function Card({ children, tone = "white" }: { children: React.ReactNode; 
 export function Heading({ children, icon, white = false }: { children: React.ReactNode; icon?: IconName; white?: boolean }) {
   return (
     <View style={ui.row}>
-      {icon && <GlassIcon name={icon} size={32} tone={white ? "onDark" : "blue"} />}
+      {icon && <GlassIcon name={icon} size={36} tone={white ? "onDark" : "blue"} solid={!white} />}
       <Text style={[ui.heading, white && { color: "white" }]}>{children}</Text>
     </View>
   );
@@ -81,23 +82,21 @@ export function Button({
         { opacity: disabled ? 0.45 : 1 },
       ]}
     >
-      {secondary ? (
-        <>
-          <View style={ui.buttonIcon}><GlassIcon name={icon} size={32} tone="blue" active={pressed} /></View>
-          <Text style={[ui.buttonText, { color: colors.blue }]}>{label}</Text>
-        </>
-      ) : (
+      {/* The gradient is a background layer: the label sizes the button, so long labels wrap inside it. */}
+      {!secondary && (
         <LinearGradient
+          pointerEvents="none"
           colors={pressed ? ["#5A96FF", "#2B70F4", "#1C57D5"] : ["#3478F6", "#185BDD", "#1749BD"]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={ui.buttonGradient}
-        >
-          <View style={ui.buttonIcon}><GlassIcon name={icon} size={32} tone="onDark" active={pressed} /></View>
-          <View pointerEvents="none" style={[ui.buttonGloss, pressed && ui.buttonGlossPressed]} />
-          <Text style={ui.buttonText}>{label}</Text>
-        </LinearGradient>
+        />
       )}
+      {!secondary && <View pointerEvents="none" style={[ui.buttonGloss, pressed && ui.buttonGlossPressed]} />}
+      <View style={ui.buttonIcon}>
+        {secondary ? <GlassIcon name={icon} size={34} tone="blue" active={pressed} solid /> : <GlassIcon name={icon} size={32} tone="onDark" active={pressed} />}
+      </View>
+      <Text style={[ui.buttonText, secondary && { color: colors.blue }]}>{label}</Text>
     </Pressable>
   );
 }
@@ -107,7 +106,7 @@ export function Link({ children, onPress }: { children: React.ReactNode; onPress
     <Pressable
       accessibilityRole="link"
       onPress={onPress}
-      hitSlop={8}
+      hitSlop={{ top: 11, bottom: 11, left: 8, right: 8 }} // 26 dp visible + 22 = 48 dp touch target
       style={({ pressed }) => [ui.linkPress, pressed && ui.linkPressed]}
     >
       <Text style={ui.link}>{children}</Text>
@@ -138,6 +137,7 @@ export function Field({
   editable?: boolean;
   autoComplete?: TextInputProps["autoComplete"];
 }) {
+  useLang();
   const [show, setShow] = useState(false);
   const [focused, setFocused] = useState(false);
   return (
@@ -167,7 +167,7 @@ export function Field({
         {secure && (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={show ? "Hide password" : "Show password"}
+            accessibilityLabel={show ? tr("Hide password", "Masquer le mot de passe") : tr("Show password", "Afficher le mot de passe")}
             onPress={() => setShow(!show)}
             hitSlop={8}
             style={({ pressed }) => [ui.passwordToggle, pressed && ui.passwordTogglePressed]}
@@ -203,12 +203,8 @@ export function Pair({ label, value }: { label: string; value: string }) {
 export function Hero({ label, value, detail, extra }: { label: string; value: string; detail: string; extra?: string }) {
   return (
     <View style={ui.heroShadow}>
-      <ImageBackground
-        source={require("../../assets/study-office-background.png")}
-        resizeMode="cover"
-        imageStyle={ui.heroImage}
-        style={ui.hero}
-      >
+      <View style={ui.hero}>
+        <Image source={require("../../assets/study-office-background.png")} resizeMode="cover" style={[StyleSheet.absoluteFill, ui.heroImage]} />
         <LinearGradient
           colors={["rgba(12,56,151,0.97)", "rgba(24,91,221,0.93)", "rgba(32,99,211,0.80)"]}
           start={{ x: 0, y: 0.5 }}
@@ -226,7 +222,7 @@ export function Hero({ label, value, detail, extra }: { label: string; value: st
         </Body>
         <Text style={ui.number}>{value}</Text>
         {!!extra && <Body small white>{extra}</Body>}
-      </ImageBackground>
+      </View>
     </View>
   );
 }
@@ -267,11 +263,12 @@ export function Chips<T extends string>({
   );
 }
 
-export function Busy({ text = "Loading…" }: { text?: string }) {
+export function Busy({ text }: { text?: string }) {
+  useLang();
   return (
     <View style={{ padding: 30, alignItems: "center", gap: 12 }}>
       <ActivityIndicator color={colors.blue} />
-      <Body>{text}</Body>
+      <Body>{text ?? tr("Loading…", "Chargement…")}</Body>
     </View>
   );
 }
@@ -286,12 +283,33 @@ const STAGE_TONE: Record<string, { bg: string; fg: string }> = {
   PENDING: { bg: "#FFF3D1", fg: "#7A5600" },
   GRANTED: { bg: "#DFF5E7", fg: "#1D6B3A" },
   DENIED: { bg: "#FBE4E2", fg: colors.danger },
+  OPEN: { bg: "#E2EEFF", fg: colors.blue },
+  RESOLVED: { bg: "#DFF5E7", fg: "#1D6B3A" },
+};
+// Default tag text for the status codes the server sends; other codes show as is.
+const tagText = (value: string) => {
+  const t: Record<string, string> = {
+    DRAFT: tr("DRAFT", "BROUILLON"),
+    SUBMITTED: tr("SUBMITTED", "SOUMISE"),
+    VALIDATED: tr("VALIDATED", "VALIDÉE"),
+    PUBLISHED: tr("PUBLISHED", "PUBLIÉE"),
+    ACTIVE: tr("ACTIVE", "ACTIF"),
+    DISABLED: tr("DISABLED", "DÉSACTIVÉ"),
+    PENDING: tr("PENDING", "EN ATTENTE"),
+    GRANTED: tr("GRANTED", "ACCORDÉE"),
+    DENIED: tr("DENIED", "REFUSÉE"),
+    OPEN: tr("UNDER REVIEW", "EN COURS D'EXAMEN"),
+    RESOLVED: tr("ANSWERED", "TRAITÉ"),
+    NONE: tr("NONE", "AUCUN"),
+  };
+  return t[value] ?? value.replaceAll("_", " ");
 };
 export function Tag({ value, label }: { value: string; label?: string }) {
+  useLang();
   const tone = STAGE_TONE[value] ?? STAGE_TONE.DRAFT;
   return (
     <View style={[ui.tag, { backgroundColor: tone.bg }]}>
-      <Text style={[ui.tagText, { color: tone.fg }]}>{label ?? value.replaceAll("_", " ")}</Text>
+      <Text style={[ui.tagText, { color: tone.fg }]}>{label ?? tagText(value)}</Text>
     </View>
   );
 }
@@ -315,8 +333,9 @@ export const ui = StyleSheet.create({
   yellowSurface: { borderColor: "rgba(255,255,255,0.98)" },
   softSurface: { borderColor: "rgba(255,255,255,0.98)" },
   heading: { fontSize: 16, fontWeight: "700", color: colors.ink, lineHeight: 22, flexShrink: 1, minWidth: 0 },
-  body: { fontSize: 14, color: colors.muted, lineHeight: 21, flexShrink: 1 },
-  small: { fontSize: 12, color: colors.muted, lineHeight: 18 },
+  // Secondary text at 6.4:1 on white (muted slate failed AA at about 3.2:1).
+  body: { fontSize: 14, color: colors.textSecondary, lineHeight: 21, flexShrink: 1 },
+  small: { fontSize: 12, color: colors.textSecondary, lineHeight: 18 },
   section: { fontSize: 19, fontWeight: "800", color: colors.ink, lineHeight: 25, marginTop: 8, letterSpacing: -0.3, flexShrink: 1 },
   row: { flexDirection: "row", alignItems: "center", gap: 10 },
   between: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 },
@@ -331,7 +350,9 @@ export const ui = StyleSheet.create({
     minHeight: 50,
     borderRadius: 26,
     paddingVertical: 13,
-    paddingHorizontal: 40,
+    // The icon sits at left 12 (32 wide): the label starts after it and stays centred.
+    paddingLeft: 56,
+    paddingRight: 24,
     alignItems: "center",
     justifyContent: "center",
     overflow: "hidden",
@@ -354,7 +375,7 @@ export const ui = StyleSheet.create({
   },
   buttonGradient: { ...StyleSheet.absoluteFill, alignItems: "center", justifyContent: "center", borderRadius: 26 },
   secondary: { backgroundColor: "rgba(255,255,255,0.86)", borderWidth: 1, borderColor: "rgba(255,255,255,0.98)", boxShadow: "0 6px 16px rgba(44,76,145,0.1)" },
-  buttonIcon: { position: "absolute", left: 12, width: 32, height: 32, borderRadius: 16, alignItems: "center", justifyContent: "center" },
+  buttonIcon: { position: "absolute", left: 12, top: 0, bottom: 0, width: 32, alignItems: "center", justifyContent: "center" },
   buttonGloss: { position: "absolute", top: 0, left: 0, right: 0, height: "46%", borderTopLeftRadius: 26, borderTopRightRadius: 26, backgroundColor: "rgba(255,255,255,0.1)" },
   buttonGlossPressed: { backgroundColor: "rgba(255,255,255,0.22)" },
   buttonText: { fontSize: 15, fontWeight: "600", color: "white", textAlign: "center" },
@@ -385,6 +406,7 @@ export const ui = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 7,
+    minHeight: 48,
     paddingVertical: 11,
     paddingHorizontal: 15,
     borderRadius: 18,
@@ -402,7 +424,7 @@ export const ui = StyleSheet.create({
   chipText: { fontSize: 13, color: colors.ink, fontWeight: "700" },
   divider: { height: 1, backgroundColor: colors.border, marginVertical: 3 },
   tag: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 6, alignSelf: "flex-start" },
-  tagText: { fontSize: 11, fontWeight: "700", letterSpacing: 0.3 },
+  tagText: { fontSize: 12, fontWeight: "700", letterSpacing: 0.3 },
   heroShadow: { borderRadius: 28, boxShadow: "0 17px 36px rgba(24,75,183,0.24)" },
   hero: { borderRadius: 28, overflow: "hidden", borderWidth: 1, borderColor: "rgba(255,255,255,0.72)", padding: 22, gap: 12 },
   heroImage: { borderRadius: 28, opacity: 0.42 },

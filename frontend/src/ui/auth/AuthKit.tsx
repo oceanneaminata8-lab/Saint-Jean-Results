@@ -5,6 +5,7 @@ import { Pressable, StyleSheet, Text, TextInput, View, type TextInputProps, type
 import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
 import { GlassIcon } from "../GlassIcon";
+import { tr, useLang } from "../../core/i18n/i18n";
 
 export type IconName = React.ComponentProps<typeof Ionicons>["name"];
 
@@ -54,6 +55,7 @@ export const GlassField = forwardRef<TextInputRef, GlassFieldProps>(function Gla
   { icon, label, secure = false, trailing, placeholder, ...input },
   ref,
 ) {
+  useLang();
   const [visible, setVisible] = useState(false);
   const [focused, setFocused] = useState(false);
   const inner = useRef<TextInputRef>(null);
@@ -95,7 +97,7 @@ export const GlassField = forwardRef<TextInputRef, GlassFieldProps>(function Gla
       {secure && (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={visible ? "Hide password" : "Show password"}
+          accessibilityLabel={visible ? tr("Hide password", "Masquer le mot de passe") : tr("Show password", "Afficher le mot de passe")}
           hitSlop={12}
           onPress={() => setVisible(!visible)}
           style={({ pressed }) => [s.passwordToggle, pressed && s.passwordTogglePressed]}
@@ -222,6 +224,7 @@ export function StrengthMeter({ score, label }: { score: number; label: string }
 }
 
 export function GlassNotice({ text, onDismiss, tone = "info" }: { text: string; onDismiss?: () => void; tone?: "info" | "error" }) {
+  useLang();
   const isError = tone === "error";
   const color = isError ? glass.danger : glass.blue;
   return (
@@ -234,13 +237,13 @@ export function GlassNotice({ text, onDismiss, tone = "info" }: { text: string; 
     >
       <GlassIcon name={isError ? "alert-circle" : "information-circle"} size={38} tone={isError ? "rose" : "blue"} solid />
       <View style={{ flex: 1, gap: 3 }}>
-        <Text style={[s.noticeTitle, { color }]}>{isError ? "Please check this" : "Helpful update"}</Text>
+        <Text style={[s.noticeTitle, { color }]}>{isError ? tr("Please check this", "Veuillez vérifier ceci") : tr("Helpful update", "Information")}</Text>
         <Text style={{ fontSize: 14, lineHeight: 20, color: glass.ink }}>{text}</Text>
       </View>
       {onDismiss && (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Dismiss message"
+          accessibilityLabel={tr("Dismiss message", "Fermer le message")}
           onPress={onDismiss}
           hitSlop={8}
           style={({ pressed }) => [s.noticeClose, pressed && s.noticeClosePressed]}

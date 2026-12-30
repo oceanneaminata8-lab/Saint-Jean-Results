@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 // Use cases: consult a programme's curriculum, and open the course offerings of
 // an academic year for every cohort that follows the programme (each cohort gets
 // the two curriculum semesters of its level that year) and enrol its students.
@@ -15,7 +16,7 @@ import { defaultAssessmentsFor } from "../../domain/academic/course.mjs";
 import { toApi } from "../../container.mjs";
 import { ROLES } from "../../domain/identity/roles.mjs";
 import { audit, notify } from "../shared.mjs";
-import { assertProgramScope } from "./programScope.mjs";
+import { assertProgramScope, assertWholeProgram } from "./programScope.mjs";
 
 // Students see their own programme once the administration has made it available.
 export async function programFor(ctx, user, programId, { allowArchived = false } = {}) {
@@ -36,14 +37,14 @@ export async function setPublication(ctx, actor, programId, body) {
   return ctx.tx(async (session) => {
     const program = await ctx.repos.programs.findById(identifier(programId, "programme"), { session });
     requireThat(program, 404, "Programme not found.");
-    assertProgramScope(actor, program._id);
+    assertWholeProgram(actor, program._id);
     const changes = published
       ? { status: "PUBLISHED", publishedAt: ctx.now(), publishedBy: actor._id }
       : { status: "DRAFT", publishedAt: null, publishedBy: null };
     await ctx.repos.programs.updateById(program._id, changes, { session });
     if (published && program.status !== "PUBLISHED")
       for (const s of await ctx.repos.students.find({ programId: program._id, enrolmentStatus: "ACTIVE" }, { session, projection: { _id: 1 } }))
-        await notify(ctx, session, s._id, "Your programme is available", `${program.degree}, ${program.option ?? program.name} (version ${program.version})`);
+        await notify(ctx, session, s._id, { en: "Your programme is available", fr: "Votre programme est disponible" }, { en: `${program.degree}, ${program.option ?? program.name} (version ${program.version})`, fr: `${program.degree}, ${program.option ?? program.name} (version ${program.version})` }, "PROGRAMME", { screen: "Tabs", params: { screen: "Programme" } });
     await audit(ctx, session, actor, published ? "PROGRAMME_PUBLISHED" : "PROGRAMME_WITHDRAWN", program._id, { status: program.status }, changes);
     return { ok: true, status: changes.status };
   });
@@ -65,12 +66,21 @@ function curriculumSemesters(units) {
   }));
 }
 
-export async function createProgrammeVersion(ctx, actor, programId, body) {
+export const MAX_PROGRAMME_PDF = 15 * 1024 * 1024;
+
+// Publishes the programme of an academic year. With `pdf` (the official document uploaded by the
+// administration) students download that file; without it they get the PDF generated from the curriculum.
+export async function createProgrammeVersion(ctx, actor, programId, body, pdf = null) {
+  if (pdf) {
+    requireThat(Buffer.isBuffer(pdf) && pdf.length > 0, 422, "Choose the programme PDF to upload.");
+    requireThat(pdf.length <= MAX_PROGRAMME_PDF, 413, "The PDF is larger than 15 MB.");
+    requireThat(pdf.subarray(0, 5).toString("latin1") === "%PDF-", 422, "The file is not a PDF.", "NOT_A_PDF");
+  }
   return ctx.tx(async (session) => {
     const program = await ctx.repos.programs.findById(identifier(programId, "programme"), { session });
     const year = await ctx.repos.years.findById(identifier(body.yearId, "academic year"), { session });
     requireThat(program && year, 422, "Select a valid programme and academic year.");
-    assertProgramScope(actor, program._id);
+    assertWholeProgram(actor, program._id);
     const units = await ctx.repos.teachingUnits.findForProgram(program._id, { session });
     const existing = await ctx.repos.programmeVersions.find({ programId: program._id, academicYearId: year._id }, { session });
     const revision = existing.reduce((highest, version) => Math.max(highest, version.revision), 0) + 1;
@@ -92,16 +102,26 @@ export async function createProgrammeVersion(ctx, actor, programId, body) {
       current: true,
       publishedAt: ctx.now(),
       publishedBy: actor._id,
+      document: pdf
+        ? {
+            fileName: String(body.fileName || `${program.code}-${year.label}.pdf`).replace(/[^\w .()-]/g, "_").slice(0, 120),
+            size: pdf.length,
+            sha256: createHash("sha256").update(pdf).digest("hex"),
+          }
+        : null,
     };
     await ctx.repos.programmeVersions.insert(version, { session });
+    if (pdf) await ctx.repos.programmeDocuments.insert({ _id: version._id, ...version.document, data: pdf, uploadedBy: actor._id }, { session });
     await audit(ctx, session, actor, "PROGRAMME_VERSION_PUBLISHED", version._id, null, {
       programId: program._id,
       yearId: year._id,
       yearLabel: year.label,
       revision,
+      document: version.document,
     });
     return {
       id: version._id,
+      hasDocument: !!version.document,
       programId: version.programId,
       academicYearId: version.academicYearId,
       yearLabel: version.yearLabel,
@@ -120,6 +140,7 @@ export async function listProgrammeVersions(ctx, user, programId) {
   );
   return rows.map((row) => ({
     id: row._id,
+    hasDocument: !!row.document,
     programId: row.programId,
     academicYearId: row.academicYearId,
     yearLabel: row.yearLabel,
@@ -140,6 +161,7 @@ export async function getProgrammeVersion(ctx, user, versionId) {
     academicYearLabel: version.yearLabel,
     revision: version.revision,
     semesters: version.semesters,
+    document: version.document ?? null,
   };
 }
 
@@ -214,7 +236,7 @@ export async function openOfferings(ctx, actor, programId, body) {
     const program = await ctx.repos.programs.findById(identifier(programId, "programme"), { session });
     const year = await ctx.repos.years.findById(identifier(body.yearId, "academic year"), { session });
     requireThat(program && year, 422, "Select a valid programme and academic year.");
-    assertProgramScope(actor, program._id);
+    assertWholeProgram(actor, program._id);
     return openOfferingsInSession(ctx, session, actor, program, year);
   });
 }

@@ -13,7 +13,9 @@ export function authenticate(ctx) {
       const user = claims && (await ctx.repos.users.findById(String(claims.sub)));
       if (!canSignIn(user) || (user.tokenVersion || 0) !== claims.tv || user.role !== claims.role)
         throw new HttpError(401, "Please sign in again.", "UNAUTHENTICATED");
-      req.user = user;
+      // An account holding several staff roles acts as one of them per request; any other value is ignored.
+      const acting = req.headers["x-acting-role"];
+      req.user = acting && acting !== user.role && (user.roles ?? []).includes(acting) ? { ...user, role: acting, homeRole: user.role } : user;
       next();
     } catch (error) {
       next(error);

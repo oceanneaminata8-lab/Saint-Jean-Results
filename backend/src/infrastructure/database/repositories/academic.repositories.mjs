@@ -41,6 +41,12 @@ export class ProgrammeVersionRepository extends Repository {
   }
 }
 
+export class ProgrammeDocumentRepository extends Repository {
+  constructor(db, clock) {
+    super(db, "programmeDocuments", clock);
+  }
+}
+
 // Curriculum: teaching units (with their courses) per curriculum semester.
 export class TeachingUnitRepository extends Repository {
   constructor(db, clock) {
@@ -95,8 +101,12 @@ export class AssessmentRepository extends Repository {
   constructor(db, clock) {
     super(db, "assessments", clock);
   }
+  // The assessment plan of the courses; the resit is not part of it (findResits).
   findForCourses(courseIds, options) {
-    return this.find({ courseId: { $in: courseIds } }, { sort: { order: 1 }, ...options });
+    return this.find({ courseId: { $in: courseIds }, type: { $ne: "RESIT" } }, { sort: { order: 1 }, ...options });
+  }
+  findResits(courseIds, options) {
+    return this.find({ courseId: { $in: courseIds }, type: "RESIT" }, options);
   }
   findInCourse(id, courseId, options) {
     return this.findOne({ _id: id, courseId }, options);

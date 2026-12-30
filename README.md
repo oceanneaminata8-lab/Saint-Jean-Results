@@ -40,7 +40,14 @@ npm.cmd run db:up           # start MongoDB only
 npm.cmd run seed            # fictional data, only into an empty database
 npm.cmd run backend         # API on http://127.0.0.1:4000
 npm.cmd run frontend        # Expo
-npm.cmd test                # backend (38 tests) + frontend (12 tests)
+npm.cmd test                # backend + frontend
+```
+
+The first backend test run downloads a MongoDB test server (about 880 MB on Windows). To use the installed one instead:
+
+```powershell
+$env:MONGOMS_SYSTEM_BINARY = "C:\Program Files\MongoDB\Server\9.0\bin\mongod.exe"
+$env:MONGOMS_SYSTEM_BINARY_VERSION_CHECK = "false"
 ```
 
 ### A resilient database connection
@@ -103,6 +110,34 @@ never be committed or shared in chat.
 - Staff invited as **Administrators** must be assigned one or more programmes. Their student lists, student edits,
   account access changes, batches, course rosters and programme documents are restricted to those programmes.
   The original bootstrap administrator remains unrestricted until an administrator assigns it a programme scope.
+
+- An administrator can also be limited to study levels and to batches inside their programmes (*Accounts → Staff*).
+  No selection means everything. The limits apply to students, accounts, courses, mark-correction requests, student
+  reports, transcripts and attestations. A limited administrator cannot change the curriculum or publish the
+  programme, and can only pass their own limits on to another administrator. They see the audit entries of what they
+  manage, and their own actions.
+
+### Transcripts, discipline penalties and resits
+
+- **Transcripts**: *Accounts → Students → Transcripts* lists the published semesters of a student and downloads the
+  transcript in English or French. The signature area stays blank.
+- **Discipline penalty**: recorded there per semester (0 to 20 points, with a reason). The points are printed on the
+  transcript and do not change the average. The student sees the points, not the reason.
+- **Resit session**: once the final results of a class are published, the Results Officer opens it in *Final marks*.
+  Students resit the courses below 10/20 of the teaching units they did not validate. The teacher sees a *Resit
+  session* tab with these students only. After publication of these marks, calculate, validate and publish the final
+  results again, then the positions. The resit mark always replaces the Normal Session mark, higher or lower. A student marked *Absent*
+  at the resit keeps the Normal Session mark.
+- Who resits (courses below 10/20) and the penalty rule must still be confirmed by the institution.
+
+- **Grade scale**: the points follow the legend printed on the transcript (D = 1.3, E = 1). The institution must confirm
+  the mark bounds; E from 7/20 to below 8/20 continues the issued scale.
+
+### Phone notifications
+
+Students get in-app updates everywhere. Phone notifications go through the Expo push service, which receives the title
+only (never a mark or a rank). They need an installed build, not Expo Go: run `eas init` in `frontend` (adds the
+project id), add the Firebase (FCM) credentials with `eas credentials`, then build. Until then they stay off.
 
 ### Roles added for course management and attestations
 
@@ -249,7 +284,7 @@ own unit tests (`backend/tests/domain.test.mjs`) that run without a database.
 | PATCH | `/api/marks/validate` · `/return` · `/publish` | Results Officer |
 | POST | `/api/marks/:id/modification-requests` | Teacher |
 | GET / PATCH | `/api/modification-authorisations[/:id]` | Administrator (Teacher: own) |
-| POST | `/api/results/compute` · `/validate` · `/publish` · `/api/rankings/compute` · `/publish` | Results Officer |
+| POST | `/api/results/compute` · `/validate` · `/publish` · `/resits` · `/api/rankings/compute` · `/publish` | Results Officer |
 | GET / POST / PATCH | `/api/years` · `/semesters` · `/programs` · `/batches` · `/courses` · `/students` · `/students/import` | Administrator (student/programme access is scoped; no DELETE) |
 | PATCH | `/api/users/:id/disable` · `/enable` · `/users/:id/programs` | Administrator |
 | GET | `/api/audit-logs` | Administrator |
@@ -259,6 +294,8 @@ own unit tests (`backend/tests/domain.test.mjs`) that run without a database.
 | GET | `/api/programme-versions/:id` · `/api/programme-versions/:id/programme.pdf` | Signed-in users (programme access checked) |
 | GET / POST / PATCH | `/api/attestations` · `/issue` · `/sign` · `/:id/pdf` · `/api/students/me/attestations` | Officer / Administrator (sign) · Student (own) |
 | GET | `/api/attestations/verify/:reference` | Public |
+| GET | `/api/students/:id/transcripts` · `/:id/transcript.pdf?semester=` | Administrator (within their scope) |
+| POST | `/api/me/push-token` | Signed-in users |
 
 ## MongoDB data model
 

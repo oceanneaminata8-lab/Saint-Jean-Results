@@ -5,6 +5,9 @@ export const colors = {
   blue: "#185BDD",
   ink: "#13356B",
   muted: "#7E90AB",
+  textSecondary: "#4A5E82", // secondary text on white, 6.4:1
+  control: "#6A7894", // unselected checkbox / radio glyphs, 4.4:1 on white
+  line: "#D2D9E6", // outline of selectable rows and cards
   soft: "#ECF3FF",
   bg: "#F7FAFF",
   yellow: "#FFF6D7",

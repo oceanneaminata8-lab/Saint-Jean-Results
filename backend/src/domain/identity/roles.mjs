@@ -32,7 +32,8 @@ export const PERMISSIONS = Object.freeze({
   "marks:review": [RESULTS_OFFICER],
   // Compute final marks and ranking
   "finals:manage": [RESULTS_OFFICER],
-  "enquiries:resolve": [RESULTS_OFFICER],
+  // Each office answers only the reports filed to it (checked in the service).
+  "enquiries:resolve": [RESULTS_OFFICER, ADMIN, COURSE_ADMIN],
   // Manage user accounts and status: officer = academic status only
   "students:status": [RESULTS_OFFICER, ADMIN],
   "students:read": [TEACHER, RESULTS_OFFICER, COURSE_ADMIN, ADMIN],
@@ -49,6 +50,8 @@ export const PERMISSIONS = Object.freeze({
   "attestations:issue": [RESULTS_OFFICER, ADMIN],
   "attestations:read": [RESULTS_OFFICER, ADMIN],
   "attestations:sign": [ADMIN],
+  // Open the transcript of any student in the administrator's scope
+  "transcripts:read": [ADMIN],
   // Consult audit trail
   "audit:read": [ADMIN],
   // Grant or deny a mark-modification authorisation

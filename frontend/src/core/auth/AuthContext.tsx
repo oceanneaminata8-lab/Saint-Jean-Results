@@ -4,7 +4,9 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useS
 import { currentRefreshToken, refreshSession, setPersistSession, setSignedOutHandler, storeSession } from "../api/client";
 import { saveRememberedEmail } from "./tokenStorage";
 import { auth, me as meApi } from "../api/endpoints";
+import { registerPush, unregisterPush } from "../push";
 import type { Me } from "../../domain/types";
+import { useLang } from "../i18n/i18n";
 
 type AuthState = {
   status: "restoring" | "signedOut" | "signedIn";
@@ -17,10 +19,19 @@ const AuthContext = createContext<AuthState | null>(null);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [status, setStatus] = useState<AuthState["status"]>("restoring");
-  const [me, setMe] = useState<Me | null>(null);
+  const [me, setMeState] = useState<Me | null>(null);
+  const { setLang } = useLang();
+  // The account's language (a student's section by default) applies as soon as the user is known.
+  const setMe = useCallback(
+    (next: Me | null) => {
+      if (next?.user.language) setLang(next.user.language);
+      setMeState(next);
+    },
+    [setLang],
+  );
 
   const reset = useCallback(() => {
-    setMe(null);
+    setMeState(null);
     setStatus("signedOut");
   }, []);
 
@@ -38,7 +49,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
       setStatus("signedOut");
     })();
-  }, [reset]);
+  }, [reset, setMe]);
 
   const signIn = useCallback(async (email: string, password: string, remember = true) => {
     const address = email.trim().toLowerCase();
@@ -48,10 +59,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     await saveRememberedEmail(remember ? address : null);
     setMe(await meApi.get());
     setStatus("signedIn");
-  }, []);
+  }, [setMe]);
+
+  // Only students receive updates.
+  const isStudent = status === "signedIn" && !!me?.student;
+  useEffect(() => {
+    if (isStudent) void registerPush();
+  }, [isStudent]);
 
   const signOut = useCallback(async () => {
     try {
+      await unregisterPush();
       await auth.logout(currentRefreshToken());
     } catch {
       // the local session is cleared even when offline
@@ -62,7 +80,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const reload = useCallback(async () => {
     setMe(await meApi.get());
-  }, []);
+  }, [setMe]);
 
   const value = useMemo(() => ({ status, me, signIn, signOut, reload }), [status, me, signIn, signOut, reload]);
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

@@ -8,6 +8,7 @@ import { ATTESTATION_STATUS, assertCompleteSemester, matchesFinal, newReference,
 import { curriculumSemesterOf, levelInYear } from "../../domain/academic/curriculum.mjs";
 import { toApi } from "../../container.mjs";
 import { audit, consumeRateLimit, notify } from "../shared.mjs";
+import { assertBatchScope, managedBatches } from "../academic/programScope.mjs";
 import { classOf } from "./ranking.service.mjs";
 
 const view = (a, final) => ({ ...toApi(a), upToDate: a.status !== ATTESTATION_STATUS.SUPERSEDED && matchesFinal(a, final) });
@@ -15,6 +16,7 @@ const view = (a, final) => ({ ...toApi(a), upToDate: a.status !== ATTESTATION_ST
 export async function issueForClass(ctx, actor, body) {
   return ctx.tx(async (session) => {
     const { semester, batch, studentIds } = await classOf(ctx, session, body);
+    await assertBatchScope(ctx, actor, batch._id, session);
     const { finalResults, attestations, students, programs, years } = ctx.repos;
     const finals = await finalResults.find({ semesterId: semester._id, studentId: { $in: studentIds } }, { session });
     assertCompleteSemester(finals, studentIds.length);
@@ -77,12 +79,19 @@ export async function issueForClass(ctx, actor, body) {
   });
 }
 
-export async function listForClass(ctx, query) {
+export async function listForClass(ctx, user, query) {
   const semesterId = identifier(query.semesterId, "semester");
   const batchId = identifier(query.batchId, "batch");
+  await assertBatchScope(ctx, user, batchId);
   const rows = await ctx.repos.attestations.findCurrentFor(semesterId, batchId);
   const finals = await ctx.repos.finalResults.findByIds(rows.map((r) => r.finalResultId));
   return rows.map((a) => view(a, finals.find((f) => f._id === a.finalResultId)));
+}
+
+// Administrator overview: how many current attestations wait for the signature.
+export async function awaitingSignature(ctx, user) {
+  const scope = await managedBatches(ctx, user);
+  return { count: await ctx.repos.attestations.count({ ...(scope ? { batchId: { $in: scope } } : {}), current: true, status: ATTESTATION_STATUS.PENDING_SIGNATURE }) };
 }
 
 // Administrator: sign attestations (the administrative body's signature).
@@ -92,6 +101,7 @@ export async function sign(ctx, actor, body) {
   return ctx.tx(async (session) => {
     const rows = await ctx.repos.attestations.findByIds(ids, { session });
     requireThat(rows.length === ids.length, 404, "Attestation not found.");
+    for (const batchId of new Set(rows.map((r) => r.batchId))) await assertBatchScope(ctx, actor, batchId, session);
     const finals = await ctx.repos.finalResults.findByIds(rows.map((r) => r.finalResultId), { session });
     let signed = 0;
     for (const a of rows) {
@@ -105,7 +115,7 @@ export async function sign(ctx, actor, body) {
       const signing = { signedBy: actor._id, signedByName: actor.name, signatoryTitle, signedAt: ctx.now() };
       const signature = signatureOf(ctx.config.secret, { ...a, ...signing });
       await ctx.repos.attestations.updateById(a._id, { ...signing, signature, status: ATTESTATION_STATUS.SIGNED }, { session });
-      await notify(ctx, session, a.studentId, "Your attestation of rank is available", `${a.snapshot.semesterName} ${a.snapshot.yearLabel} · rank ${a.snapshot.position}/${a.snapshot.total}`);
+      await notify(ctx, session, a.studentId, { en: "Your attestation of rank is available", fr: "Votre attestation de rang est disponible" }, { en: `${a.snapshot.semesterName} ${a.snapshot.yearLabel} · rank ${a.snapshot.position}/${a.snapshot.total}`, fr: `${a.snapshot.semesterName} ${a.snapshot.yearLabel} · rang ${a.snapshot.position}/${a.snapshot.total}` }, "ATTESTATION", { screen: "Tabs", params: { screen: "Status" } });
       await audit(ctx, session, actor, "RANK_ATTESTATION_SIGNED", a._id, { status: a.status }, { status: "SIGNED", reference: a.reference, signatoryTitle });
       signed++;
     }
@@ -127,7 +137,7 @@ export async function forDocument(ctx, user, attestationId) {
   if (user.role === ROLES.STUDENT) {
     const final = await ctx.repos.finalResults.findById(a.finalResultId);
     requireThat(a.studentId === user.studentId && a.status === ATTESTATION_STATUS.SIGNED && matchesFinal(a, final), 404, "Attestation not found.");
-  }
+  } else await assertBatchScope(ctx, user, a.batchId);
   return a;
 }
 

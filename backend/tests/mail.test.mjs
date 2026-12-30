@@ -20,3 +20,17 @@ test("SMTP always requires TLS unless explicitly allowed for a local catcher", (
   assert.equal(smtpSettings({ SMTP_HOST: "localhost", SMTP_ALLOW_INSECURE: "true" }).requireTLS, false);
   assert.equal(smtpSettings({}).tls.minVersion, "TLSv1.2");
 });
+
+test("verification emails carry the logo, a 25-minute counter and the student's programme", () => {
+  const { text, html } = renderEmail({
+    subject: "Verify your Saint Jean account",
+    body: "Your verification code is 482913. It expires in 25 minutes.",
+    details: { expiresAt: new Date("2026-12-05T13:07:00Z"), minutes: 25, programme: { name: "A B", matricule: "2425L001", programme: "Concepteur <Dev>", code: "LP-ADDE", batch: "LP-ADDE-2024" } },
+  });
+  assert.match(html, /cid:sji-logo/);
+  assert.match(html, />25:00</);
+  assert.match(html, /14:07/); // Yaoundé time (UTC+1)
+  assert.match(html, /Concepteur &lt;Dev&gt; \(LP-ADDE\)/);
+  assert.match(text, /until 14:07/);
+  assert.match(text, /Matricule: 2425L001/);
+});

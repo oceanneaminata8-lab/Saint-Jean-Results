@@ -1,8 +1,10 @@
 import React from "react";
 import { Image, Text, View } from "react-native";
 import { colors, ui } from "./ui";
+import { tr, useLang } from "../core/i18n/i18n";
 
 export function ProfileAvatar({ name, picture, size = 48 }: { name: string; picture?: string | null; size?: number }) {
+  useLang();
   const initials = name
     .trim()
     .split(/\s+/)
@@ -11,7 +13,7 @@ export function ProfileAvatar({ name, picture, size = 48 }: { name: string; pict
     .join("");
   return (
     <View
-      accessibilityLabel={`${name} profile photo`}
+      accessibilityLabel={tr(`${name} profile photo`, `Photo de profil de ${name}`)}
       style={{
         width: size,
         height: size,

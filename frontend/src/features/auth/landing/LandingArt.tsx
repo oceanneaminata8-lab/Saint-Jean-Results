@@ -8,6 +8,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
 import Svg, { Path } from "react-native-svg";
 import { glass, type IconName } from "../../../ui/auth/AuthKit";
+import { tr, useLang } from "../../../core/i18n/i18n";
 
 export function useReducedMotion() {
   const [reduced, setReduced] = useState(false);
@@ -78,6 +79,7 @@ function GlassPane({ style, tint, children }: { style: ViewStyle; tint: readonly
 }
 
 export function GlassStack({ size = 300 }: { size?: number }) {
+  useLang();
   const k = size / 300;
   const tilt = (z: number) => [{ perspective: 900 }, { rotateX: "18deg" }, { rotateZ: `${z}deg` }];
   return (
@@ -88,11 +90,11 @@ export function GlassStack({ size = 300 }: { size?: number }) {
       <Float distance={7} duration={3800} delay={150} style={[s.abs, { left: 70 * k, top: 70 * k }]}>
         <GlassPane style={{ width: 175 * k, height: 210 * k, transform: tilt(-24) }} tint={["rgba(90,140,255,0.85)", "rgba(40,90,240,0.75)", "rgba(110,150,255,0.6)"]}>
           <View style={[s.paneContent, { padding: 18 * k }]}>
-            <Text style={[s.paneLabel, { fontSize: 11 * k }]}>ACADEMIC RECORD</Text>
-            <Text style={[s.paneValue, { fontSize: 30 * k }]}>Results</Text>
+            <Text style={[s.paneLabel, { fontSize: 11 * k }]}>{tr("ACADEMIC RECORD", "DOSSIER ACADÉMIQUE")}</Text>
+            <Text style={[s.paneValue, { fontSize: 30 * k }]}>{tr("Results", "Résultats")}</Text>
             <View style={s.publishedPill}>
               <Ionicons name="shield-checkmark" size={14 * k} color="white" />
-              <Text style={[s.publishedText, { fontSize: 11 * k }]}>Private access</Text>
+              <Text style={[s.publishedText, { fontSize: 11 * k }]}>{tr("Private access", "Accès privé")}</Text>
             </View>
           </View>
         </GlassPane>
@@ -141,6 +143,7 @@ export function Annotation({ text, style }: { text: string; style?: ViewStyle })
 
 // ── Phone mock-up showing the student home ──────────────────────────────────
 export function PhoneMock({ width = 230 }: { width?: number }) {
+  useLang();
   const row = (icon: IconName, title: string, text: string, tone: string) => (
     <View style={s.mockRow}>
       <View style={[s.mockRowIcon, { backgroundColor: tone }]}>
@@ -167,19 +170,19 @@ export function PhoneMock({ width = 230 }: { width?: number }) {
           <Ionicons name="notifications-outline" size={16} color={glass.ink} />
         </View>
         <View>
-          <Text style={s.mockHello}>Welcome back</Text>
-          <Text style={s.mockName}>Student dashboard</Text>
+          <Text style={s.mockHello}>{tr("Welcome back", "Bon retour")}</Text>
+          <Text style={s.mockName}>{tr("Student dashboard", "Tableau de bord étudiant")}</Text>
         </View>
-        <Text style={s.mockSection}>Your studies</Text>
-        {row("document-text", "Published results", "Browse by batch and level", "#2563FF")}
-        {row("ribbon", "Class position", "Available when published", "#5B5BD6")}
+        <Text style={s.mockSection}>{tr("Your studies", "Vos études")}</Text>
+        {row("document-text", tr("Published results", "Résultats publiés"), tr("Browse by batch and level", "Consultez par promotion et par niveau"), "#2563FF")}
+        {row("ribbon", tr("Class position", "Rang"), tr("Available when published", "Disponible après publication"), "#5B5BD6")}
         <View style={s.mockCard}>
           <View style={[s.mockRowIcon, { backgroundColor: "#1D7A46" }]}>
             <Ionicons name="school-outline" size={16} color="white" />
           </View>
           <View style={{ flex: 1, gap: 4 }}>
-            <Text style={s.mockSection}>Academic profile</Text>
-            <Text style={s.mockRowText}>Batch · level · programme</Text>
+            <Text style={s.mockSection}>{tr("Academic profile", "Profil académique")}</Text>
+            <Text style={s.mockRowText}>{tr("Batch · level · programme", "Promotion · niveau · programme")}</Text>
           </View>
         </View>
         <View style={{ flex: 1 }} />

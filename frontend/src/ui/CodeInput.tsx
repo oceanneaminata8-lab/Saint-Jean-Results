@@ -2,12 +2,14 @@
 import React, { useRef, useState } from "react";
 import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { colors } from "./theme";
+import { tr, useLang } from "../core/i18n/i18n";
 
 export function CodeInput({ value, onChange }: { value: string; onChange: (s: string) => void }) {
+  useLang();
   const ref = useRef<React.ComponentRef<typeof TextInput>>(null);
   const [focused, setFocused] = useState(false);
   return (
-    <Pressable onPress={() => ref.current?.focus()} accessibilityLabel="Enter verification code">
+    <Pressable onPress={() => ref.current?.focus()} accessibilityLabel={tr("Enter verification code", "Saisir le code de vérification")}>
       <View style={{ flexDirection: "row", gap: 8 }}>
         {Array.from({ length: 6 }, (_, i) => (
           <View key={i} style={[styles.cell, !!value[i] && styles.filled, focused && value.length === i && i < 6 && styles.active]}>
@@ -17,7 +19,7 @@ export function CodeInput({ value, onChange }: { value: string; onChange: (s: st
       </View>
       <TextInput
         ref={ref}
-        accessibilityLabel="Six digit verification code"
+        accessibilityLabel={tr("Six digit verification code", "Code de vérification à six chiffres")}
         value={value}
         onChangeText={(v) => onChange(v.replace(/\D/g, "").slice(0, 6))}
         keyboardType="number-pad"

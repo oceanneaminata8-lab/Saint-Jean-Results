@@ -1,11 +1,12 @@
 // Client-side mirror of the mark rules (TRS FR7, FR15, Appendix A2). The
 // server enforces every rule; these helpers only decide what the UI offers.
+import { tr } from "../core/i18n/lang.ts";
 import type { Mark, Role, SheetRow, Stage } from "./types";
 
 export function validScore(value: string, max = 20): number {
-  if (!value.trim()) throw Error(`Enter a mark between 0 and ${max}.`);
+  if (!value.trim()) throw Error(tr(`Enter a mark between 0 and ${max}.`, `Saisissez une note comprise entre 0 et ${max}.`));
   const score = Number(value.replace(",", "."));
-  if (!Number.isFinite(score) || score < 0 || score > max) throw Error(`Marks must be between 0 and ${max}.`);
+  if (!Number.isFinite(score) || score < 0 || score > max) throw Error(tr(`Marks must be between 0 and ${max}.`, `Les notes doivent être comprises entre 0 et ${max}.`));
   return score;
 }
 
@@ -31,14 +32,17 @@ export const needsAuthorisation = (mark: Mark, role: Role, authorised: boolean) 
   role === "TEACHER" && (mark.everSubmitted || mark.status !== "DRAFT") && !authorised;
 
 export const scoreLabel = (score: number | null | undefined, max = 20) =>
-  score === null || score === undefined ? "Not published" : `${score} / ${max}`;
+  score === null || score === undefined ? tr("Not published", "Non publiée") : `${score} / ${max}`;
+
+export const markLabel = (mark: { score: number | null; absent?: boolean }, max = 20) =>
+  mark.absent ? tr("Absent", "Absent(e)") : scoreLabel(mark.score, max);
 
 export const weightsTotal = (weights: Record<string, string | number>) =>
   Object.values(weights).reduce<number>((sum, w) => sum + (Number(w) || 0), 0);
 
 export const STAGE_LABEL: Record<Stage, string> = {
-  DRAFT: "Draft",
-  SUBMITTED: "Submitted",
-  VALIDATED: "Validated",
-  PUBLISHED: "Published",
+  get DRAFT() { return tr("Draft", "Brouillon"); },
+  get SUBMITTED() { return tr("Submitted", "Soumise"); },
+  get VALIDATED() { return tr("Validated", "Validée"); },
+  get PUBLISHED() { return tr("Published", "Publiée"); },
 };

@@ -139,10 +139,11 @@ export const assessments = collection({
   required: ["courseId", "type", "label", "weight", "order"],
   properties: {
     courseId: str("→ courses._id"),
-    type: enumOf(["CA", "MEDIAN", "NORMAL_SESSION"], "Assessment type"),
+    type: enumOf(["CA", "MEDIAN", "NORMAL_SESSION", "RESIT"], "Assessment type; RESIT is opened by the Results Officer"),
     label: str("e.g. CA 1"),
     weight: num("Weight in % (0–100)", { minimum: 0, maximum: 100 }),
     order: int("Display order"),
+    studentIds: refs("RESIT only → students._id admitted to the resit"),
     method: strOrNull("Approved evaluation method"),
     procedure: strOrNull("Approved evaluation procedure"),
     proposal: {

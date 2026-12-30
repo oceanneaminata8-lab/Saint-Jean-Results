@@ -442,6 +442,6 @@ test("students report a mark issue on their own published mark; the officer resp
   expectStatus(assert, await u.teacher.get("/enquiries"), 403);
   assert.equal((await u.officer.get("/enquiries")).data[0].student.matricule, "ISJ24-LP-0142");
   expectStatus(assert, await u.officer.patch(`/enquiries/${id}`, { response: "Rechecked: the mark is correct." }), 200);
-  assert.ok((await u.student.get("/me")).data.notifications.some((n) => n.title === "Your mark enquiry has a response"));
+  assert.ok((await u.student.get("/me")).data.notifications.some((n) => /^Your mark report \(RPT-\d{4}-[A-Z2-9]{6}\) has a response$/.test(n.title) && n.kind === "REPORT"));
   assert.equal((await u.other.get("/enquiries")).data.length, 0);
 });

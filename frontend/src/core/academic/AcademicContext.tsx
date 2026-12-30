@@ -2,6 +2,7 @@
 // selected by the user (FR5: filter results by academic year and semester).
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { academic } from "../api/endpoints";
+import { tr, useLang } from "../i18n/i18n";
 import type { Academic, Semester } from "../../domain/types";
 
 type AcademicState = {
@@ -9,23 +10,34 @@ type AcademicState = {
   semester: Semester | null;
   yearLabel: string;
   periodLabel: string;
+  error: string;
   setSemesterId: (id: string) => void;
   reload: () => Promise<void>;
 };
 const Ctx = createContext<AcademicState | null>(null);
 
 export function AcademicProvider({ children }: { children: React.ReactNode }) {
+  const { lang } = useLang();
   const [data, setData] = useState<Academic | null>(null);
   const [semesterId, setSemesterId] = useState<string | null>(null);
+  const [error, setError] = useState("");
+  // Never throws: a failure is kept in `error` so screens can show it with a retry.
   const reload = useCallback(async () => {
-    const next = await academic.overview();
+    let next: Academic;
+    try {
+      next = await academic.overview();
+    } catch (e) {
+      setError((e as Error).message);
+      return;
+    }
+    setError("");
     setData(next);
     setSemesterId((current) =>
       current && next.semesters.some((s) => s.id === current) ? current : next.current.semesterId ?? next.semesters[0]?.id ?? null,
     );
   }, []);
   useEffect(() => {
-    reload().catch(() => {});
+    reload();
   }, [reload]);
 
   const value = useMemo(() => {
@@ -35,11 +47,12 @@ export function AcademicProvider({ children }: { children: React.ReactNode }) {
       data,
       semester,
       yearLabel,
-      periodLabel: semester ? `${yearLabel} · ${semester.name}` : "No academic period",
+      periodLabel: semester ? `${yearLabel} · ${semesterName(semester.number)}` : tr("No academic period", "Aucune période académique"),
+      error,
       setSemesterId,
       reload,
     };
-  }, [data, semesterId, reload]);
+  }, [data, semesterId, reload, lang, error]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 
@@ -49,13 +62,5 @@ export function useAcademic() {
   return value;
 }
 
-// Ordered list of every semester, newest year first, for the period picker.
-export function orderedSemesters(data: Academic | null) {
-  if (!data) return [];
-  return data.years.flatMap((y) =>
-    data.semesters
-      .filter((s) => s.yearId === y.id)
-      .sort((a, b) => a.number - b.number)
-      .map((s) => ({ ...s, label: `${y.label} · ${s.name}` })),
-  );
-}
+// Semester names are stored in English; build them in the user's language from the number.
+export const semesterName = (n: number) => tr(`Semester ${n}`, `Semestre ${n}`);

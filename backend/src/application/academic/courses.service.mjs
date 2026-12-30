@@ -7,7 +7,7 @@ import { offeringId } from "../../domain/academic/curriculum.mjs";
 import { cohortsInYear } from "./curriculum.service.mjs";
 import { toApi } from "../../container.mjs";
 import { audit, invalidateOfferingResults } from "../shared.mjs";
-import { assertProgramScope } from "./programScope.mjs";
+import { assertCourseScope, courseScopeFilter } from "./programScope.mjs";
 
 // Loads a course and applies FR6 (teachers: assigned courses only).
 export async function courseFor(ctx, session, user, courseId) {
@@ -17,11 +17,18 @@ export async function courseFor(ctx, session, user, courseId) {
   return course;
 }
 
-async function withAssessments(ctx, courses) {
-  const assessments = await ctx.repos.assessments.findForCourses(courses.map((c) => c._id));
+// `resit` is set once the resit session is open: for staff, and for the students admitted to it only.
+async function withAssessments(ctx, courses, user) {
+  const ids = courses.map((c) => c._id);
+  const [assessments, resits] = await Promise.all([ctx.repos.assessments.findForCourses(ids), ctx.repos.assessments.findResits(ids)]);
+  const resitOf = (courseId) => {
+    const r = resits.find((a) => a.courseId === courseId && (user.role !== ROLES.STUDENT || a.studentIds.includes(user.studentId)));
+    return r ? { id: r._id, label: r.label } : null;
+  };
   return courses.map((c) => ({
     ...toApi(c),
     assessments: assessments.filter((a) => a.courseId === c._id).map((a) => toApi(a)),
+    resit: resitOf(c._id),
   }));
 }
 
@@ -32,11 +39,9 @@ export async function listCourses(ctx, user, query = {}) {
   if (query.batchId) filter.batchIds = identifier(query.batchId, "batch");
   if (user.role === ROLES.TEACHER) filter.teacherIds = user._id;
   if (user.role === ROLES.STUDENT) filter._id = { $in: (await ctx.repos.students.findById(user.studentId))?.courseIds ?? [] };
-  if (user.role === ROLES.ADMIN && Array.isArray(user.managedProgramIds) && !user.managedProgramIds.includes("*"))
-    filter.programId = { $in: user.managedProgramIds };
   // Arranged like the programme: curriculum semester, teaching unit, course code.
-  const courses = await ctx.repos.courses.find(filter, { sort: { curriculumSemester: 1, "teachingUnit.code": 1, code: 1 } });
-  return withAssessments(ctx, courses);
+  const courses = await ctx.repos.courses.find({ $and: [filter, courseScopeFilter(user)] }, { sort: { curriculumSemester: 1, "teachingUnit.code": 1, code: 1 } });
+  return withAssessments(ctx, courses, user);
 }
 
 // Opens one curriculum course in a semester (the usual way is openOfferings,
@@ -74,9 +79,9 @@ export async function createCourse(ctx, actor, body) {
     };
     // The class taking it: cohorts at the course's level that year (members who had joined by then).
     const program = await ctx.repos.programs.findById(unit.programId, { session });
-    assertProgramScope(actor, unit.programId);
     const cohorts = program ? (await cohortsInYear(ctx, session, program, year)).filter((c) => c.level === unit.level) : [];
     course.batchIds = cohorts.map((cohort) => cohort.batch._id);
+    assertCourseScope(actor, course);
     await ctx.repos.courses.insert(course, { session });
     await ctx.repos.assessments.insertMany(defaultAssessmentsFor(course._id, (order) => `${course._id}:${order + 1}`, course.level), { session });
     const joinedBy = (await ctx.repos.years.find({}, { session })).filter((y) => y.label <= year.label).map((y) => y._id);
@@ -97,7 +102,7 @@ export async function createCourse(ctx, actor, body) {
 export async function updateCourse(ctx, actor, courseId, body) {
   return ctx.tx(async (session) => {
     const course = await courseFor(ctx, session, actor, courseId);
-    assertProgramScope(actor, course.programId);
+    assertCourseScope(actor, course);
     const changes = {};
     if (body.title !== undefined) changes.title = text(body.title, "course title");
     if (body.coefficient !== undefined) changes.coefficient = integer(body.coefficient, "Coefficient", 1, 30);
@@ -120,8 +125,12 @@ export async function updateCourse(ctx, actor, courseId, body) {
         422,
         "Select batches in this programme and level for the course's academic year.",
       );
-      if (actor.role === ROLES.ADMIN && Array.isArray(actor.managedProgramIds) && !actor.managedProgramIds.includes("*"))
-        requireThat(batchIds.every((id) => validCohorts.some((cohort) => cohort.batch._id === id && actor.managedProgramIds.includes(cohort.batch.programId))), 403, "A selected batch is outside your administrator scope.");
+      if (actor.role === ROLES.ADMIN && actor.managedBatchIds?.length)
+        requireThat(
+          [...batchIds, ...currentBatchIds].every((id) => (batchIds.includes(id) && currentBatchIds.includes(id)) || actor.managedBatchIds.includes(id)),
+          403,
+          "A selected batch is outside your administrator scope.",
+        );
 
       if (JSON.stringify(batchIds) !== JSON.stringify(currentBatchIds)) {
         const currentEnrollment = await ctx.repos.students.find(
@@ -216,7 +225,7 @@ export async function reviewAssessmentPlan(ctx, actor, courseId, body) {
   const reason = body.action === "REQUEST_CHANGES" ? text(body.reason, "change request", 1000) : undefined;
   return ctx.tx(async (session) => {
     const course = await courseFor(ctx, session, actor, courseId);
-    assertProgramScope(actor, course.programId);
+    assertCourseScope(actor, course);
     const assessments = await ctx.repos.assessments.findForCourses([course._id], { session });
     requireThat(assessments.length > 0 && assessments.every((assessment) => assessment.proposal?.status === "PENDING"), 409, "A complete pending assessment proposal is required.");
     checkWeights(Object.fromEntries(assessments.map((assessment) => [assessment._id, assessment.proposal.weight])));

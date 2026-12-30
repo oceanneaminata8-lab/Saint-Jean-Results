@@ -1,44 +1,45 @@
-// Academic year + semester selector (FR5, FR9).
-import React, { useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
-import { orderedSemesters, useAcademic } from "../core/academic/AcademicContext";
-import { Chips, Icon, colors } from "./ui";
+// Academic year + semester selector (FR5, FR9): first the year (one scrollable row, newest
+// first, so it stays one line however many years exist), then that year's semesters.
+import React from "react";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { semesterName, useAcademic } from "../core/academic/AcademicContext";
+import { yearStart } from "../domain/curriculum";
+import { useLang, tr } from "../core/i18n/i18n";
+import { Chips, colors } from "./ui";
+
+const current = (label: string, isCurrent: boolean) => (isCurrent ? tr(`${label} · current`, `${label} · en cours`) : label);
 
 export function PeriodPicker() {
-  const { data, semester, periodLabel, setSemesterId } = useAcademic();
-  const [open, setOpen] = useState(false);
-  const options = orderedSemesters(data);
+  useLang();
+  const { data, semester, setSemesterId } = useAcademic();
+  if (!data?.years.length) return null;
+  const years = [...data.years].filter((y) => data.semesters.some((s) => s.yearId === y.id)).sort((a, b) => yearStart(b.label) - yearStart(a.label));
+  const yearId = semester?.yearId ?? years[0]?.id ?? "";
+  const semestersOf = (id: string) => data.semesters.filter((s) => s.yearId === id).sort((a, b) => a.number - b.number);
+  // A new year opens on its current semester, otherwise its first one.
+  const pickYear = (id: string) => {
+    const list = semestersOf(id);
+    const next = list.find((s) => s.current) ?? list[0];
+    if (next) setSemesterId(next.id);
+  };
   return (
-    <View style={{ gap: 8 }}>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityState={{ expanded: open }}
-        accessibilityLabel={`Academic period: ${periodLabel}. Change`}
-        onPress={() => setOpen(!open)}
-        style={({ pressed }) => [styles.picker, open && styles.pickerOpen, pressed && styles.pickerPressed]}
-      >
-        <Icon name="calendar-outline" size={18} color={colors.blue} />
-        <Text style={styles.text}>{periodLabel}</Text>
-        <Icon name={open ? "chevron-up" : "chevron-down"} size={16} />
-      </Pressable>
-      {open && (
-        <Chips
-          items={options.map((o) => o.id)}
-          labels={Object.fromEntries(options.map((o) => [o.id, o.label]))}
-          value={semester?.id ?? ""}
-          onChange={(id) => {
-            setSemesterId(id);
-            setOpen(false);
-          }}
-        />
-      )}
+    <View style={styles.box}>
+      <Text style={styles.label}>{tr("Academic year", "Année académique")}</Text>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+        <Chips items={years.map((y) => y.id)} labels={Object.fromEntries(years.map((y) => [y.id, current(y.label, y.current)]))} value={yearId} onChange={pickYear} />
+      </ScrollView>
+      <Text style={styles.label}>{tr("Semester", "Semestre")}</Text>
+      <Chips
+        items={semestersOf(yearId).map((s) => s.id)}
+        labels={Object.fromEntries(semestersOf(yearId).map((s) => [s.id, current(semesterName(s.number), s.current)]))}
+        value={semester?.id ?? ""}
+        onChange={setSemesterId}
+      />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  picker: { flexDirection: "row", alignItems: "center", gap: 10, backgroundColor: colors.soft, borderRadius: 14, padding: 13, borderWidth: 1, borderColor: "rgba(255,255,255,0.8)" },
-  pickerOpen: { backgroundColor: "rgba(226,237,255,0.96)", borderColor: "rgba(24,91,221,0.24)", boxShadow: "0 6px 16px rgba(24,91,221,0.12)" },
-  pickerPressed: { transform: [{ scale: 0.985 }], backgroundColor: "rgba(215,230,255,0.98)", borderColor: "rgba(24,91,221,0.36)", boxShadow: "0 0 0 4px rgba(24,91,221,0.1), 0 8px 18px rgba(24,91,221,0.16)" },
-  text: { flex: 1, fontSize: 14, fontWeight: "600", color: colors.ink },
+  box: { gap: 8 },
+  label: { fontSize: 13, fontWeight: "700", color: colors.textSecondary },
 });

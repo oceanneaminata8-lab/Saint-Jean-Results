@@ -7,6 +7,7 @@ import { Animated, Easing, Platform, Pressable, StyleSheet, Text, View } from "r
 import * as Clipboard from "expo-clipboard";
 import { Ionicons } from "@expo/vector-icons";
 import { glass } from "./AuthKit";
+import { tr, useLang } from "../../core/i18n/i18n";
 
 const mono = Platform.select({ android: "monospace", ios: "Menlo", default: "ui-monospace, Menlo, Consolas, monospace" });
 
@@ -22,6 +23,7 @@ function useAppear() {
 }
 
 export function PasswordSuggestion({ value, onUse, onRefresh }: { value: string; onUse: () => void; onRefresh: () => void }) {
+  useLang();
   const appear = useAppear();
   return (
     <Animated.View style={[s.panel, appear]} accessibilityRole="summary">
@@ -31,25 +33,26 @@ export function PasswordSuggestion({ value, onUse, onRefresh }: { value: string;
           <Ionicons name="key" size={18} color="white" />
         </View>
         <View style={{ flex: 1 }}>
-          <Text style={s.title}>Use a strong password</Text>
-          <Text style={s.sub}>Created on this phone · never sent anywhere</Text>
+          <Text style={s.title}>{tr("Use a strong password", "Utilisez un mot de passe fort")}</Text>
+          <Text style={s.sub}>{tr("Created on this phone · never sent anywhere", "Créé sur ce téléphone · jamais envoyé ailleurs")}</Text>
         </View>
-        <Pressable accessibilityRole="button" accessibilityLabel="Suggest another password" hitSlop={10} onPress={onRefresh} style={({ pressed }) => [s.round, pressed && s.roundPressed]}>
+        <Pressable accessibilityRole="button" accessibilityLabel={tr("Suggest another password", "Suggérer un autre mot de passe")} hitSlop={10} onPress={onRefresh} style={({ pressed }) => [s.round, pressed && s.roundPressed]}>
           <Ionicons name="refresh" size={18} color={glass.blue} />
         </Pressable>
       </View>
-      <Text selectable style={s.value} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} accessibilityLabel={`Suggested password ${value.split("").join(" ")}`}>
+      <Text selectable style={s.value} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} accessibilityLabel={tr(`Suggested password ${value.split("").join(" ")}`, `Mot de passe suggéré ${value.split("").join(" ")}`)}>
         {value}
       </Text>
       <Pressable accessibilityRole="button" onPress={onUse} style={({ pressed }) => [s.use, pressed && s.usePressed]}>
         <Ionicons name="sparkles" size={18} color="white" />
-        <Text style={s.useText}>Use this password</Text>
+        <Text style={s.useText}>{tr("Use this password", "Utiliser ce mot de passe")}</Text>
       </Pressable>
     </Animated.View>
   );
 }
 
 export function PasswordInUse({ value, onDiscard }: { value: string; onDiscard: () => void }) {
+  useLang();
   const appear = useAppear();
   const [copied, setCopied] = useState(false);
   useEffect(() => {
@@ -64,8 +67,8 @@ export function PasswordInUse({ value, onDiscard }: { value: string; onDiscard: 
           <Ionicons name="shield-checkmark" size={18} color="white" />
         </View>
         <View style={{ flex: 1 }}>
-          <Text style={s.title}>Strong password in use</Text>
-          <Text style={s.sub}>Save it in your password manager before you continue.</Text>
+          <Text style={s.title}>{tr("Strong password in use", "Mot de passe fort sélectionné")}</Text>
+          <Text style={s.sub}>{tr("Save it in your password manager before you continue.", "Enregistrez-le dans votre gestionnaire de mots de passe avant de continuer.")}</Text>
         </View>
       </View>
       <Text selectable style={[s.value, { marginTop: 4 }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
@@ -81,11 +84,11 @@ export function PasswordInUse({ value, onDiscard }: { value: string; onDiscard: 
           style={({ pressed }) => [s.chip, copied && s.chipDone, pressed && s.chipPressed]}
         >
           <Ionicons name={copied ? "checkmark" : "copy-outline"} size={16} color={copied ? glass.success : glass.blue} />
-          <Text style={[s.chipText, copied && { color: glass.success }]}>{copied ? "Copied" : "Copy"}</Text>
+          <Text style={[s.chipText, copied && { color: glass.success }]}>{copied ? tr("Copied", "Copié") : tr("Copy", "Copier")}</Text>
         </Pressable>
         <Pressable accessibilityRole="button" onPress={onDiscard} style={({ pressed }) => [s.chip, pressed && s.chipPressed]}>
           <Ionicons name="create-outline" size={16} color={glass.blue} />
-          <Text style={s.chipText}>Choose my own</Text>
+          <Text style={s.chipText}>{tr("Choose my own", "Choisir le mien")}</Text>
         </Pressable>
       </View>
     </Animated.View>
@@ -94,13 +97,14 @@ export function PasswordInUse({ value, onDiscard }: { value: string; onDiscard: 
 
 // Live checklist of the server rule.
 export function PasswordRules({ value }: { value: string }) {
+  useLang();
   const rules = [
-    { ok: value.length >= 8, text: "8 characters" },
-    { ok: /[a-z]/i.test(value), text: "a letter" },
-    { ok: /\d/.test(value), text: "a number" },
+    { ok: value.length >= 8, text: tr("8 characters", "8 caractères") },
+    { ok: /[a-z]/i.test(value), text: tr("a letter", "une lettre") },
+    { ok: /\d/.test(value), text: tr("a number", "un chiffre") },
   ];
   return (
-    <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }} accessibilityLabel="Password rules">
+    <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }} accessibilityLabel={tr("Password rules", "Règles du mot de passe")}>
       {rules.map((r) => (
         <View key={r.text} style={[s.rule, r.ok && s.ruleOk]}>
           <Ionicons name={r.ok ? "checkmark-circle" : "ellipse-outline"} size={15} color={r.ok ? glass.success : glass.muted} />

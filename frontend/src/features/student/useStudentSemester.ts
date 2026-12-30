@@ -10,7 +10,7 @@ export function useStudentSemester(semesterId: string | null) {
       return {
         semesterId: null,
         courses: [],
-        results: { marks: [], finals: [] },
+        results: { marks: [], finals: [], penalties: [] },
       };
     const [courses, results] = await Promise.all([academic.courses(semesterId), student.results(semesterId)]);
     return { semesterId, courses, results };
@@ -19,9 +19,10 @@ export function useStudentSemester(semesterId: string | null) {
   const courses = data?.courses ?? [];
   const marks = data?.results.marks ?? [];
   const finals = data?.results.finals ?? [];
+  const penalties = data?.results.penalties ?? [];
   const markFor = (courseId: string, assessmentId: string) =>
     marks.find((m) => m.courseId === courseId && m.assessmentId === assessmentId);
-  return { ...query, data, loading: query.loading || (!data && !query.error), courses, marks, finals, markFor };
+  return { ...query, data, loading: query.loading || (!data && !query.error), courses, marks, finals, penalties, markFor };
 }
 
 export function useStudentHistory() {

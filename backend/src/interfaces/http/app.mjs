@@ -3,6 +3,8 @@
 import express from "express";
 import { randomUUID } from "node:crypto";
 import { HttpError } from "../../shared/errors.mjs";
+import { requestLang } from "../../shared/i18n.mjs";
+import { localizeOfficial } from "../../infrastructure/database/curriculum/catalogue.mjs";
 import { databaseStatus } from "../../infrastructure/database/connection.mjs";
 import { kickDelivery } from "../../infrastructure/mail/mailer.mjs";
 import { validateRequest } from "./middleware/validate.mjs";
@@ -58,6 +60,14 @@ export function createApp(ctx, { deliverMail = false } = {}) {
       next();
     });
   app.use(validateRequest);
+  // French clients get the official programme, TU and course wording in French.
+  app.use((req, res, next) => {
+    if (requestLang(req) === "fr") {
+      const json = res.json.bind(res);
+      res.json = (body) => json(localizeOfficial(body, "fr"));
+    }
+    next();
+  });
 
   // Liveness + database state (used by the dev supervisor and monitoring).
   app.get("/api/health", async (req, res) => {

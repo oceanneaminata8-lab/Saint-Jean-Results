@@ -1,11 +1,13 @@
 // Types of the REST API (server/src/modules/*). Roles and states follow the TRS.
+import { tr } from "../core/i18n/lang.ts";
 export type Role = "STUDENT" | "TEACHER" | "RESULTS_OFFICER" | "COURSE_ADMIN" | "ADMIN";
+// Getters: each read returns the label in the current app language.
 export const ROLE_LABEL: Record<Role, string> = {
-  STUDENT: "Student",
-  TEACHER: "Teacher",
-  RESULTS_OFFICER: "Results Officer",
-  COURSE_ADMIN: "Course Administrator",
-  ADMIN: "Administrator",
+  get STUDENT() { return tr("Student", "Étudiant"); },
+  get TEACHER() { return tr("Teacher", "Enseignant"); },
+  get RESULTS_OFFICER() { return tr("Results Officer", "Responsable des résultats"); },
+  get COURSE_ADMIN() { return tr("Course Administrator", "Administrateur des cours"); },
+  get ADMIN() { return tr("Administrator", "Administrateur"); },
 };
 export type Stage = "DRAFT" | "SUBMITTED" | "VALIDATED" | "PUBLISHED";
 
@@ -15,13 +17,28 @@ export type User = {
   email: string;
   profilePicture?: string | null;
   role: Role;
+  roles?: Role[]; // roles the account can act as (profile switch)
   status: "ACTIVE" | "DISABLED";
   studentId: string | null;
   managedProgramIds?: string[] | null;
+  managedLevels?: number[]; // empty = every level
+  managedBatchIds?: string[]; // empty = every batch
   verified: boolean;
   invitationActive?: boolean;
+  language?: "en" | "fr" | null;
 };
-export type Notification = { id: string; title: string; body: string; read: boolean; createdAt: string };
+export type AdminScope = { managedProgramIds: string[]; managedLevels: number[]; managedBatchIds: string[] };
+export type NotificationKind = "RESULT" | "FINAL" | "POSITION" | "ATTESTATION" | "PROGRAMME" | "REPORT";
+export type Notification = {
+  id: string;
+  title: string;
+  body: string;
+  read: boolean;
+  createdAt: string;
+  kind?: NotificationKind | null;
+  // Screen the update opens when tapped.
+  link?: { screen: string; params?: Record<string, unknown> } | null;
+};
 export type Me = {
   user: User;
   student: { id: string; matricule: string; batchId: string; programId: string; level: number } | null;
@@ -64,9 +81,14 @@ export type TeachingUnit = {
   courses: CurriculumCourse[];
 };
 export type TeachingUnitRef = { id: string; code: string; title: string; credits: number };
+// Narrative part of the official programme document, in the requested language.
+export type ProgrammeSection = { id: string; heading: string; paragraphs?: string[]; items?: string[] };
+export type CourseDescription = { objectives: string[]; prerequisites: string[]; content: string[]; methods: string[]; keywords: string; references: string[] };
+export type ProgrammeContent = { presentation: ProgrammeSection[]; descriptions: Record<string, CourseDescription> };
 export type Curriculum = {
   program: Program;
   semesters: { curriculumSemester: number; level: number; credits: number; hours: Hours; teachingUnits: TeachingUnit[] }[];
+  content?: ProgrammeContent | null;
 };
 export type ProgrammeVersion = {
   id: string;
@@ -76,6 +98,7 @@ export type ProgrammeVersion = {
   revision: number;
   current: boolean;
   publishedAt: string;
+  hasDocument?: boolean; // the official PDF uploaded by the administration
 };
 export type ProgrammeVersionCurriculum = Curriculum & {
   id: string;
@@ -95,7 +118,7 @@ export type Academic = {
 export type Assessment = {
   id: string;
   courseId: string;
-  type: "CA" | "MEDIAN" | "NORMAL_SESSION";
+  type: "CA" | "MEDIAN" | "NORMAL_SESSION" | "RESIT";
   label: string;
   weight: number;
   order: number;
@@ -129,6 +152,7 @@ export type Course = {
   teacherIds: string[];
   batchIds?: string[];
   assessments: Assessment[];
+  resit?: { id: string; label: string } | null; // set once the resit session is open
 };
 export type Mark = {
   id: string;
@@ -138,6 +162,7 @@ export type Mark = {
   academicYearId: string;
   semesterId: string;
   score: number | null;
+  absent?: boolean; // resit only
   status: Stage;
   everSubmitted: boolean;
   version: number;
@@ -154,9 +179,10 @@ export type ResultMark = {
   curriculumSemester: number;
   assessmentId: string;
   assessmentLabel: string;
-  assessmentType: "CA" | "MEDIAN" | "NORMAL_SESSION";
+  assessmentType: "CA" | "MEDIAN" | "NORMAL_SESSION" | "RESIT";
   semesterId: string;
-  score: number;
+  score: number | null;
+  absent?: boolean; // resit only
   maxScore: number;
   status: Stage;
   version: number;
@@ -167,7 +193,7 @@ export type Final = {
   semesterId: string;
   batchId: string;
   finalAverage: number;
-  courses: { courseId: string; code: string; title: string; coefficient: number; teachingUnitId: string | null; score: number }[];
+  courses: { courseId: string; code: string; title: string; coefficient: number; teachingUnitId: string | null; score: number; session?: "RESIT" }[];
   teachingUnits: (TeachingUnitRef & { average: number; validated: boolean; creditsEarned: number; courses: Final["courses"] })[];
   creditsEarned: number;
   creditsTotal: number;
@@ -181,7 +207,8 @@ export type OfficerFinal = Final & {
   total: number | null;
   rankingStatus: "NONE" | "DRAFT" | "VALIDATED" | "PUBLISHED";
 };
-export type MyResults = { marks: ResultMark[]; finals: Final[] };
+export type MyResults = { marks: ResultMark[]; finals: Final[]; penalties?: { semesterId: string; points: number }[] };
+export type TranscriptRow = { semesterId: string; semesterNumber: number; yearLabel: string; finalAverage: number; creditsEarned: number; creditsTotal: number };
 export type Position = { semesterId: string; batchId: string; position: number; total: number; finalAverage: number };
 export type StudentStatus = {
   matricule: string;
@@ -191,6 +218,10 @@ export type StudentStatus = {
   programCode: string;
   program: string;
   degree: string;
+  sex?: "M" | "F" | null;
+  birthDate?: string | null;
+  birthPlace?: string | null;
+  language?: "ANGLOPHONE" | "FRANCOPHONE" | "UNASSIGNED";
   level: number | null;
   intake: string | null;
   programmeCompleted?: boolean;
@@ -208,9 +239,11 @@ export type StudentRecord = {
   batchId: string;
   joinedYearId?: string;
   level?: number;
+  section?: "ANGLOPHONE" | "FRANCOPHONE";
   enrolmentStatus: "ACTIVE" | "SUSPENDED" | "WITHDRAWN";
   statusPublication?: "DRAFT" | "PUBLISHED";
   courseIds: string[];
+  penalties?: { semesterId: string; points: number; reason: string }[];
   accountId?: string | null;
   accountStatus?: "ACTIVE" | "DISABLED" | "NOT_REGISTERED";
   profilePicture?: string | null;
@@ -242,16 +275,25 @@ export type Authorisation = {
     course?: { id: string; code: string; title: string };
   };
 };
+export type ReportCategory = "MARK" | "RECORD" | "COURSE";
+export type ReportItemCourse = { id: string; code: string; title: string };
 export type Enquiry = {
   id: string;
+  reference?: string | null;
   studentId: string;
-  markId: string;
+  category: ReportCategory;
+  office: Role;
   message: string;
   status: "OPEN" | "RESOLVED";
   response?: string;
+  resolvedAt?: string | null;
   createdAt: string;
-  student?: { id: string; matricule: string; name: string };
+  marks: { markId: string; course: ReportItemCourse | null; assessment: string | null; score: number | null; maxScore: number }[];
+  courses: ReportItemCourse[];
+  attachment?: { fileName: string; mimeType: string; size: number } | null;
+  student?: { id: string; matricule: string; name: string } | null;
 };
+export type OwnCourse = { id: string; code: string; title: string; curriculumSemester?: number };
 export type AuditLog = {
   id: string;
   userId: string;

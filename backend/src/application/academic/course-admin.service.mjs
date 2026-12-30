@@ -7,7 +7,7 @@ import { identifier, integer, text } from "../../shared/validation.mjs";
 import { yearStart } from "../../domain/academic/curriculum.mjs";
 import { toApi } from "../../container.mjs";
 import { audit, invalidateOfferingResults } from "../shared.mjs";
-import { assertProgramScope } from "./programScope.mjs";
+import { assertCourseScope, assertWholeProgram } from "./programScope.mjs";
 
 const courseCode = (value) => {
   const code = text(value, "course code", 20).toUpperCase();
@@ -45,7 +45,7 @@ export async function addTeachingUnit(ctx, actor, programId, body) {
   return ctx.tx(async (session) => {
     const program = await ctx.repos.programs.findById(identifier(programId, "programme"), { session });
     requireThat(program, 404, "Programme not found.");
-    assertProgramScope(actor, program._id);
+    assertWholeProgram(actor, program._id);
     const code = text(body.code, "teaching unit code", 20).toUpperCase();
     requireThat(/^[A-Z0-9]+$/.test(code), 422, "Teaching unit codes use letters and digits only (e.g. LP313).");
     const curriculumSemester = integer(body.curriculumSemester, "Curriculum semester", 1, program.durationYears * 2);
@@ -68,7 +68,7 @@ export async function addTeachingUnit(ctx, actor, programId, body) {
 export async function updateTeachingUnit(ctx, actor, unitId, body) {
   return ctx.tx(async (session) => {
     const unit = await loadUnit(ctx, session, unitId);
-    assertProgramScope(actor, unit.programId);
+    assertWholeProgram(actor, unit.programId);
     const changes = {};
     if (body.title !== undefined) changes.title = text(body.title, "teaching unit title");
     if (body.credits !== undefined) changes.credits = integer(body.credits, "Credits", 1, 30);
@@ -90,7 +90,7 @@ export async function updateTeachingUnit(ctx, actor, unitId, body) {
 export async function deleteTeachingUnit(ctx, actor, unitId) {
   return ctx.tx(async (session) => {
     const unit = await loadUnit(ctx, session, unitId);
-    assertProgramScope(actor, unit.programId);
+    assertWholeProgram(actor, unit.programId);
     requireThat(!unit.courses.length, 409, "Remove the courses of this teaching unit first.");
     requireThat(!(await ctx.repos.courses.count({ "teachingUnit.id": unit._id }, { session })), 409, "This teaching unit has course offerings; delete them first.");
     await ctx.repos.teachingUnits.deleteById(unit._id, { session });
@@ -104,7 +104,7 @@ export async function deleteTeachingUnit(ctx, actor, unitId) {
 export async function addCurriculumCourse(ctx, actor, unitId, body) {
   return ctx.tx(async (session) => {
     const unit = await loadUnit(ctx, session, unitId);
-    assertProgramScope(actor, unit.programId);
+    assertWholeProgram(actor, unit.programId);
     const code = courseCode(body.code);
     // Course codes are institution-wide (an offering id is code-year), so unique across programmes.
     const clash = await ctx.repos.teachingUnits.findOne({ "courses.code": code }, { session });
@@ -125,7 +125,7 @@ export async function addCurriculumCourse(ctx, actor, unitId, body) {
 export async function updateCurriculumCourse(ctx, actor, unitId, code, body) {
   return ctx.tx(async (session) => {
     const unit = await loadUnit(ctx, session, unitId);
-    assertProgramScope(actor, unit.programId);
+    assertWholeProgram(actor, unit.programId);
     const target = courseCode(code);
     const before = unit.courses.find((c) => c.code === target);
     requireThat(before, 404, `${target} is not a course of ${unit.code}.`);
@@ -157,7 +157,7 @@ export async function updateCurriculumCourse(ctx, actor, unitId, code, body) {
 export async function removeCurriculumCourse(ctx, actor, unitId, code) {
   return ctx.tx(async (session) => {
     const unit = await loadUnit(ctx, session, unitId);
-    assertProgramScope(actor, unit.programId);
+    assertWholeProgram(actor, unit.programId);
     const target = courseCode(code);
     const before = unit.courses.find((c) => c.code === target);
     requireThat(before, 404, `${target} is not a course of ${unit.code}.`);
@@ -174,7 +174,7 @@ export async function deleteCourse(ctx, actor, courseId) {
   return ctx.tx(async (session) => {
     const course = await ctx.repos.courses.findById(identifier(courseId, "course"), { session });
     requireThat(course, 404, "Course not found.");
-    assertProgramScope(actor, course.programId);
+    assertCourseScope(actor, course);
     const marks = await ctx.repos.marks.count({ courseId: course._id }, { session });
     requireThat(!marks, 409, `${course.code} already has ${marks} mark(s); a course with results cannot be deleted.`, "COURSE_HAS_MARKS");
     const enrolled = await ctx.repos.students.find({ courseIds: course._id }, { session, projection: { _id: 1 } });

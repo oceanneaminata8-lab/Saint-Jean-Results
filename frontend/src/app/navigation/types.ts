@@ -15,7 +15,7 @@ export type RootStackParamList = {
   CourseResults: { courseId: string };
   NormalSession: undefined;
   FinalResults: undefined;
-  ReportIssue: { markId?: string };
+  ReportIssue: { markId?: string; tab?: "NEW" | "MINE" };
   Notifications: undefined;
   ChangePassword: undefined;
   EnterMarks: { courseId: string; assessmentId?: string };

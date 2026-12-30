@@ -4,7 +4,6 @@
 import React, { useRef, useState } from "react";
 import {
   Image,
-  ImageBackground,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -18,25 +17,28 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
 import { GradientButton, glass, type IconName } from "../../../ui/auth/AuthKit";
+import { GlassIcon } from "../../../ui/GlassIcon";
 import { GlassButton } from "../../../ui/auth/AuthLayout";
 import { APP_NAME } from "../../../ui/theme";
+import { LanguageToggle } from "../../../ui/LanguageToggle";
+import { tr, useLang } from "../../../core/i18n/i18n";
 import { Annotation, Appear, Float, GlassChip, GlassStack, PhoneMock, Ribbon } from "../landing/LandingArt";
 import type { ScreenProps } from "../../../app/navigation/types";
 
 // The LP-ADDE programme followed by the 2024 and 2025 cohorts.
-const STATS: [string, string][] = [
-  ["6", "Semesters, S1 to S6"],
-  ["180", "ECTS credits"],
-  ["25", "Teaching units"],
-  ["56", "Courses"],
+const STATS = (): [string, string][] => [
+  ["6", tr("Semesters, S1 to S6", "Semestres, S1 à S6")],
+  ["180", tr("ECTS credits", "Crédits ECTS")],
+  ["25", tr("Teaching units", "Unités d'enseignement")],
+  ["56", tr("Courses", "Cours")],
 ];
 
-const FEATURES: { icon: IconName; title: string; text: string }[] = [
-  { icon: "document-text-outline", title: "Published marks", text: "CA, Medians and normal-session marks once they are official." },
-  { icon: "sparkles-outline", title: "Live averages", text: "Teaching-unit averages and credits earned, calculated for you." },
-  { icon: "bar-chart-outline", title: "Rank & attestations", text: "Your private class position and signed attestation of rank." },
-  { icon: "school-outline", title: "Your programme", text: "All six semesters with units, coefficients and hours." },
-  { icon: "shield-checkmark-outline", title: "Private & secure", text: "Only you see your results, and every change is audited." },
+const FEATURES = (): { icon: IconName; title: string; text: string }[] => [
+  { icon: "document-text-outline", title: tr("Published marks", "Notes publiées"), text: tr("CA, Medians and normal-session marks once they are official.", "Notes de CC, médianes et notes de session normale dès qu'elles sont officielles.") },
+  { icon: "sparkles-outline", title: tr("Live averages", "Moyennes en direct"), text: tr("Teaching-unit averages and credits earned, calculated for you.", "Moyennes des unités d'enseignement et crédits obtenus, calculés pour vous.") },
+  { icon: "bar-chart-outline", title: tr("Rank & attestations", "Rang et attestations"), text: tr("Your private class position and signed attestation of rank.", "Votre rang dans la promotion, strictement privé, et votre attestation de rang signée.") },
+  { icon: "school-outline", title: tr("Your programme", "Votre programme"), text: tr("All six semesters with units, coefficients and hours.", "Les six semestres avec les unités, les coefficients et les volumes horaires.") },
+  { icon: "shield-checkmark-outline", title: tr("Private & secure", "Privé et sécurisé"), text: tr("Only you see your results, and every change is audited.", "Vous seul voyez vos résultats, et chaque modification est consignée dans le journal d'audit.") },
 ];
 
 function SectionLabel({ index, label }: { index: string; label: string }) {
@@ -52,6 +54,8 @@ function SectionLabel({ index, label }: { index: string; label: string }) {
 }
 
 export function WelcomeScreen({ navigation }: ScreenProps<"Welcome">) {
+  useLang();
+  const features = FEATURES();
   const { width } = useWindowDimensions();
   const wide = width >= 900;
   const compact = width < 360;
@@ -70,7 +74,7 @@ export function WelcomeScreen({ navigation }: ScreenProps<"Welcome">) {
   const [slide, setSlide] = useState(0);
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => setSlide(Math.round(e.nativeEvent.contentOffset.x / (cardWidth + 14)));
   const go = (to: number) => {
-    const next = Math.max(0, Math.min(FEATURES.length - 1, to));
+    const next = Math.max(0, Math.min(features.length - 1, to));
     carousel.current?.scrollTo({ x: next * (cardWidth + 14), animated: true });
     setSlide(next);
   };
@@ -85,15 +89,16 @@ export function WelcomeScreen({ navigation }: ScreenProps<"Welcome">) {
               <View style={s.brand} accessibilityRole="header" accessibilityLabel={APP_NAME}>
                 <Image source={require("../../../../assets/saint-jean-logo.png")} resizeMode="contain" style={{ width: compact ? 84 : 98, height: compact ? 40 : 47 }} />
                 <View style={s.brandDivider} />
-                <Text style={s.brandLabel}>RESULTS</Text>
+                <Text style={s.brandLabel}>{tr("RESULTS", "RÉSULTATS")}</Text>
               </View>
               <View style={{ flexDirection: "row", gap: 10, alignItems: "center" }}>
+                <LanguageToggle />
                 <Pressable accessibilityRole="button" onPress={signIn} style={({ pressed }) => [s.pill, pressed && s.pillPressed]}>
-                  <Text style={s.pillText}>Sign in</Text>
+                  <Text style={s.pillText}>{tr("Sign in", "Se connecter")}</Text>
                 </Pressable>
                 {wide && (
                   <Pressable accessibilityRole="button" onPress={register} style={({ pressed }) => [s.pillBlue, pressed && s.pillPressed]}>
-                    <Text style={[s.pillText, { color: "white" }]}>Get started</Text>
+                    <Text style={[s.pillText, { color: "white" }]}>{tr("Get started", "Commencer")}</Text>
                     <Ionicons name="arrow-forward" size={16} color="white" />
                   </Pressable>
                 )}
@@ -104,39 +109,42 @@ export function WelcomeScreen({ navigation }: ScreenProps<"Welcome">) {
             <View style={[s.hero, wide && { flexDirection: "row", alignItems: "center" }]}>
               <Ribbon style={{ width: width * 1.2, height: 160, top: wide ? 40 : 250, left: -width * 0.4 }} />
               <Appear style={[{ gap: 18 }, wide && { flex: 1.05 }]}>
-                <Text style={s.eyebrow}>BUILT FOR SAINT JEAN STUDENTS</Text>
+                <View style={{ gap: 4 }}>
+                  <Text style={s.eyebrow}>{tr("BUILT FOR SAINT JEAN INGENIEUR STUDENTS", "CONÇU POUR LES ÉTUDIANTS DE SAINT JEAN INGÉNIEUR")}</Text>
+                  <Text style={s.eyebrowBy}>{tr("BY SJI STUDENTS", "PAR DES ÉTUDIANTS DE SJI")}</Text>
+                </View>
                 <Text style={[s.h1, { fontSize: h1, lineHeight: h1 * 1.06 }]}>
-                  Every result,{"\n"}every semester,{"\n"}
-                  <Text style={{ color: glass.blue }}>one trusted place</Text>
+                  {tr("Every result,", "Chaque résultat,")}{"\n"}{tr("every semester,", "chaque semestre,")}{"\n"}
+                  <Text style={{ color: glass.blue }}>{tr("one trusted place", "un seul endroit fiable")}</Text>
                 </Text>
                 <Text style={[s.lead, wide && { fontSize: 18, lineHeight: 28 }]}>
-                  Follow your marks, averages, credits and rank in the official results app of Saint Jean Ingénieur.
+                  {tr("Follow your marks, averages, credits and rank in the official results app of Saint Jean Ingénieur.", "Suivez vos notes, moyennes, crédits et votre rang dans l'application officielle des résultats de Saint Jean Ingénieur.")}
                 </Text>
                 <View style={[s.ctaRow, !wide && { flexDirection: "column", alignItems: "stretch" }]}>
                   <View style={wide ? { width: 250 } : { alignSelf: "stretch" }}>
-                    <GradientButton label="Get started" onPress={register} />
+                    <GradientButton label={tr("Get started", "Commencer")} onPress={register} />
                   </View>
                   <View style={wide ? { width: 180 } : { alignSelf: "stretch" }}>
-                    <GlassButton label="Sign in" icon="log-in-outline" onPress={signIn} />
+                    <GlassButton label={tr("Sign in", "Se connecter")} icon="log-in-outline" onPress={signIn} />
                   </View>
                 </View>
                 <View style={s.trust}>
                   <View style={{ flexDirection: "row" }}>
                     {(["school", "ribbon", "shield-checkmark"] as IconName[]).map((name, i) => (
-                      <View key={name} style={[s.trustDot, { marginLeft: i ? -10 : 0, backgroundColor: ["#2563FF", "#5B5BD6", "#1D7A46"][i] }]}>
-                        <Ionicons name={name} size={15} color="white" />
+                      <View key={name} style={{ marginLeft: i ? -8 : 0 }}>
+                        <GlassIcon name={name} size={44} tone={(["blue", "violet", "green"] as const)[i]} solid />
                       </View>
                     ))}
                   </View>
-                  <Text style={s.trustText}>Official programme records · secure student access</Text>
+                  <Text style={s.trustText}>{tr("Official programme records · secure student access", "Dossiers officiels du programme · accès étudiant sécurisé")}</Text>
                 </View>
               </Appear>
 
               <Appear delay={200} style={[s.artWrap, wide && { flex: 1 }]}>
                 <GlassStack size={wide ? 380 : Math.min(320, content)} />
-                <Annotation text="Your marks, live" style={{ position: "absolute", left: wide ? 0 : 4, top: wide ? 40 : 6 }} />
+                <Annotation text={tr("Your marks, live", "Vos notes, en direct")} style={{ position: "absolute", left: wide ? 0 : 4, top: wide ? 40 : 6 }} />
                 <Float distance={6} duration={3000} delay={400} style={{ position: "absolute", right: wide ? 10 : 0, bottom: wide ? 30 : 6 }}>
-                  <GlassChip icon="trophy-outline" title="Your results" text="Marks · averages · rank" color="#5B5BD6" />
+                  <GlassChip icon="trophy-outline" title={tr("Your results", "Vos résultats")} text={tr("Marks · averages · rank", "Notes · moyennes · rang")} color="#5B5BD6" />
                 </Float>
               </Appear>
             </View>
@@ -144,9 +152,9 @@ export function WelcomeScreen({ navigation }: ScreenProps<"Welcome">) {
             {/* ── Programme at a glance ───────────────────────────── */}
             <Appear delay={320}>
               <View style={s.statsCard}>
-                <Text style={s.statsTitle}>LP-ADDE · Professional Bachelor's Degree</Text>
+                <Text style={s.statsTitle}>{tr("LP-ADDE · Professional Bachelor's Degree", "LP-ADDE · Licence professionnelle")}</Text>
                 <View style={s.statsGrid}>
-                  {STATS.map(([value, label]) => (
+                  {STATS().map(([value, label]) => (
                     <View key={label} style={[s.stat, { width: wide ? "23%" : "47%" }]}>
                       <Text style={s.statValue}>{value}</Text>
                       <Text style={s.statLabel}>{label}</Text>
@@ -159,11 +167,11 @@ export function WelcomeScreen({ navigation }: ScreenProps<"Welcome">) {
             {/* ── 01 Approach + feature carousel ──────────────────── */}
             <View style={[s.section, wide && { flexDirection: "row", gap: 28, alignItems: "stretch" }]}>
               <LinearGradient colors={["rgba(255,255,255,0.75)", "rgba(150,185,255,0.55)", "rgba(60,115,255,0.75)"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[s.approach, wide && { width: 330 }]}>
-                <SectionLabel index="01" label="OUR APPROACH" />
-                <Text style={[s.h2, { fontSize: h2 * 0.85, lineHeight: h2 * 0.98 }]}>A smarter way to follow your studies</Text>
-                <Text style={s.body}>Everything you need to turn effort into official, verified results.</Text>
+                <SectionLabel index="01" label={tr("OUR APPROACH", "NOTRE APPROCHE")} />
+                <Text style={[s.h2, { fontSize: h2 * 0.85, lineHeight: h2 * 0.98 }]}>{tr("A smarter way to follow your studies", "Une façon plus intelligente de suivre vos études")}</Text>
+                <Text style={s.body}>{tr("Everything you need to turn effort into official, verified results.", "Tout ce qu'il faut pour transformer vos efforts en résultats officiels et vérifiés.")}</Text>
                 <Pressable onPress={signIn} accessibilityRole="link" style={({ pressed }) => [s.linkTouch, pressed && s.linkPressed]}>
-                  <Text style={s.link}>Explore my results</Text>
+                  <Text style={s.link}>{tr("Explore my results", "Consulter mes résultats")}</Text>
                   <Ionicons name="arrow-forward" size={16} color={glass.link} />
                 </Pressable>
               </LinearGradient>
@@ -179,15 +187,13 @@ export function WelcomeScreen({ navigation }: ScreenProps<"Welcome">) {
                   scrollEventThrottle={32}
                   contentContainerStyle={{ gap: 14, paddingVertical: 10, paddingRight: 20 }}
                 >
-                  {FEATURES.map((f) => (
+                  {features.map((f) => (
                     <View key={f.title} style={[s.feature, { width: cardWidth }]}>
-                      <View style={s.featureIcon}>
-                        <Ionicons name={f.icon} size={22} color={glass.blue} />
-                      </View>
+                      <GlassIcon name={f.icon} size={52} solid />
                       <Text style={s.featureTitle}>{f.title}</Text>
                       <Text style={s.featureText}>{f.text}</Text>
                       <Pressable onPress={signIn} accessibilityRole="link" style={({ pressed }) => [s.linkTouch, { marginTop: "auto" }, pressed && s.linkPressed]}>
-                        <Text style={s.featureLink}>Sign in to view</Text>
+                        <Text style={s.featureLink}>{tr("Sign in to view", "Se connecter pour consulter")}</Text>
                         <Ionicons name="arrow-forward" size={14} color={glass.link} />
                       </Pressable>
                     </View>
@@ -195,15 +201,15 @@ export function WelcomeScreen({ navigation }: ScreenProps<"Welcome">) {
                 </ScrollView>
                 <View style={s.carouselBar}>
                   <View style={{ flexDirection: "row", gap: 6 }}>
-                    {FEATURES.map((f, i) => (
+                    {features.map((f, i) => (
                       <View key={f.title} style={[s.dot, i === slide && s.dotOn]} />
                     ))}
                   </View>
                   <View style={{ flexDirection: "row", gap: 8 }}>
-                    <Pressable accessibilityRole="button" accessibilityLabel="Previous feature" onPress={() => go(slide - 1)} style={({ pressed }) => [s.arrow, pressed && s.arrowPressed]}>
+                    <Pressable accessibilityRole="button" accessibilityLabel={tr("Previous feature", "Fonctionnalité précédente")} onPress={() => go(slide - 1)} style={({ pressed }) => [s.arrow, pressed && s.arrowPressed]}>
                       <Ionicons name="chevron-back" size={18} color={glass.ink} />
                     </Pressable>
-                    <Pressable accessibilityRole="button" accessibilityLabel="Next feature" onPress={() => go(slide + 1)} style={({ pressed }) => [s.arrow, pressed && s.arrowPressed]}>
+                    <Pressable accessibilityRole="button" accessibilityLabel={tr("Next feature", "Fonctionnalité suivante")} onPress={() => go(slide + 1)} style={({ pressed }) => [s.arrow, pressed && s.arrowPressed]}>
                       <Ionicons name="chevron-forward" size={18} color={glass.ink} />
                     </Pressable>
                   </View>
@@ -214,19 +220,19 @@ export function WelcomeScreen({ navigation }: ScreenProps<"Welcome">) {
             {/* ── 02 Mobile app ───────────────────────────────────── */}
             <View style={[s.section, wide && { flexDirection: "row", alignItems: "center", gap: 40 }]}>
               <View style={[{ gap: 16 }, wide && { flex: 1 }]}>
-                <SectionLabel index="02" label="MOBILE APP" />
+                <SectionLabel index="02" label={tr("MOBILE APP", "APPLICATION MOBILE")} />
                 <Text style={[s.h2, { fontSize: h2, lineHeight: h2 * 1.12 }]}>
-                  Your semester{"\n"}
-                  <Text style={{ color: glass.blue }}>in your hands</Text>
+                  {tr("Your semester", "Votre semestre")}{"\n"}
+                  <Text style={{ color: glass.blue }}>{tr("in your hands", "entre vos mains")}</Text>
                 </Text>
                 <Text style={s.body}>
-                  Made for Android first. Get notified when a mark is published, download your result statement and your signed attestation, wherever you are.
+                  {tr("Made for Android first. Get notified when a mark is published, download your result statement and your signed attestation, wherever you are.", "Conçue d'abord pour Android. Soyez averti dès la publication d'une note, téléchargez votre relevé de notes et votre attestation signée, où que vous soyez.")}
                 </Text>
                 <View style={{ gap: 10 }}>
                   {[
-                    ["notifications-outline", "Notified the moment a result is published"],
-                    ["download-outline", "Result statements and attestations as PDF"],
-                    ["lock-closed-outline", "Secured by your institutional account"],
+                    ["notifications-outline", tr("Notified the moment a result is published", "Notification dès la publication d'un résultat")],
+                    ["download-outline", tr("Result statements and attestations as PDF", "Relevés de notes et attestations en PDF")],
+                    ["lock-closed-outline", tr("Secured by your institutional account", "Sécurisé par votre compte institutionnel")],
                   ].map(([icon, text]) => (
                     <View key={text} style={s.check}>
                       <View style={s.checkIcon}>
@@ -243,50 +249,51 @@ export function WelcomeScreen({ navigation }: ScreenProps<"Welcome">) {
                   <PhoneMock width={wide ? 250 : 220} />
                 </Float>
                 <Float distance={7} duration={3000} delay={500} style={{ position: "absolute", left: wide ? 10 : -6, top: wide ? 70 : 6 }}>
-                  <GlassChip icon="checkmark" title="Published results" text="Available when released" />
+                  <GlassChip icon="checkmark" title={tr("Published results", "Résultats publiés")} text={tr("Available when released", "Disponibles dès leur publication")} />
                 </Float>
                 <Float distance={6} duration={3400} delay={900} style={{ position: "absolute", right: wide ? 10 : -6, top: wide ? 190 : 112 }}>
-                  <GlassChip icon="ribbon-outline" title="Attestations" text="Official, downloadable PDFs" color="#5B5BD6" />
+                  <GlassChip icon="ribbon-outline" title={tr("Attestations", "Attestations")} text={tr("Official, downloadable PDFs", "PDF officiels téléchargeables")} color="#5B5BD6" />
                 </Float>
                 <Float distance={5} duration={4000} delay={300} style={{ position: "absolute", left: wide ? 40 : -6, bottom: wide ? 40 : 2 }}>
-                  <GlassChip icon="trending-up" title="Semester average" text="Calculated from published results" color="#1D7A46" />
+                  <GlassChip icon="trending-up" title={tr("Semester average", "Moyenne du semestre")} text={tr("Calculated from published results", "Calculée à partir des résultats publiés")} color="#1D7A46" />
                 </Float>
               </View>
             </View>
 
             {/* ── 03 Call to action ───────────────────────────────── */}
             <View style={s.section}>
-              <ImageBackground source={require("../../../../assets/study-office-background.png")} resizeMode="cover" style={s.ctaImage} imageStyle={{ borderRadius: 30 }}>
+              <View style={s.ctaImage}>
+                <Image source={require("../../../../assets/study-office-background.png")} resizeMode="cover" style={[StyleSheet.absoluteFill, { borderRadius: 30 }]} />
                 <LinearGradient colors={["rgba(244,247,254,0.96)", "rgba(234,240,253,0.82)", "rgba(37,99,255,0.25)"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[StyleSheet.absoluteFill, { borderRadius: 30 }]} />
                 <View style={{ gap: 16, padding: wide ? 40 : 22 }}>
-                  <SectionLabel index="03" label="READY TO START?" />
+                  <SectionLabel index="03" label={tr("READY TO START?", "PRÊT À COMMENCER ?")} />
                   <Text style={[s.h2, { fontSize: h2, lineHeight: h2 * 1.12 }]}>
-                    Turn your effort{"\n"}into <Text style={{ color: glass.blue }}>what's next</Text>
+                    {tr("Turn your effort", "Donnez à vos efforts")}{"\n"}{tr("into ", "")}<Text style={{ color: glass.blue }}>{tr("what's next", "une suite à leur mesure")}</Text>
                   </Text>
-                  <Text style={s.body}>Create your account with your matricule and your institutional email. It takes a minute.</Text>
+                  <Text style={s.body}>{tr("Create your account with your matricule and your institutional email. It takes a minute.", "Créez votre compte avec votre matricule et votre adresse e-mail institutionnelle. Cela ne prend qu'une minute.")}</Text>
                   <View style={[s.ctaRow, !wide && { flexDirection: "column", alignItems: "stretch" }]}>
                     <View style={wide ? { width: 310 } : { alignSelf: "stretch" }}>
-                      <GradientButton label="Create my account" icon="person-add-outline" onPress={register} />
+                      <GradientButton label={tr("Create my account", "Créer mon compte")} icon="person-add-outline" onPress={register} />
                     </View>
                     <View style={wide ? { width: 190 } : { alignSelf: "stretch" }}>
-                      <GlassButton label="I have an account" icon="log-in-outline" onPress={signIn} />
+                      <GlassButton label={tr("I have an account", "J'ai déjà un compte")} icon="log-in-outline" onPress={signIn} />
                     </View>
                   </View>
                   <View style={s.brandCard}>
                     <Image source={require("../../../../assets/saint-jean-logo.png")} resizeMode="contain" style={{ width: 92, height: 44 }} />
-                    <Text style={s.brandText}>Results.{"\n"}Programme.{"\n"}Rank.</Text>
-                    <Pressable accessibilityRole="button" accessibilityLabel="Sign in" onPress={signIn} style={({ pressed }) => [s.brandArrow, pressed && s.arrowPressed]}>
+                    <Text style={s.brandText}>{tr("Results.", "Résultats.")}{"\n"}{tr("Programme.", "Programme.")}{"\n"}{tr("Rank.", "Rang.")}</Text>
+                    <Pressable accessibilityRole="button" accessibilityLabel={tr("Sign in", "Se connecter")} onPress={signIn} style={({ pressed }) => [s.brandArrow, pressed && s.arrowPressed]}>
                       <Ionicons name="arrow-forward" size={20} color={glass.ink} />
                     </Pressable>
                   </View>
                 </View>
-              </ImageBackground>
+              </View>
             </View>
 
             {/* ── Footer ──────────────────────────────────────────── */}
             <View style={s.footer}>
               <Text style={s.footerText}>© {new Date().getFullYear()} {APP_NAME} · Institut Universitaire Saint Jean</Text>
-              <Text style={s.footerText}>Official records · Private by design</Text>
+              <Text style={s.footerText}>{tr("Official records · Private by design", "Dossiers officiels · Confidentialité dès la conception")}</Text>
             </View>
           </View>
         </ScrollView>
@@ -312,7 +319,8 @@ const s = StyleSheet.create({
   pillPressed: { transform: [{ scale: 0.96 }], borderColor: "rgba(30,91,255,0.4)", boxShadow: "0 0 0 4px rgba(30,91,255,0.12), 0 10px 24px rgba(30,91,255,0.24)" },
   pillText: { fontSize: 14, fontWeight: "700", color: glass.ink },
   hero: { gap: 26, paddingTop: 14 },
-  eyebrow: { fontSize: 11, fontWeight: "700", letterSpacing: 2.5, color: glass.text },
+  eyebrow: { fontSize: 11, fontWeight: "700", letterSpacing: 2, color: glass.text },
+  eyebrowBy: { fontSize: 16, fontWeight: "900", letterSpacing: 3, color: glass.blue },
   h1: { fontWeight: "800", color: glass.ink, letterSpacing: -1.2 },
   lead: { fontSize: 16, lineHeight: 25, color: glass.text, maxWidth: 520 },
   ctaRow: { flexDirection: "row", gap: 12, alignItems: "center", flexWrap: "wrap" },

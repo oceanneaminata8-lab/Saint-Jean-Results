@@ -8,6 +8,8 @@ import { assertIntake, cohortLabel, curriculumSemesterOf, isStudyLevel, levelInY
 import { parseYearLabel } from "../../domain/academic/academicYear.mjs";
 import { toApi } from "../../container.mjs";
 import { audit } from "../shared.mjs";
+import { assertBatchScope, assertProgramScope, managedBatches } from "../academic/programScope.mjs";
+import { sectionLang } from "../../shared/i18n.mjs";
 
 export async function listStudents(ctx, user, query = {}) {
   const { students, courses, users } = ctx.repos;
@@ -15,15 +17,10 @@ export async function listStudents(ctx, user, query = {}) {
   if (query.batchId) filter.batchId = identifier(query.batchId, "batch");
   if (query.courseId) filter.courseIds = identifier(query.courseId, "course");
   if (query.programId) filter.programId = identifier(query.programId, "programme");
-  if (user.role === ROLES.ADMIN && Array.isArray(user.managedProgramIds) && !user.managedProgramIds.includes("*")) {
-    const allowed = user.managedProgramIds;
-    if (filter.programId) requireThat(allowed.includes(filter.programId), 403, "This programme is outside your administrator scope.");
-    else filter.programId = { $in: allowed };
-    if (filter.batchId) {
-      const batch = await ctx.repos.batches.findById(filter.batchId);
-      requireThat(batch && allowed.includes(batch.programId), 403, "This batch is outside your administrator scope.");
-    }
-  }
+  if (filter.programId) assertProgramScope(user, filter.programId);
+  const scope = await managedBatches(ctx, user);
+  if (scope && filter.batchId) requireThat(scope.includes(filter.batchId), 403, "This batch is outside your administrator scope.");
+  else if (scope) filter.batchId = { $in: scope };
   if (user.role === ROLES.TEACHER) {
     const assigned = await courses.idsAssignedTo(user._id);
     if (filter.courseIds) {
@@ -33,7 +30,8 @@ export async function listStudents(ctx, user, query = {}) {
   // Least privilege (NFR4): teachers receive only what mark entry needs.
   const projection = user.role === ROLES.TEACHER ? { matricule: 1, name: 1, courseIds: 1, enrolmentStatus: 1, batchId: 1 } : undefined;
   const rows = await students.find(filter, { projection, sort: { matricule: 1 } });
-  if (user.role !== ROLES.ADMIN) return rows.map(toApi);
+  // Discipline is the administration's business only.
+  if (user.role !== ROLES.ADMIN) return rows.map(({ penalties, ...s }) => toApi(s));
   const accounts = await users.find({ studentId: { $in: rows.map((s) => s._id) } }, { projection: { studentId: 1, status: 1, profilePicture: 1 } });
   return rows.map((s) => {
     const account = accounts.find((a) => a.studentId === s._id);
@@ -71,15 +69,23 @@ export async function ownRecord(ctx, user) {
   return student;
 }
 
+// The courses a student follows or followed (for reports): code, title and curriculum semester.
+export async function myCourses(ctx, user) {
+  const student = await ownRecord(ctx, user);
+  const courses = await ctx.repos.courses.findByIds(student.courseIds ?? [], { projection: { code: 1, title: 1, curriculumSemester: 1 } });
+  return courses
+    .map((c) => ({ id: c._id, code: c.code, title: c.title, curriculumSemester: c.curriculumSemester }))
+    .sort((a, b) => (a.curriculumSemester ?? 0) - (b.curriculumSemester ?? 0) || a.code.localeCompare(b.code));
+}
+
 // Results Officer: academic status only (Table 5). Administrator: full record.
 export async function updateStudent(ctx, actor, studentId, body) {
   return ctx.tx(async (session) => {
     const { students, batches, courses, users, finalResults } = ctx.repos;
     const student = await students.findById(identifier(studentId, "student"), { session });
     requireThat(student, 404, "Student not found.");
-    if (actor.role === ROLES.ADMIN && Array.isArray(actor.managedProgramIds) && !actor.managedProgramIds.includes("*"))
-      requireThat(actor.managedProgramIds.includes(student.programId), 403, "This student is outside your administrator scope.");
-    if (actor.role !== ROLES.ADMIN && ["name", "courseIds", "batchId", "matricule", "email"].some((f) => body[f] !== undefined))
+    await assertBatchScope(ctx, actor, student.batchId, session, "This student is outside your administrator scope.");
+    if (actor.role !== ROLES.ADMIN && ["name", "courseIds", "batchId", "matricule", "email", "section", "penalty"].some((f) => body[f] !== undefined))
       throw forbidden("Results Officers can update the academic status only.");
     let changes = {};
     if (body.name !== undefined) changes.name = text(body.name, "name");
@@ -105,6 +111,8 @@ export async function updateStudent(ctx, actor, studentId, body) {
         changes.email = address;
       }
     }
+    // Language stream of the student (chosen at registration, corrected here by the administrator).
+    if (body.section !== undefined) changes.section = oneOf(body.section, ["ANGLOPHONE", "FRANCOPHONE"], "language stream");
     if (body.enrolmentStatus !== undefined)
       changes = { ...changes, ...enrolmentChanges(student, oneOf(body.enrolmentStatus, ENROLMENT_STATUSES, "enrolment status")) };
     if (body.statusPublished !== undefined)
@@ -112,8 +120,7 @@ export async function updateStudent(ctx, actor, studentId, body) {
     if (body.batchId !== undefined) {
       const batch = await batches.findById(identifier(body.batchId, "batch"), { session });
       requireThat(batch, 422, "Select a valid batch.");
-      if (actor.role === ROLES.ADMIN && Array.isArray(actor.managedProgramIds) && !actor.managedProgramIds.includes("*"))
-        requireThat(actor.managedProgramIds.includes(batch.programId), 403, "This batch is outside your administrator scope.");
+      await assertBatchScope(ctx, actor, batch._id, session);
       // A cohort belongs to one programme: the student moves to that programme.
       changes.batchId = batch._id;
       changes.programId = batch.programId;
@@ -138,6 +145,16 @@ export async function updateStudent(ctx, actor, studentId, body) {
         }
       }
     }
+    // Discipline penalty of one semester, printed on the transcript; 0 points removes it.
+    // shortcut: it does not change the average or the MGP, the institution must confirm whether it should.
+    if (body.penalty !== undefined) {
+      const semesterId = identifier(body.penalty?.semesterId, "semester");
+      requireThat(await ctx.repos.semesters.findById(semesterId, { session }), 404, "Semester not found.");
+      const points = body.penalty.points;
+      requireThat(typeof points === "number" && points >= 0 && points <= 20, 422, "Penalty points must be between 0 and 20.");
+      const others = (student.penalties ?? []).filter((p) => p.semesterId !== semesterId);
+      changes.penalties = points ? [...others, { semesterId, points: Math.round(points * 10) / 10, reason: text(body.penalty.reason, "penalty reason", 500) }] : others;
+    }
     if (body.courseIds !== undefined) {
       requireThat(Array.isArray(body.courseIds) && body.courseIds.length <= 150, 422, "Select valid enrolment courses.");
       const ids = [...new Set(body.courseIds.map((c) => identifier(c, "course")))];
@@ -150,6 +167,8 @@ export async function updateStudent(ctx, actor, studentId, body) {
       (changes.batchId && changes.batchId !== student.batchId);
     await students.updateById(student._id, changes, { session });
     if (changes.name) await users.updateOne({ studentId: student._id }, { $set: { name: changes.name } }, { session });
+    // The account language follows the student's section.
+    if (changes.section) await users.updateOne({ studentId: student._id }, { $set: { language: sectionLang(changes.section) } }, { session });
     // A changed enrolment changes the ranking population (FR13) — for the current
     // academic year only: published results of past years are never rewritten.
     if (enrolmentChanged) {
@@ -164,6 +183,16 @@ export async function updateStudent(ctx, actor, studentId, body) {
 }
 
 // Official CSV import; one failed record rolls back the whole import.
+// Default enrolment: every course of each level the cohort has studied, from the admission year to now,
+// so a level 3 student keeps the level 1 and level 2 courses (and their results).
+export async function cohortHistoryCourses(ctx, session, programId, intakeLabel, currentLabel) {
+  const years = (await ctx.repos.years.find({}, { session })).filter((y) => y.label >= intakeLabel && y.label <= currentLabel);
+  const ids = [];
+  for (const y of years)
+    ids.push(...(await ctx.repos.courses.distinct("_id", { programId, academicYearId: y._id, level: levelInYear(intakeLabel, y.label) }, { session })));
+  return ids;
+}
+
 export async function importStudents(ctx, actor, body) {
   requireThat(Array.isArray(body.records) && body.records.length > 0 && body.records.length <= 500, 422, "Import 1–500 student records.");
   return ctx.tx(async (session) => {
@@ -182,8 +211,7 @@ export async function importStudents(ctx, actor, body) {
       const name = row.name ? text(row.name, "student name") : text([firstName, lastName].filter(Boolean).join(" "), "student name");
       const existing = await students.findByMatricule(matricule, { session });
       if (existing) {
-        if (actor.role === ROLES.ADMIN && Array.isArray(actor.managedProgramIds) && !actor.managedProgramIds.includes("*"))
-          requireThat(actor.managedProgramIds.includes(existing.programId), 403, "This student is outside your administrator scope.");
+        await assertBatchScope(ctx, actor, existing.batchId, session, "This student is outside your administrator scope.");
         requireThat(body.update === true, 409, `Duplicate institutional record: ${matricule}`);
         await students.updateById(existing._id, { name, firstName, lastName }, { session });
         // The signed-in account shows the same name as the institutional record.
@@ -225,6 +253,7 @@ export async function importStudents(ctx, actor, body) {
       if (!batch) batch = await batches.findCohort(program._id, intake._id, { session });
       if (!batch)
         batch = await batches.insert({ _id: ctx.id(), label: cohortLabel(program, intake.label), programId: program._id, yearId: intake._id }, { session });
+      await assertBatchScope(ctx, actor, batch._id, session);
       const level = levelInYear(intake.label, currentYear.label);
       requireThat(isStudyLevel(program, level), 422, `${matricule}: admission ${intake.label} is not studying in ${currentYear.label}.`);
       let courseIds;
@@ -233,11 +262,11 @@ export async function importStudents(ctx, actor, body) {
         const found = await courses.findByCodes(codes, current._id, { session });
         requireThat(found.length === new Set(codes).size, 422, `Unknown enrolment course for ${matricule}.`);
         courseIds = found.map((c) => c._id);
-      } else
-        // Default enrolment: every course of the student's level this year (both semesters).
-        courseIds = await courses.distinct("_id", { programId: program._id, academicYearId: currentYear._id, level }, { session });
+      } else courseIds = await cohortHistoryCourses(ctx, session, program._id, intake.label, currentYear.label);
+      // The matricule ties the student to the admission year: they joined the cohort then, not on import day,
+      // so the courses of their earlier levels stay theirs and later-opened past offerings enrol them too.
       await students.insert(
-        newStudentRecord({ id: ctx.id(), matricule, name, firstName, lastName, programId: program._id, batchId: batch._id, level, courseIds, joinedYearId: currentYear._id }),
+        newStudentRecord({ id: ctx.id(), matricule, name, firstName, lastName, programId: program._id, batchId: batch._id, level, courseIds, joinedYearId: intake._id }),
         { session },
       );
       touchedBatches.add(batch._id);
@@ -276,7 +305,8 @@ export async function myResults(ctx, user, query = {}) {
   if (query.courseId) markFilter.courseId = identifier(query.courseId, "course");
   const { marks, courses, assessments, finalResults } = ctx.repos;
   const [rows, ownCourses] = await Promise.all([marks.findPublishedOf(student._id, markFilter), courses.findByIds(student.courseIds)]);
-  const ownAssessments = await assessments.findForCourses(ownCourses.map((c) => c._id));
+  const courseIds = ownCourses.map((c) => c._id);
+  const ownAssessments = (await Promise.all([assessments.findForCourses(courseIds), assessments.findResits(courseIds)])).flat();
   const finalFilter = {};
   if (period.semesterId) finalFilter.semesterId = period.semesterId;
   if (period.academicYearId) finalFilter.yearId = period.academicYearId;
@@ -299,6 +329,7 @@ export async function myResults(ctx, user, query = {}) {
         academicYearId: m.academicYearId,
         semesterId: m.semesterId,
         score: m.score,
+        absent: m.absent ?? false,
         maxScore: course?.maxScore ?? 20,
         status: m.status,
         version: m.version,
@@ -306,6 +337,7 @@ export async function myResults(ctx, user, query = {}) {
       };
     }),
     finals: finals.map(publicFinal),
+    penalties: (student.penalties ?? []).filter((p) => !period.semesterId || p.semesterId === period.semesterId).map(({ semesterId, points }) => ({ semesterId, points })),
   };
 }
 
@@ -329,10 +361,15 @@ export async function myStatus(ctx, user) {
     matricule: student.matricule,
     name: student.name,
     email: student.email,
+    sex: student.sex ?? null,
+    birthDate: student.birthDate ?? null,
+    birthPlace: student.birthPlace ?? null,
     programId: program?._id ?? null,
     programCode: program?.code,
     program: program?.name,
     degree: program?.degree,
+    // The section the student chose at registration; otherwise the programme's language class.
+    language: student.section ?? program?.language ?? "UNASSIGNED",
     level,
     intake: intake?.label ?? null,
     batch: batch?.label,
@@ -341,6 +378,54 @@ export async function myStatus(ctx, user) {
     statusPublication: student.statusPublication,
     enrolmentStatus: visibleEnrolmentStatus(student),
   };
+}
+
+// Everything the transcript of one semester prints.
+export async function statementData(ctx, user, semesterValue) {
+  const semester = await ctx.repos.semesters.findById(identifier(semesterValue, "semester"));
+  requireThat(semester, 404, "Semester not found.");
+  const [year, results, status] = await Promise.all([
+    ctx.repos.years.findById(semester.yearId),
+    myResults(ctx, user, { semester: semester._id }),
+    myStatus(ctx, user),
+  ]);
+  requireThat(results.marks.length > 0, 422, "No published results for this semester.");
+  // Level and semester as printed on the relevé: those of the semester's year, not the current one.
+  const level = status.intake && year ? levelInYear(status.intake, year.label) : status.level;
+  return { status, period: { year: year?.label, level, semester: curriculumSemesterOf(level, semester.number) }, results };
+}
+
+// ---- Administrator: transcripts of the students in their scope.
+
+async function managedStudent(ctx, actor, studentId) {
+  const student = await ctx.repos.students.findById(identifier(studentId, "student"));
+  requireThat(student, 404, "Student not found.");
+  await assertBatchScope(ctx, actor, student.batchId, undefined, "This student is outside your administrator scope.");
+  return student;
+}
+
+// The semesters whose final results are published, oldest first.
+export async function listTranscripts(ctx, actor, studentId) {
+  const student = await managedStudent(ctx, actor, studentId);
+  const finals = await ctx.repos.finalResults.findPublishedOf(student._id);
+  const [semesters, years] = await Promise.all([ctx.repos.semesters.findByIds(finals.map((f) => f.semesterId)), ctx.repos.years.find()]);
+  return finals
+    .map((f) => ({
+      semesterId: f.semesterId,
+      semesterNumber: semesters.find((s) => s._id === f.semesterId)?.number,
+      yearLabel: years.find((y) => y._id === f.yearId)?.label,
+      finalAverage: f.finalAverage,
+      creditsEarned: f.creditsEarned,
+      creditsTotal: f.creditsTotal,
+    }))
+    .sort((a, b) => `${a.yearLabel}${a.semesterNumber}`.localeCompare(`${b.yearLabel}${b.semesterNumber}`));
+}
+
+export async function transcriptData(ctx, actor, studentId, semesterId) {
+  const student = await managedStudent(ctx, actor, studentId);
+  const data = await statementData(ctx, { studentId: student._id }, semesterId);
+  requireThat(data.results.finals.length > 0, 422, "The final results of this semester are not published.");
+  return data;
 }
 
 // FR13: DISPLAY position ONLY IF ranking.status = 'PUBLISHED'.

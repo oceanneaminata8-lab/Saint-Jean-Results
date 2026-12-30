@@ -1,5 +1,6 @@
 // Programme, cohort and teaching-unit helpers (mirror of backend domain/academic/curriculum.mjs).
 import type { Academic, Batch, Hours, TeachingUnitRef } from "./types";
+import { tr } from "../core/i18n/lang.ts";
 
 export const yearStart = (label: string) => Number(String(label).slice(0, 4));
 
@@ -77,7 +78,7 @@ export function cohortsInYear(data: Academic | null, yearId: string | undefined)
 export function groupByTeachingUnit<T extends { teachingUnit?: TeachingUnitRef; curriculumSemester?: number; code?: string }>(items: T[]) {
   const groups = new Map<string, { unit: TeachingUnitRef; curriculumSemester: number; items: T[] }>();
   for (const item of items) {
-    const unit = item.teachingUnit ?? { id: "-", code: "-", title: "Other courses", credits: 0 };
+    const unit = item.teachingUnit ?? { id: "-", code: "-", title: tr("Other courses", "Autres cours"), credits: 0 };
     const group = groups.get(unit.id) ?? { unit, curriculumSemester: item.curriculumSemester ?? 0, items: [] };
     group.items.push(item);
     groups.set(unit.id, group);
@@ -89,7 +90,7 @@ export function groupByTeachingUnit<T extends { teachingUnit?: TeachingUnitRef; 
 
 // "CM 15 · TD 15 · TP 30 · TI 60 · 120 h"
 export function formatHours(hours: Hours | null | undefined) {
-  if (!hours) return "No hours in the grid";
+  if (!hours) return tr("No hours in the grid", "Aucun volume horaire dans la grille");
   const parts = (["cm", "td", "tp", "ti"] as const).filter((k) => hours[k] != null).map((k) => `${k.toUpperCase()} ${hours[k]}`);
-  return [...parts, hours.total != null ? `${hours.total} h` : null].filter(Boolean).join(" · ") || "No hours in the grid";
+  return [...parts, hours.total != null ? `${hours.total} h` : null].filter(Boolean).join(" · ") || tr("No hours in the grid", "Aucun volume horaire dans la grille");
 }

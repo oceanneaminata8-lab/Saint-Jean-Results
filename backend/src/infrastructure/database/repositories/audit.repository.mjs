@@ -30,11 +30,11 @@ export class AuditRepository extends ReadRepository {
       options,
     );
   }
-  latest({ action, resourceId, before, limit = 200 } = {}) {
+  latest({ action, resourceId, before, limit = 200, skip = 0 } = {}) {
     const filter = {};
     if (action) filter.action = action;
     if (resourceId) filter.resourceId = resourceId;
     if (before) filter.timestamp = { $lt: before };
-    return this.find(filter, { sort: { timestamp: -1 }, limit });
+    return this.collection.find(filter).sort({ timestamp: -1, _id: 1 }).skip(skip).limit(limit).toArray();
   }
 }

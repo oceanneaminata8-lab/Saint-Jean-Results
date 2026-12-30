@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Body, Chips, Info, Section } from "../../ui/ui";
+import { useLang, tr } from "../../core/i18n/i18n";
 import { useAcademic } from "../../core/academic/AcademicContext";
 import { useMe } from "../../core/auth/AuthContext";
 import { studentAcademicPeriods, levelLabel } from "../../domain/curriculum";
@@ -22,6 +23,7 @@ export function StudentPeriodPicker({
   value: StudentAcademicPeriod | null;
   onChange: (period: StudentAcademicPeriod | null) => void;
 }) {
+  useLang();
   const me = useMe();
   const { data } = useAcademic();
   const periods = studentAcademicPeriods(data, me.student?.programId, me.student?.batchId);
@@ -30,13 +32,13 @@ export function StudentPeriodPicker({
   const selectedLevel = value?.level ?? chosenLevel;
   const semesters = periods.filter((period) => period.level === selectedLevel);
 
-  if (!data) return <Info title="Academic calendar loading" text="Your level and semester choices will appear shortly." />;
+  if (!data) return <Info title={tr("Academic calendar loading", "Chargement du calendrier académique")} text={tr("Your level and semester choices will appear shortly.", "Vos choix de niveau et de semestre s'afficheront dans un instant.")} />;
   if (!periods.length)
-    return <Info title="No study periods available" text="Your admission batch or academic calendar has not been configured." />;
+    return <Info title={tr("No study periods available", "Aucune période d'études disponible")} text={tr("Your admission batch or academic calendar has not been configured.", "Votre promotion ou le calendrier académique n'a pas été configuré.")} />;
 
   return (
     <>
-      <Section>Select your level</Section>
+      <Section>{tr("Select your level", "Sélectionnez votre niveau")}</Section>
       <Chips
         items={levels.map(String)}
         labels={Object.fromEntries(levels.map((level) => [String(level), levelLabel(level)]))}
@@ -48,7 +50,7 @@ export function StudentPeriodPicker({
       />
       {selectedLevel !== null && (
         <>
-          <Section>{`${levelLabel(selectedLevel)} · Select a semester`}</Section>
+          <Section>{`${levelLabel(selectedLevel)} · ${tr("Select a semester", "Sélectionnez un semestre")}`}</Section>
           {semesters.length ? (
             <Chips
               items={semesters.map((period) => period.semesterId)}
@@ -57,7 +59,7 @@ export function StudentPeriodPicker({
               onChange={(semesterId) => onChange(semesters.find((period) => period.semesterId === semesterId) ?? null)}
             />
           ) : (
-            <Body small>No semesters are configured for this level yet.</Body>
+            <Body small>{tr("No semesters are configured for this level yet.", "Aucun semestre n'est encore configuré pour ce niveau.")}</Body>
           )}
         </>
       )}

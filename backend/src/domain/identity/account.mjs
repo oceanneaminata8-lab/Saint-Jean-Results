@@ -14,10 +14,15 @@ export const publicUser = (u) => ({
   name: u.name,
   email: u.email,
   profilePicture: u.profilePicture ?? null,
+  language: u.language ?? null,
   role: u.role,
+  // Roles the account can switch between (its own role first); one entry for ordinary accounts.
+  roles: [...new Set([u.homeRole ?? u.role, ...(u.roles ?? [])])],
   status: u.status,
   studentId: u.studentId ?? null,
   managedProgramIds: u.managedProgramIds ?? null,
+  managedLevels: u.managedLevels ?? [],
+  managedBatchIds: u.managedBatchIds ?? [],
   verified: u.verified,
 });
 
@@ -35,6 +40,7 @@ export function newStudentAccount({ id, student, passwordHash, now }) {
     email: student.email,
     role: ROLES.STUDENT,
     studentId: student._id,
+    language: student.section === "FRANCOPHONE" ? "fr" : "en",
     status: ACCOUNT_STATUS.ACTIVE,
     verified: true,
     passwordHash,
@@ -44,7 +50,7 @@ export function newStudentAccount({ id, student, passwordHash, now }) {
   };
 }
 
-export function newStaffInvitation({ id, name, email, role, now, managedProgramIds }) {
+export function newStaffInvitation({ id, name, email, role, now, scope }) {
   return {
     _id: id,
     name,
@@ -55,7 +61,7 @@ export function newStaffInvitation({ id, name, email, role, now, managedProgramI
     invitationActive: true,
     passwordHash: null,
     studentId: null,
-    ...(role === ROLES.ADMIN ? { managedProgramIds } : {}),
+    ...(role === ROLES.ADMIN ? scope : {}),
     tokenVersion: 0,
     createdAt: now,
   };

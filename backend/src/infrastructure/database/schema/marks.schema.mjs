@@ -12,6 +12,7 @@ export const marks = collection({
     academicYearId: str("→ academicYears._id (denormalised for FR9 queries)"),
     semesterId: str("→ semesters._id (denormalised for FR9 queries)"),
     score: numOrNull("0 ≤ score ≤ course.maxScore", { minimum: 0, maximum: 100 }),
+    absent: bool("RESIT only: the student did not sit it (score null)"),
     status: enumOf(MARK_STATUSES, "State machine, Figure 8"),
     version: int("Optimistic-concurrency version", { minimum: 1 }),
     everSubmitted: bool("Has been submitted at least once"),

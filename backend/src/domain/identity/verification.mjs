@@ -1,13 +1,13 @@
 // Identity bounded context — one-time verification codes (FR3, UC2).
-export const CODE_MINUTES = 10;
+export const CODE_MINUTES = 25;
 export const MAX_CODE_ATTEMPTS = 5;
 export const RESEND_DELAY_MS = 60_000;
 export const PURPOSES = Object.freeze(["register", "invite", "reset"]);
 
 export const SUBJECTS = {
-  register: "Verify your Saint Jean account",
-  invite: "Activate your Saint Jean staff account",
-  reset: "Reset your Saint Jean password",
+  register: { en: "Verify your Saint Jean account", fr: "Vérifiez votre compte Saint Jean" },
+  invite: { en: "Activate your Saint Jean staff account", fr: "Activez votre compte du personnel Saint Jean" },
+  reset: { en: "Reset your Saint Jean password", fr: "Réinitialisez votre mot de passe Saint Jean" },
 };
 
 // Neutral answers: "reset" and "invite" never reveal whether an account exists.
