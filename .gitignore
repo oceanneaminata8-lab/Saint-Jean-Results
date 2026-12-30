@@ -47,11 +47,12 @@ backend/data/
 backend/backups/
 backend/node_modules/
 # Skipper — machine-local artifacts (hook scratch + derived index), never commit
-.claude/.skipper-*
 .skipper/*
 !.skipper/receipts/
 
-.claude/
-.claudeignore
-CLAUDE.md
-.anchor/
+# Local tool files, never commit
+/.cl*
+/CL*.md
+/.anchor/
+/.graphify*
+/graphify-out/
