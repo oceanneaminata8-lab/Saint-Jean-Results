@@ -50,3 +50,8 @@ backend/node_modules/
 .claude/.skipper-*
 .skipper/*
 !.skipper/receipts/
+
+.claude/
+.claudeignore
+CLAUDE.md
+.anchor/

@@ -1,9 +1,10 @@
 // Error responses: understandable, actionable messages (NFR1) without exposing
 // internals (NFR4). 5xx details are only written to the server log.
 import { isConnectionError } from "../../../infrastructure/database/connection.mjs";
+import { requestLang, translate } from "../../../shared/i18n.mjs";
 export function notFound(req, res) {
   res.status(404).json({
-    error: { code: "NOT_FOUND", message: "Endpoint not found." },
+    error: { code: "NOT_FOUND", message: translate("Endpoint not found.", requestLang(req)) },
     requestId: req.requestId,
   });
 }
@@ -26,7 +27,7 @@ export function errorHandler(error, req, res, next) {
   if (isConnectionError(error)) {
     res.set("Retry-After", "5");
     return res.status(503).json({
-      error: { code: "DATABASE_UNAVAILABLE", message: "The results database is reconnecting. Please retry in a few seconds." },
+      error: { code: "DATABASE_UNAVAILABLE", message: translate("The results database is reconnecting. Please retry in a few seconds.", requestLang(req)) },
       requestId: req.requestId,
     });
   }
@@ -34,7 +35,7 @@ export function errorHandler(error, req, res, next) {
   res.status(status).json({
     error: {
       code: typeof error.code === "string" ? error.code : "REQUEST_FAILED",
-      message: status >= 500 ? "The request could not be completed. Please retry." : message,
+      message: translate(status >= 500 ? "The request could not be completed. Please retry." : message, requestLang(req)),
     },
     requestId: req.requestId,
   });

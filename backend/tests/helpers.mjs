@@ -66,7 +66,7 @@ export async function fixture(t, { rateLimit = 100, seeded = true } = {}) {
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
         ...headers,
       },
-      ...(body !== undefined ? { body: typeof body === "string" ? body : JSON.stringify(body) } : {}),
+      ...(body !== undefined ? { body: typeof body === "string" || Buffer.isBuffer(body) ? body : JSON.stringify(body) } : {}),
     });
     const type = response.headers.get("content-type") || "";
     const data = type.includes("json") ? await response.json() : Buffer.from(await response.arrayBuffer());

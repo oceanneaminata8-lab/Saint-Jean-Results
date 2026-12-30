@@ -5,6 +5,7 @@ import { ActivityIndicator, Image, View } from "react-native";
 import { DefaultTheme, NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { useAuth } from "../../core/auth/AuthContext";
+import { tr, useLang } from "../../core/i18n/i18n";
 import { AcademicProvider } from "../../core/academic/AcademicContext";
 import { colors } from "../../ui/theme";
 import type { RootStackParamList } from "./types";
@@ -38,7 +39,7 @@ const theme = { ...DefaultTheme, colors: { ...DefaultTheme.colors, primary: colo
 const screenOptions = {
   headerTintColor: colors.blue,
   headerTitleStyle: { color: colors.ink, fontWeight: "700" as const },
-  headerStyle: { backgroundColor: colors.bg },
+  headerStyle: { backgroundColor: "rgba(255,255,255,0.88)" },
   headerShadowVisible: false,
   contentStyle: { backgroundColor: colors.bg },
 };
@@ -54,6 +55,7 @@ function Splash() {
 
 export function RootNavigator() {
   const { status } = useAuth();
+  useLang(); // re-render the screen titles on a language switch
   if (status === "restoring") return <Splash />;
   return (
     <NavigationContainer theme={theme}>
@@ -69,23 +71,23 @@ export function RootNavigator() {
         <AcademicProvider>
           <Stack.Navigator screenOptions={screenOptions}>
             <Stack.Screen name="Tabs" component={RoleTabs} options={{ headerShown: false }} />
-            <Stack.Screen name="CourseResults" component={CourseResultsScreen} options={{ title: "Course results" }} />
-            <Stack.Screen name="NormalSession" component={NormalSessionScreen} options={{ title: "Normal session" }} />
-            <Stack.Screen name="FinalResults" component={FinalResultsScreen} options={{ title: "Final results" }} />
-            <Stack.Screen name="ReportIssue" component={ReportIssueScreen} options={{ title: "Report a mark issue" }} />
-            <Stack.Screen name="Notifications" component={NotificationsScreen} />
-            <Stack.Screen name="ChangePassword" component={ChangePasswordScreen} options={{ title: "Change password" }} />
-            <Stack.Screen name="Profile" component={ProfileScreen} options={{ title: "Profile and security" }} />
-            <Stack.Screen name="Programme" component={ProgrammeScreen} options={{ title: "Programme" }} />
-            <Stack.Screen name="EnterMarks" component={EnterMarksScreen} options={{ title: "Enter marks" }} />
-            <Stack.Screen name="CorrectMark" component={CorrectMarkScreen} options={{ title: "Correct a mark" }} />
-            <Stack.Screen name="ReviewSubmission" component={ReviewSubmissionScreen} options={{ title: "Review submission" }} />
-            <Stack.Screen name="PublishResults" component={PublishResultsScreen} options={{ title: "Publish results" }} />
-            <Stack.Screen name="StudentEnquiries" component={StudentEnquiriesScreen} options={{ title: "Student enquiries" }} />
-            <Stack.Screen name="StudentStatusAdmin" component={AccountsScreen} options={{ title: "Students’ academic status" }} />
-            <Stack.Screen name="CorrectionAuthorisations" component={AuthorisationsScreen} options={{ title: "Correction authorisations" }} />
-            <Stack.Screen name="Attestations" component={AttestationsScreen} options={{ title: "Attestations of rank" }} />
-            <Stack.Screen name="DevMailbox" component={DevMailboxScreen} options={{ title: "Development email inbox" }} />
+            <Stack.Screen name="CourseResults" component={CourseResultsScreen} options={{ title: tr("Course results", "Résultats du cours") }} />
+            <Stack.Screen name="NormalSession" component={NormalSessionScreen} options={{ title: tr("Normal session", "Session normale") }} />
+            <Stack.Screen name="FinalResults" component={FinalResultsScreen} options={{ title: tr("Final results", "Résultats finaux") }} />
+            <Stack.Screen name="ReportIssue" component={ReportIssueScreen} options={{ title: tr("Report an issue", "Signaler un problème") }} />
+            <Stack.Screen name="Notifications" component={NotificationsScreen} options={{ title: tr("Notifications", "Notifications") }} />
+            <Stack.Screen name="ChangePassword" component={ChangePasswordScreen} options={{ title: tr("Change password", "Changer le mot de passe") }} />
+            <Stack.Screen name="Profile" component={ProfileScreen} options={{ title: tr("Profile and security", "Profil et sécurité") }} />
+            <Stack.Screen name="Programme" component={ProgrammeScreen} options={{ title: tr("Programme", "Programme") }} />
+            <Stack.Screen name="EnterMarks" component={EnterMarksScreen} options={{ title: tr("Enter marks", "Saisir les notes") }} />
+            <Stack.Screen name="CorrectMark" component={CorrectMarkScreen} options={{ title: tr("Correct a mark", "Corriger une note") }} />
+            <Stack.Screen name="ReviewSubmission" component={ReviewSubmissionScreen} options={{ title: tr("Review submission", "Examiner la soumission") }} />
+            <Stack.Screen name="PublishResults" component={PublishResultsScreen} options={{ title: tr("Publish results", "Publier les résultats") }} />
+            <Stack.Screen name="StudentEnquiries" component={StudentEnquiriesScreen} options={{ title: tr("Student reports", "Signalements des étudiants") }} />
+            <Stack.Screen name="StudentStatusAdmin" component={AccountsScreen} options={{ title: tr("Students’ academic status", "Statut académique des étudiants") }} />
+            <Stack.Screen name="CorrectionAuthorisations" component={AuthorisationsScreen} options={{ title: tr("Correction authorisations", "Autorisations de correction") }} />
+            <Stack.Screen name="Attestations" component={AttestationsScreen} options={{ title: tr("Attestations of rank", "Attestations de rang") }} />
+            <Stack.Screen name="DevMailbox" component={DevMailboxScreen} options={{ title: tr("Development email inbox", "Boîte de réception de développement") }} />
           </Stack.Navigator>
         </AcademicProvider>
       )}

@@ -6,6 +6,7 @@ import React, { useRef, useState } from "react";
 import { Keyboard, Pressable } from "react-native";
 import { CommonActions } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
+import { tr, useLang } from "../../../core/i18n/i18n";
 import { auth } from "../../../core/api/endpoints";
 import { useAction } from "../../../core/hooks/useApi";
 import { suggestStrongPassword } from "../../../core/auth/suggestPassword";
@@ -16,6 +17,7 @@ import { PasswordInUse, PasswordRules, PasswordSuggestion } from "../../../ui/au
 import type { ScreenProps } from "../../../app/navigation/types";
 
 export function SetPasswordScreen({ navigation, route }: ScreenProps<"SetPassword">) {
+  useLang();
   const { purpose, challengeId, activationToken } = route.params;
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
@@ -59,7 +61,7 @@ export function SetPasswordScreen({ navigation, route }: ScreenProps<"SetPasswor
     !busy &&
     run(async () => {
       await auth.activate(challengeId, activationToken, password);
-      const message = purpose === "reset" ? "Password reset. Sign in with your new password." : "Your account is active. Sign in to continue.";
+      const message = purpose === "reset" ? tr("Password reset. Sign in with your new password.", "Mot de passe réinitialisé. Connectez-vous avec votre nouveau mot de passe.") : tr("Your account is active. Sign in to continue.", "Votre compte est activé. Connectez-vous pour continuer.");
       navigation.dispatch(CommonActions.reset({ index: 1, routes: [{ name: "Welcome" }, { name: "SignIn", params: { notice: message } }] }));
     });
 
@@ -70,8 +72,8 @@ export function SetPasswordScreen({ navigation, route }: ScreenProps<"SetPasswor
   return (
     <AuthScreen
       icon="shield-checkmark-outline"
-      title={purpose === "reset" ? "Choose a new password" : "Secure your account"}
-      subtitle="Your email is verified. Pick a password you do not use anywhere else."
+      title={purpose === "reset" ? tr("Choose a new password", "Choisissez un nouveau mot de passe") : tr("Secure your account", "Sécurisez votre compte")}
+      subtitle={tr("Your email is verified. Pick a password you do not use anywhere else.", "Votre adresse e-mail est vérifiée. Choisissez un mot de passe que vous n'utilisez nulle part ailleurs.")}
       onBack={navigation.canGoBack() ? () => navigation.goBack() : undefined}
       error={notice}
       onDismissError={() => setNotice("")}
@@ -79,7 +81,7 @@ export function SetPasswordScreen({ navigation, route }: ScreenProps<"SetPasswor
       <GlassField
         ref={passwordRef}
         icon="lock-closed-outline"
-        label="Create password"
+        label={tr("Create password", "Créer un mot de passe")}
         secure
         value={password}
         // onPressIn too: on Android the field stays focused after the keyboard is
@@ -99,7 +101,7 @@ export function SetPasswordScreen({ navigation, route }: ScreenProps<"SetPasswor
         onSubmitEditing={() => confirmRef.current?.focus()}
         trailing={
           inUse ? null : (
-            <Pressable accessibilityRole="button" accessibilityLabel="Suggest a strong password" hitSlop={10} onPress={openSuggestion}>
+            <Pressable accessibilityRole="button" accessibilityLabel={tr("Suggest a strong password", "Suggérer un mot de passe fort")} hitSlop={10} onPress={openSuggestion}>
               <Ionicons name="key-outline" size={22} color={glass.blue} />
             </Pressable>
           )
@@ -113,7 +115,7 @@ export function SetPasswordScreen({ navigation, route }: ScreenProps<"SetPasswor
       <GlassField
         ref={confirmRef}
         icon="lock-closed-outline"
-        label="Confirm password"
+        label={tr("Confirm password", "Confirmer le mot de passe")}
         secure
         value={confirm}
         onChangeText={setConfirm}
@@ -127,7 +129,7 @@ export function SetPasswordScreen({ navigation, route }: ScreenProps<"SetPasswor
       <PasswordRules value={password} />
 
       <GradientButton
-        label={busy ? "Saving…" : purpose === "reset" ? "Reset password" : "Activate account"}
+        label={busy ? tr("Saving…", "Enregistrement…") : purpose === "reset" ? tr("Reset password", "Réinitialiser le mot de passe") : tr("Activate account", "Activer le compte")}
         icon="shield-checkmark-outline"
         disabled={busy || !ready}
         onPress={submit}

@@ -55,7 +55,10 @@ export async function publish(ctx, actor, body) {
     for (const row of rows) {
       await ctx.repos.finalResults.updateById(row._id, { rankingStatus: RANKING_STATUS.PUBLISHED, rankingPublishedAt: ctx.now() }, { session });
       await audit(ctx, session, actor, "POSITION_PUBLISHED", row._id, { rankingStatus: row.rankingStatus }, { rankingStatus: "PUBLISHED", position: row.position });
-      await notify(ctx, session, row.studentId, "Your batch position is available", `${batch.label} · ${semester.name}`);
+      await notify(ctx, session, row.studentId, { en: "Your batch position is available", fr: "Votre rang dans la promotion est disponible" }, `${batch.label} · ${semester.name}`, "POSITION", {
+        screen: "Tabs",
+        params: { screen: "Status" },
+      });
     }
     return { published: rows.length };
   });

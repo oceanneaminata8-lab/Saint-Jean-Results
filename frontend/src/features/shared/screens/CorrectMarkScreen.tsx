@@ -6,10 +6,12 @@ import { Button, Field, Hero, Info, Pair } from "../../../ui/ui";
 import { useMe } from "../../../core/auth/AuthContext";
 import { marks as marksApi } from "../../../core/api/endpoints";
 import { useAction, useQuery } from "../../../core/hooks/useApi";
-import { needsAuthorisation, scoreLabel, STAGE_LABEL, validScore } from "../../../domain/marks";
+import { needsAuthorisation, markLabel, STAGE_LABEL, validScore } from "../../../domain/marks";
+import { tr, useLang } from "../../../core/i18n/i18n";
 import type { ScreenProps } from "../../../app/navigation/types";
 
 export function CorrectMarkScreen({ navigation, route }: ScreenProps<"CorrectMark">) {
+  useLang();
   const { courseId, assessmentId, markId } = route.params;
   const me = useMe();
   const sheet = useQuery(() => marksApi.sheet(courseId, assessmentId), [courseId, assessmentId]);
@@ -21,11 +23,11 @@ export function CorrectMarkScreen({ navigation, route }: ScreenProps<"CorrectMar
   useEffect(() => {
     setScore(mark?.score == null ? "" : String(mark.score));
   }, [mark?.id, mark?.version]);
-  const { busy, notice, setNotice, run } = useAction();
+  const { busy, notice, noticeTone, setNotice, run } = useAction();
   const mustRequest = mark ? needsAuthorisation(mark, me.user.role, row!.authorised) : false;
 
   return (
-    <Screen loading={sheet.loading && !sheet.data} error={sheet.error} onRefresh={sheet.reload} notice={notice} onDismissNotice={() => setNotice("")}>
+    <Screen loading={sheet.loading && !sheet.data} error={sheet.error} onRefresh={sheet.reload} notice={notice} noticeTone={noticeTone} onDismissNotice={() => setNotice("")}>
       {mark && row ? (
         <>
           <Hero
@@ -34,39 +36,39 @@ export function CorrectMarkScreen({ navigation, route }: ScreenProps<"CorrectMar
             value={`${sheet.data!.assessment.label}`}
             extra={STAGE_LABEL[mark.status]}
           />
-          <Pair label="Current saved score" value={scoreLabel(mark.score, max)} />
-          {!mustRequest && <Field label={`Corrected score · out of ${max}`} value={score} onChange={setScore} numeric />}
-          <Field label={mustRequest ? "Justification for the administrator" : "Reason for correction"} value={reason} onChange={setReason} multiline />
+          <Pair label={tr("Current saved score", "Note enregistrée actuelle")} value={markLabel(mark, max)} />
+          {!mustRequest && <Field label={tr(`Corrected score · out of ${max}`, `Note corrigée · sur ${max}`)} value={score} onChange={setScore} numeric />}
+          <Field label={mustRequest ? tr("Justification for the administrator", "Justification pour l'administrateur") : tr("Reason for correction", "Motif de la correction")} value={reason} onChange={setReason} multiline />
           <Info
-            title="A traceable correction"
-            text="The previous score, your reason, identity and date are preserved in the audit trail. Changed results require approval and publication again."
+            title={tr("A traceable correction", "Une correction traçable")}
+            text={tr("The previous score, your reason, identity and date are preserved in the audit trail. Changed results require approval and publication again.", "L'ancienne note, votre motif, votre identité et la date sont conservés dans le journal d'audit. Les résultats modifiés doivent être approuvés et publiés à nouveau.")}
           />
           {mustRequest ? (
             <Button
-              label="Request correction authorisation"
+              label={tr("Request correction authorisation", "Demander l'autorisation de correction")}
               icon="shield-checkmark-outline"
               disabled={busy || !reason.trim()}
               onPress={() =>
-                run(() => marksApi.requestModification(mark.id, reason), "Correction request sent to the administrator.", () => setReason(""))
+                run(() => marksApi.requestModification(mark.id, reason), tr("Correction request sent to the administrator.", "Demande de correction envoyée à l'administrateur."), () => setReason(""))
               }
             />
           ) : (
             <Button
-              label="Save correction"
+              label={tr("Save correction", "Enregistrer la correction")}
               icon="save-outline"
               disabled={busy || !reason.trim()}
               onPress={() =>
                 run(async () => {
                   await marksApi.correct(mark.id, validScore(score, max), reason, mark.version);
                   navigation.goBack();
-                }, "Correction saved.")
+                }, tr("Correction saved.", "Correction enregistrée."))
               }
             />
           )}
-          <Button secondary label="Cancel" onPress={() => navigation.goBack()} />
+          <Button secondary label={tr("Cancel", "Annuler")} onPress={() => navigation.goBack()} />
         </>
       ) : (
-        <Info title="Mark not found" text="The mark may have changed. Go back and open it again." />
+        <Info title={tr("Mark not found", "Note introuvable")} text={tr("The mark may have changed. Go back and open it again.", "La note a peut-être changé. Revenez en arrière et ouvrez-la à nouveau.")} />
       )}
     </Screen>
   );

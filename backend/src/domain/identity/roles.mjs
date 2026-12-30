@@ -32,7 +32,8 @@ export const PERMISSIONS = Object.freeze({
   "marks:review": [RESULTS_OFFICER],
   // Compute final marks and ranking
   "finals:manage": [RESULTS_OFFICER],
-  "enquiries:resolve": [RESULTS_OFFICER],
+  // Each office answers only the reports filed to it (checked in the service).
+  "enquiries:resolve": [RESULTS_OFFICER, ADMIN, COURSE_ADMIN],
   // Manage user accounts and status: officer = academic status only
   "students:status": [RESULTS_OFFICER, ADMIN],
   "students:read": [TEACHER, RESULTS_OFFICER, COURSE_ADMIN, ADMIN],
@@ -40,8 +41,8 @@ export const PERMISSIONS = Object.freeze({
   "accounts:manage": [ADMIN],
   // Manage years, semesters, programmes, cohorts
   "academic:manage": [ADMIN],
-  // Course Administrator: the curriculum (teaching units and their courses) and the
-  // course offerings — create, edit, delete, open a year, assign teachers, weights.
+  // Course Administrator: the curriculum and course offerings; assign teachers
+  // and approve teacher-proposed assessment plans.
   "courses:manage": [COURSE_ADMIN, ADMIN],
   // Make the programme available to students (administrative authority).
   "programme:publish": [ADMIN],
@@ -49,6 +50,8 @@ export const PERMISSIONS = Object.freeze({
   "attestations:issue": [RESULTS_OFFICER, ADMIN],
   "attestations:read": [RESULTS_OFFICER, ADMIN],
   "attestations:sign": [ADMIN],
+  // Open the transcript of any student in the administrator's scope
+  "transcripts:read": [ADMIN],
   // Consult audit trail
   "audit:read": [ADMIN],
   // Grant or deny a mark-modification authorisation

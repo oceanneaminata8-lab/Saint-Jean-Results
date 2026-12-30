@@ -1,6 +1,7 @@
 // HTTP client for the REST API (HTTPS in production, NFR10). Sends the JWT
 // access token as a Bearer header and transparently refreshes it once when the
 // server answers 401.
+import { currentLang, tr } from "../i18n/i18n";
 import { Platform } from "react-native";
 import { loadRefreshToken, saveRefreshToken } from "../auth/tokenStorage";
 import type { Session } from "../../domain/types";
@@ -35,8 +36,16 @@ export const currentRefreshToken = () => refreshToken;
 export async function storeSession(session: Session | null) {
   accessToken = session?.accessToken ?? null;
   refreshToken = session?.refreshToken ?? null;
+  if (!session) actingRole = null;
   await saveRefreshToken(persist ? refreshToken : null);
 }
+
+// Role chosen in the profile by an account holding several staff roles (null = its own role).
+let actingRole: string | null = null;
+export const setActingRole = (role: string | null) => {
+  actingRole = role;
+};
+export const actingRoleHeader = (): Record<string, string> => (actingRole ? { "X-Acting-Role": actingRole } : {});
 
 async function send(path: string, method: string, body: unknown, auth: boolean) {
   try {
@@ -44,13 +53,15 @@ async function send(path: string, method: string, body: unknown, auth: boolean) 
       method,
       headers: {
         Accept: "application/json",
+        "Accept-Language": currentLang(),
         ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
         ...(auth && accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+        ...(auth ? actingRoleHeader() : {}),
       },
       ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
     });
   } catch {
-    throw new ApiError("Cannot reach the results service. Check your connection and try again.", 0, "OFFLINE");
+    throw new ApiError(tr("Cannot reach the results service. Check your connection and try again.", "Impossible de joindre le service des résultats. Vérifiez votre connexion et réessayez."), 0, "OFFLINE");
   }
 }
 
@@ -101,7 +112,7 @@ export async function request<T>(path: string, method = "GET", body?: unknown, a
       onSignedOut();
     }
     throw new ApiError(
-      data.error?.message || "The request failed. Please retry.",
+      data.error?.message || tr("The request failed. Please retry.", "La requête a échoué. Veuillez réessayer."),
       response.status,
       data.error?.code || "REQUEST_FAILED",
     );

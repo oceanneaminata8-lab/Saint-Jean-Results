@@ -1,6 +1,8 @@
 // Password suggestion and strength (the server rule: 8–128 characters with a
 // letter and a number). Pure functions: the random byte source is injected.
 
+import { tr } from "../core/i18n/lang.ts";
+
 const LOWER = "abcdefghijkmnpqrstuvwxyz"; // no l, o (easily confused)
 const UPPER = "ABCDEFGHJKLMNPQRSTUVWXYZ"; // no I, O
 const DIGITS = "23456789"; // no 0, 1
@@ -35,15 +37,15 @@ export const meetsPasswordRule = (value: string) =>
   value.length >= 8 && value.length <= 128 && /[a-z]/i.test(value) && /\d/.test(value);
 
 export type Strength = { score: 0 | 1 | 2 | 3 | 4; label: string };
-const LABELS = ["Too weak", "Weak", "Fair", "Good", "Strong"];
+const labels = () => [tr("Too weak", "Trop faible"), tr("Weak", "Faible"), tr("Fair", "Moyen"), tr("Good", "Bon"), tr("Strong", "Fort")];
 
 export function passwordStrength(value: string): Strength {
   if (!value) return { score: 0, label: "" };
-  if (!meetsPasswordRule(value)) return { score: 0, label: LABELS[0] };
+  if (!meetsPasswordRule(value)) return { score: 0, label: labels()[0] };
   const classes = [/[a-z]/, /[A-Z]/, /\d/, /[^a-zA-Z0-9]/].filter((r) => r.test(value)).length;
   const repeated = /(.)\1\1/.test(value) || /^(?:password|azerty|qwerty|123456)/i.test(value);
   let score = 1 + (value.length >= 12 ? 1 : 0) + (value.length >= 16 ? 1 : 0) + (classes >= 3 ? 1 : 0);
   if (repeated) score -= 1;
   const s = Math.max(1, Math.min(4, score)) as Strength["score"];
-  return { score: s, label: LABELS[s] };
+  return { score: s, label: labels()[s] };
 }

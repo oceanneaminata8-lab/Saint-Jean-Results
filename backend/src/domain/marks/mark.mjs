@@ -24,7 +24,7 @@ export const REVIEW = Object.freeze({
   DRAFT: { from: "SUBMITTED", action: "MARK_RETURNED" },
 });
 
-export function newDraftMark({ id, studentId, course, assessmentId, score, enteredBy, now }) {
+export function newDraftMark({ id, studentId, course, assessmentId, score, absent = false, enteredBy, now }) {
   return {
     _id: id,
     studentId,
@@ -33,6 +33,7 @@ export function newDraftMark({ id, studentId, course, assessmentId, score, enter
     academicYearId: course.academicYearId,
     semesterId: course.semesterId,
     score,
+    ...(absent ? { absent } : {}),
     status: MARK_STATUS.DRAFT,
     everSubmitted: false,
     version: 1,
@@ -42,6 +43,9 @@ export function newDraftMark({ id, studentId, course, assessmentId, score, enter
   };
 }
 
+// An absence at a resit is a complete entry without a score; the Normal Session mark then stands.
+export const isEntered = (mark) => mark.score !== null || mark.absent === true;
+
 // Optimistic concurrency: every change increments the version (NFR6).
 export function assertVersion(mark, version) {
   requireThat(version === mark.version, 409, "This mark has changed. Refresh before saving.");
@@ -49,7 +53,7 @@ export function assertVersion(mark, version) {
 
 export function assertReview(mark, to) {
   requireThat(mark.status === REVIEW[to].from, 409, "Marks must follow submission, validation and publication in order.");
-  requireThat(mark.score !== null, 422, "An empty mark cannot be approved.");
+  requireThat(isEntered(mark), 422, "An empty mark cannot be approved.");
 }
 
 // A teacher may type a draft directly only if it was never submitted, unless
@@ -69,7 +73,7 @@ export function statusAfterCorrection(role, status) {
 export function assertCompleteList(enrolledCount, marks) {
   requireThat(enrolledCount > 0, 422, "No students are enrolled in this course.");
   requireThat(
-    marks.length === enrolledCount && marks.every((m) => m.score !== null),
+    marks.length === enrolledCount && marks.every(isEntered),
     422,
     "Enter every enrolled student’s mark before submitting the list.",
   );

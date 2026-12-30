@@ -16,7 +16,7 @@ import {
 } from "../../domain/marks/mark.mjs";
 import { ORIGINS } from "../../domain/authorisations/authorisation.mjs";
 import { toApi } from "../../container.mjs";
-import { audit, notify, queueMail } from "../shared.mjs";
+import { audit, notify, queueMail, studentLanguage } from "../shared.mjs";
 import { courseFor } from "../academic/courses.service.mjs";
 import { consumeGrant, createAuthorisation, findUsableGrant } from "./authorisations.service.mjs";
 
@@ -26,12 +26,18 @@ async function assessmentOf(ctx, session, course, assessmentId) {
   return assessment;
 }
 
+// Who gets a mark: the enrolled students; for a resit, only those admitted to it.
+async function rosterOf(ctx, session, course, assessment) {
+  const enrolled = await ctx.repos.students.findEnrolledIn(course._id, { session });
+  return assessment.type === "RESIT" ? enrolled.filter((s) => assessment.studentIds.includes(s._id)) : enrolled;
+}
+
 // Mark sheet: every enrolled student of the course with their mark.
 export async function sheet(ctx, user, query) {
   const course = await courseFor(ctx, undefined, user, query.courseId);
   const assessment = await assessmentOf(ctx, undefined, course, query.assessmentId);
   const [students, marks] = await Promise.all([
-    ctx.repos.students.findEnrolledIn(course._id),
+    rosterOf(ctx, undefined, course, assessment),
     ctx.repos.marks.findForAssessment(course._id, assessment._id),
   ]);
   const grants = user.role === ROLES.TEACHER ? await ctx.repos.authorisations.findUsableGrantsIn(course._id, user._id, ctx.now()) : [];
@@ -60,22 +66,24 @@ export async function listMarks(ctx, user, query = {}) {
 export async function saveDrafts(ctx, user, body) {
   requireThat(Array.isArray(body.scores) && body.scores.length > 0 && body.scores.length <= 500, 422, "Provide 1–500 student marks.");
   return ctx.tx(async (session) => {
-    const { marks, students } = ctx.repos;
+    const { marks } = ctx.repos;
     const course = await courseFor(ctx, session, user, body.courseId);
     const assessment = await assessmentOf(ctx, session, course, body.assessmentId);
-    const enrolled = await students.findEnrolledIn(course._id, { session });
+    const enrolled = await rosterOf(ctx, session, course, assessment);
     const seen = new Set();
     for (const row of body.scores) {
       const studentId = identifier(row.studentId, "student");
       requireThat(!seen.has(studentId), 422, "A student is repeated in this list.");
       seen.add(studentId);
       requireThat(enrolled.some((s) => s._id === studentId), 422, "A student is not actively enrolled in this course.");
-      const value = score(row.score, course.maxScore);
+      const absent = row.absent === true;
+      requireThat(!absent || assessment.type === "RESIT", 422, "Only a resit accepts an absence.");
+      const value = absent ? null : score(row.score, course.maxScore);
       const existing = await marks.findOneFor(studentId, course._id, assessment._id, { session });
       if (!existing) {
         requireThat(!row.version, 409, "The mark no longer exists. Refresh before saving.");
         const mark = await marks.insert(
-          newDraftMark({ id: ctx.id(), studentId, course, assessmentId: assessment._id, score: value, enteredBy: user._id, now: ctx.now() }),
+          newDraftMark({ id: ctx.id(), studentId, course, assessmentId: assessment._id, score: value, absent, enteredBy: user._id, now: ctx.now() }),
           { session },
         );
         await audit(ctx, session, user, "MARK_CREATED", mark._id, null, mark);
@@ -89,9 +97,9 @@ export async function saveDrafts(ctx, user, body) {
         if (!grant) throw forbidden("An active administrator authorisation for this mark is required.");
         await consumeGrant(ctx, session, user, grant);
       }
-      if (existing.score === value) continue;
-      await marks.updateVersioned(existing, { score: value }, { session });
-      await audit(ctx, session, user, "MARK_DRAFT_SAVED", existing._id, existing, { ...existing, score: value });
+      if (existing.score === value && !!existing.absent === absent) continue;
+      await marks.updateVersioned(existing, { score: value, absent }, { session });
+      await audit(ctx, session, user, "MARK_DRAFT_SAVED", existing._id, existing, { ...existing, score: value, absent });
     }
     return { saved: body.scores.length };
   });
@@ -102,7 +110,7 @@ export async function submit(ctx, user, body) {
   return ctx.tx(async (session) => {
     const course = await courseFor(ctx, session, user, body.courseId);
     const assessment = await assessmentOf(ctx, session, course, body.assessmentId);
-    const enrolled = await ctx.repos.students.findEnrolledIn(course._id, { session });
+    const enrolled = await rosterOf(ctx, session, course, assessment);
     const marks = await ctx.repos.marks.find(
       { courseId: course._id, assessmentId: assessment._id, studentId: { $in: enrolled.map((s) => s._id) } },
       { session },
@@ -153,7 +161,10 @@ export async function review(ctx, user, body, to) {
           courses.findById(mark.courseId, { session }),
           assessments.findById(mark.assessmentId, { session }),
         ]);
-        await notify(ctx, session, mark.studentId, "New result published", `${course?.title} · ${assessment?.label}`);
+        await notify(ctx, session, mark.studentId, { en: "New result published", fr: "Nouveau résultat publié" }, `${course?.title} · ${assessment?.label}`, "RESULT", {
+          screen: "CourseResults",
+          params: { courseId: mark.courseId },
+        });
         if (!mailed.has(mark.studentId)) {
           mailed.add(mark.studentId);
           const student = await students.findById(mark.studentId, { session });
@@ -161,8 +172,13 @@ export async function review(ctx, user, body, to) {
             ctx,
             session,
             student.email,
-            "A new result is available",
-            "An academic result has been published. Sign in to Saint Jean Results to view your private result.",
+            { en: "A new result is available", fr: "Un nouveau résultat est disponible" },
+            {
+              en: "An academic result has been published. Sign in to Saint Jean Results to view your private result.",
+              fr: "Un résultat académique a été publié. Connectez-vous à Saint Jean Résultats pour consulter votre résultat personnel.",
+            },
+            null,
+            await studentLanguage(ctx, session, mark.studentId),
           );
         }
       }
@@ -186,7 +202,7 @@ export async function correct(ctx, user, markId, body) {
       if (!grant) throw forbidden("An active administrator authorisation for this mark is required.");
       await consumeGrant(ctx, session, user, grant);
     }
-    const changes = { score: value, status: statusAfterCorrection(user.role, mark.status), correctionReason: reason, correctedBy: user._id };
+    const changes = { score: value, absent: false, status: statusAfterCorrection(user.role, mark.status), correctionReason: reason, correctedBy: user._id };
     await ctx.repos.marks.updateVersioned(mark, changes, { session });
     // The final result and the batch positions are no longer official (FR11, FR13).
     await ctx.repos.finalResults.invalidateStudent(mark.studentId, mark.semesterId, { session });

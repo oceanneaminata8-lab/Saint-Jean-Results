@@ -26,6 +26,16 @@ export async function ensureSchema(db) {
     const options = { validator: spec.validator, validationLevel: "strict", validationAction: "error" };
     if (!existing.has(spec.name)) await db.createCollection(spec.name, options);
     else await db.command({ collMod: spec.name, ...options });
-    for (const [keys, opts] of spec.indexes) await db.collection(spec.name).createIndex(keys, opts || {});
+    for (const [keys, opts] of spec.indexes) {
+      const collection = db.collection(spec.name);
+      try {
+        await collection.createIndex(keys, opts || {});
+      } catch (error) {
+        // An index whose options changed (85/86): replace it.
+        if (error.code !== 85 && error.code !== 86) throw error;
+        await collection.dropIndex(Object.entries(keys).map(([k, v]) => `${k}_${v}`).join("_"));
+        await collection.createIndex(keys, opts || {});
+      }
+    }
   }
 }

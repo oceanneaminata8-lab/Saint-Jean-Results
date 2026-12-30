@@ -4,6 +4,7 @@ import { connect } from "./infrastructure/database/connection.mjs";
 import { createContext } from "./container.mjs";
 import { createApp } from "./interfaces/http/app.mjs";
 import { closeEmailTransport, kickDelivery, verifyEmailTransport } from "./infrastructure/mail/mailer.mjs";
+import { kickPush } from "./infrastructure/push/push.mjs";
 import { writeBackup } from "./infrastructure/backup/backup.mjs";
 
 const config = configuration();
@@ -47,10 +48,13 @@ backupTimer.unref();
 // (see app.mjs); this timer retries messages that could not be sent yet.
 const mailTimer = setInterval(() => kickDelivery(ctx), 15000);
 mailTimer.unref();
+const pushTimer = setInterval(() => kickPush(ctx), 15000);
+pushTimer.unref();
 
 for (const signal of ["SIGINT", "SIGTERM"])
   process.on(signal, () => {
     clearInterval(mailTimer);
+    clearInterval(pushTimer);
     clearInterval(backupTimer);
     server.close(async () => {
       closeEmailTransport();

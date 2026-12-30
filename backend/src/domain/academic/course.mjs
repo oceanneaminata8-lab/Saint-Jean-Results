@@ -1,18 +1,27 @@
-// Academic bounded context — Course composed of Assessments (CA | NORMAL_SESSION)
-// whose weights total 100 % (Fig. 9, Table 14, FR6, FR11).
+// Academic bounded context — course assessment slots and approved weights.
 import { requireThat, forbidden } from "../../shared/errors.mjs";
 import { ROLES } from "../identity/roles.mjs";
 
-export const ASSESSMENT_TYPES = Object.freeze({ CA: "CA", NORMAL_SESSION: "NORMAL_SESSION" });
+export const ASSESSMENT_TYPES = Object.freeze({ CA: "CA", MEDIAN: "MEDIAN", NORMAL_SESSION: "NORMAL_SESSION" });
 
-export const DEFAULT_ASSESSMENTS = Object.freeze([
+const DEFAULT_CONTINUOUS_ASSESSMENTS = Object.freeze([
   { label: "CA 1", type: "CA", weight: 30 },
   { label: "CA 2", type: "CA", weight: 0 },
   { label: "Normal session", type: "NORMAL_SESSION", weight: 70 },
 ]);
 
-export const defaultAssessmentsFor = (courseId, idFor) =>
-  DEFAULT_ASSESSMENTS.map((a, order) => ({ _id: idFor(order), courseId, order, ...a }));
+const DEFAULT_LEVEL_THREE_ASSESSMENTS = Object.freeze([
+  { label: "Medians", type: "MEDIAN", weight: 0 },
+  { label: "Normal session", type: "NORMAL_SESSION", weight: 0 },
+]);
+
+export const defaultAssessmentsFor = (courseId, idFor, level) =>
+  (level === 3 ? DEFAULT_LEVEL_THREE_ASSESSMENTS : DEFAULT_CONTINUOUS_ASSESSMENTS).map((a, order) => ({
+    _id: idFor(order),
+    courseId,
+    order,
+    ...a,
+  }));
 
 // FR6 business rule: IF course_id IN teacher.assignedCourses THEN allow ELSE deny.
 export function assertCourseAccess(course, user) {

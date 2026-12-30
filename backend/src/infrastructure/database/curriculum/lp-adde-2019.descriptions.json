@@ -1,0 +1,3224 @@
+{
+ "en": {
+  "INP1011": {
+   "objectives": [
+    "Acquire the information systems (IS) “culture”:",
+    "– Master the notion of information",
+    "– Know what an information system is, its possible forms of organization and its main functions.",
+    "– Know the main outsourcing strategies in the field of information systems.",
+    "– Know the main characteristics of the IT sector",
+    "– Have the technical knowledge needed to better understand lower-level problems"
+   ],
+   "prerequisites": [],
+   "content": [
+    "The main foundations of the discipline",
+    "Organizational information systems",
+    "The changing role of information systems",
+    "Technology and information systems",
+    "The place of information systems in organizational management",
+    "Information systems in the service of strategy",
+    "Information systems and decision-support systems",
+    "Management of information systems",
+    "Change management in an IS project",
+    "Information system projects",
+    "Auditing of information systems",
+    "Major issues",
+    "Information systems security",
+    "Information systems, the unfailing support of internal control",
+    "Legal and tax dimensions of information systems",
+    "Ethics and social impact of information systems"
+   ],
+   "methods": [],
+   "keywords": "IS, role of IS, Organization, flows, Security, control, decision-making, Ethics",
+   "references": [
+    "1. Vidal P., Petit V., et al., “Systèmes d'Information Organisationnels”, Pearson Edition, 2009.",
+    "2. Nanci D., Espinasse B., et al., “Ingénierie des systèmes d'information : MERISE 2°génération”, Vuibert, 4°édition, 2001 (ISBN: 2-7117-8674-9). Available for download at: http://www.lsis.org/espinasseb/",
+    "3. Laudon K., Laudon J., “Management des systèmes d'information”, 13° édition, Pearson Edition, 2013.",
+    "4. Dictionnaire des systèmes d’information, R. Reix, 1999, Vuibert, 167 p.",
+    "5. Systèmes d’information. Le point de vue des gestionnaires, J-L. Peaucelle, 1999, Economica, 232 p.",
+    "6. Le travail en groupe à l’âge des réseaux, M. Favier Ed., 1998, Economica, 276 p. 7. http://www.emse.fr/~zimmermann/Teaching/CSI/"
+   ]
+  },
+  "INP1021": {
+   "objectives": [
+    "Familiarize the student with the structure of modern computers. Introduce the internal operation and layout of components. Classification of architectures. Structure of parallel, pipelined, array and multiprocessor computers. Operation of a processor. Processing unit: comparative study of instruction categories, control unit, ALU. Memories: architecture, operation, types. Input/output: addressing of components, synchronization, interfaces, channels. Pipelining: principle, arithmetic and instructions, operation. Vector processing: characteristics and examples. Multiprocessors: functional structures, interconnection networks, parallel memory organization, operating software."
+   ],
+   "prerequisites": [],
+   "content": [
+    "1. General presentation of a computer",
+    "2. How a computer works",
+    "3. Coding and transmission of information",
+    "4. Microprocessor",
+    "5. Elements involved in the sequencing of macro-instructions (control unit)",
+    "6. Arithmetic and logic unit (ALU)",
+    "7. Program counter, internal registers (address, instruction, etc.)",
+    "8. Operation code",
+    "9. The memory function",
+    "10. Main memory: technologies, characteristics (ROM, RAM, etc.)",
+    "11. Organization (pages, segmentation, memory banks, virtual memory, memory hierarchy (registers, caches, etc.))",
+    "12. Mass storage: technology and characteristics of magnetic disks and tapes, and digital optical discs",
+    "13. Registers, memories and addressable space",
+    "14. New and specialized architectures: present to students the more specialized architectures and new trends.",
+    "15. Notions of assembly language."
+   ],
+   "methods": [],
+   "keywords": "Coding, Microprocessor, ALU, ROM, RAM, Registers, Memory, Architecture, Assembly",
+   "references": [
+    "1.",
+    "VO PATTERSON, D.A. and Hennessy, J.L. -- Computer Organisation and Design -- Morgan Kaufmann Publishers, Inc. Fifth Edition, 2013. ISBN 978-0124077263.",
+    "2.",
+    "VC STALLINGS, W. -- Organisation et architecture de l'ordinateur -- 6e édition, Pearson Education, 2003. ISBN 2-7440-7007-6",
+    "3.",
+    "VC STALLINGS, W. -- Computer Organization and Architecture -- 6th edition. Prentice Hall, 2003. ISBN 0-13035119-9",
+    "4.",
+    "C HENNESSY, J.L. and PATTERSON, D.A. -- Computer Organisation and Design -- Morgan Kaufmann Publishers, Inc. Second Edition, 1998. ISBN 1-55-860-428-6.",
+    "5.",
+    "VC TANENBAUM, A.S. -- Architecture de l'ordinateur -- 3e édition, Paris InterEdition, 1996.",
+    "6.",
+    "VC BARON, R.J. and L. HIGBIE -- Computer Architecture -- Addison-Wesley Publishing Company, 1992"
+   ]
+  },
+  "INP1031": {
+   "objectives": [
+    "By the end of this course, the student will be able to:",
+    "– create, structure and modify Web pages;",
+    "– insert scripts into a Web page;",
+    "– solve a problem in algorithmic form;",
+    "– use a scripting language, JavaScript;",
+    "– have the computer interpret and run a script;",
+    "– develop a functional Web application with the object-oriented programming language Java and the Wicket application framework;",
+    "– use a spiral development approach and development support tools such as Eclipse, JUnit, Assembla and Subversion."
+   ],
+   "prerequisites": [],
+   "content": [
+    "1. Introduction to the HTML markup language;",
+    "2. Modification of the elements making up a Web page;",
+    "3. CSS",
+    "4. Insertion of scripts in a Web page;",
+    "5. Introduction to the basic elements of the scripting language (JavaScript);",
+    "6. Definition and use of functions;",
+    "7. Use of control structures;",
+    "8. Definition and use of arrays;",
+    "9. Use of an event handler;",
+    "10. Use of the language's predefined objects;",
+    "11. Adding animations to a Web page;",
+    "12. Form validation;",
+    "13. Use of JavaScript libraries;",
+    "14. Running and debugging a script.",
+    "15. Study of CMSs: Joomla, WordPress or Drupal"
+   ],
+   "methods": [],
+   "keywords": "Web, HTML, CSS, JavaScript, CMS",
+   "references": [
+    "VR Reg Braithwaite -- JavaScript Allongé, the “Six” Edition",
+    "VR David Sklar -- Learning PHP, A Gentle Introduction to the Web's Most Popular Language O'Reilly Media, 2016. (Available online, after a free subscription, at BAnQ)?",
+    "VR FELKE-MORRIS, Terry -- Web Development and Design Foundations with XHTML -- 5/e. Addison-Wesley, 2010. Highly recommended.",
+    "VR SEBESTA, Robert -- Programming the World Wide Web -- 5/e. Addison-Wesley, 2010.",
+    "VR LEMAINQUE, Fabrice -- HTML, XHTML, CSS, Scripts, Le guide Complet -- Editions Micro Application, 2008.",
+    "VR NEBRA, Mathieu -- Réussir son site Web avec XHTML et CSS -- Eyrolles, 2010"
+   ]
+  },
+  "INP1041": {
+   "objectives": [
+    "The course presents the basic principles and techniques of programming in an abstract way, in a pseudolanguage close to Pascal. The aim of the course is to familiarize students with computational reasoning, namely a) to assess their ability to design an algorithm efficiently to solve a given problem, and b) to approach the study of one or more programming languages on a solid basis."
+   ],
+   "prerequisites": [],
+   "content": [
+    "Chapter 1. Fundamental concepts",
+    "– Data and results of a program",
+    "– How a computer works",
+    "– Notions of algorithm and algorithmics",
+    "– Definitions",
+    "– Practice of algorithmics",
+    "– Fundamental problems in algorithmics",
+    "Chapter 2. Basic concepts and instructions",
+    "– Variables, constants and types",
+    "– Definitions, declaration of variables",
+    "– Algorithmic operators",
+    "– General syntax of an algorithm",
+    "– Elementary instructions: input, output (display), assignment",
+    "– Simulation of an algorithm",
+    "Chapter 3. Control structures and iterations",
+    "– Conditional structures: simple conditional, nested conditionals, multiple-choice selection",
+    "– Iterations: the “For” loop; the “While … Do” structure; the “Repeat … Until” or “Repeat … while” structure",
+    "– The problem with a loop: you have to get into it and, above all, get out of it",
+    "Chapter 4. Subprograms",
+    "– Presentation and terminology",
+    "– Procedures and functions",
+    "– Local and global variables",
+    "– Formal parameters (input and/or output)",
+    "– Benefits of subprograms: modular programming; easier program debugging",
+    "Chapter 5. Arrays",
+    "– Introductory examples",
+    "– One-dimensional arrays: definition; declaration; constant array; definition of an array type (synonym); use of arrays through indices",
+    "– Two-dimensional arrays: definition and declaration; use",
+    "Chapter 6. Structured types and records",
+    "– Introduction",
+    "– Declaration of a structured type",
+    "– Handling records: access to the fields of a record; a record as a field of a structure; an array as a field of a structure; arrays of records (or tables); a table as a field of a structure",
+    "– 6.5 Records as parameters",
+    "Chapter 7. Search problems",
+    "Chapter 8. Files",
+    "– Definition and organization",
+    "– Types of files",
+    "– Structure of records",
+    "– Operations on files (creation, reading/writing)",
+    "– Use of structured data"
+   ],
+   "methods": [],
+   "keywords": "Algorithmics, Algorithm, Instruction, structure, type, abstract type",
+   "references": [
+    "http://www.pise.info/algo/introduction.htm http://serecom.univ-tln.fr/cours/index.php/Algorithmie Course by J. Henriet: http://julienhenriet.olympe-network.com/Algo.html http://xkcd.com, http://xkcd.free.fr"
+   ]
+  },
+  "ECP1011": {
+   "objectives": [
+    "Upon completion of the course, students will be able to:",
+    "– Define the notion of the digital economy and its main components;",
+    "– List the strengths of digital media and services compared with analog media and services;",
+    "– Describe value-added interactive applications that bring about digital disruptions;",
+    "– Assess the relative turnover of the various digital applications by sector;",
+    "– Assess how the various regulations in the field promote or constrain the development of innovations;",
+    "– Analyze the specific challenges for Cameroon and the African continent."
+   ],
+   "prerequisites": [],
+   "content": [
+    "The transition from analog to digital",
+    "– The strengths of digital compared with analog",
+    "The three sectors of the digital economy",
+    "– The computer and telecommunications industry",
+    "– Zero-marginal-cost services",
+    "– Digital disruption in traditional sectors",
+    "New growth sectors of the digital economy",
+    "Zero-marginal-cost digital services (digital audiovisual, e-commerce, mobile money, social networks, etc.)",
+    "Digital disruption in traditional sectors (agriculture, transport, tourism, health, education, administration, etc.)",
+    "Comparative study of different countries: the “digital divide”",
+    "Challenges specific to Africa",
+    "– African success stories",
+    "– Winning applications",
+    "– A “digital plan” for Cameroon?",
+    "Sectors concerned, with job and profit niches:",
+    "– Marketing communication; Distribution, HRM, Consumption, P2P"
+   ],
+   "methods": [
+    "Case studies",
+    "Comparative use of interactive applications",
+    "Database research",
+    "Presentations by professionals on the impact of the digital economy in their sector",
+    "– Companies: MTN, Orange, Banks (UBA, Société Générale), Insurance (Activa), Technology (CFAO), GICAM, Chamber of Commerce, Single Window for Foreign Trade, Cultural institutes (IFC, Goethe Institut).",
+    "– Public institutions: MINPOSTEL, ART.",
+    "– (Non-exhaustive list)."
+   ],
+   "keywords": "economy, transition from analog to digital, strengths of digital compared with analog, challenges",
+   "references": [
+    "https://cours.unjf.fr/course/view.php?id=137 https://www.reseaucerta.org/sites/default/files/scenarioTh13EcoNumerique_professeur_0.pdf http://rdorat.free.fr/Enseignement/EcoNum/I_Intro/Introduction.pdf http://www.assisesdunumerique.fr/"
+   ]
+  },
+  "MAP1011": {
+   "objectives": [
+    "This course presents the mathematical analysis tools used in computer science."
+   ],
+   "prerequisites": [],
+   "content": [
+    "1. Sequences of real or complex numbers",
+    "2. Limits and continuity",
+    "3. Derivatives, Taylor's formula, etc.",
+    "4. Riemann integration",
+    "5. Some common functions",
+    "6. Calculation of antiderivatives",
+    "7. Improper integrals",
+    "8. Parametric curves and limited expansions",
+    "9. Differential equations",
+    "10. Functions of several variables",
+    "11. Review and further topics in integral calculus (change of variable, multiple integrals, etc.)",
+    "12. Normed vector spaces: topology and convergence",
+    "13. Function spaces",
+    "14. Series and sequences of functions",
+    "15. Power series, Fourier series. Fourier transform, discrete Fourier transform and z-transform.",
+    "16. Application to the sampling of functions and Shannon's theorem"
+   ],
+   "methods": [],
+   "keywords": "sequence, Taylor, antiderivative, limits, vector space",
+   "references": [
+    "Mathématiques pour l'informatique - Exercices & Problèmes, paperback, 9 July 2008, by Jacques Vélu, Geneviève Avérous, Isabelle Gil, Françoise Santi. Mathématiques pour l'informatique - Licence 1 & 2 Informatique, paperback, 25 October 2013, by Skander Belhaj, Anis Ben Aïssa"
+   ]
+  },
+  "MAP1021": {
+   "objectives": [
+    "The aim of the course is to give students the foundations of mathematical reasoning. At the end of the course, the student will be able to carry out a direct proof, an indirect proof (by contradiction and by contraposition) and a proof by induction. The student will also be able to carry out combinatorial reasoning."
+   ],
+   "prerequisites": [],
+   "content": [
+    "1. Logic of compound statements",
+    "2. Logic of quantified statements",
+    "3. Proof methods and number theory",
+    "4. Mathematical induction",
+    "5. Combinatorics",
+    "– 5.1 Principles",
+    "– 5.2 Inequality principle",
+    "– 5.3 Inclusion-exclusion principle",
+    "– 5.4 Addition and subtraction method"
+   ],
+   "methods": [],
+   "keywords": "Logic, Proof",
+   "references": [
+    "Hassan Boualem, Robert Brouzet, Bernhard Elsner, Laurent Kaczemarek, and Denis Pennequin. Mathématiques L1. Pearson education, 2007. Daniel Lascar and René Cori. Logique mathématique. Masson, 1993."
+   ]
+  },
+  "LAP1011": {
+   "objectives": [
+    "Introduction and consolidation of the basic lexical and grammatical structures of the English language, in order to reach the foundation of language and interaction skills expected at the pre-intermediate level."
+   ],
+   "prerequisites": [],
+   "content": [
+    "use a series of phrases or expressions to describe in simple terms my family and other people, my living conditions, my current or recent education",
+    "communicate in simple and routine tasks requiring only a simple and direct exchange of information on familiar topics and activities",
+    "understand very frequent expressions and vocabulary relating to what concerns me most directly",
+    "find predictable information in contemporary documents; write short, simple messages related to everyday life"
+   ],
+   "methods": [],
+   "keywords": "Reading, communicating fluently, writing",
+   "references": [
+    "Apprendre l'Anglais : Niveau débutants-A2 by Anthony Bulger, 17 August 2017 Cahier d'exercices en anglais : Faux-Débutants by Collectif, 9 April 2019"
+   ]
+  },
+  "HUP1011": {
+   "objectives": [
+    "This course aims to introduce students to taking the ethical dimension into account in the management of companies embedded in a complex, dynamic and global environment. At the end of this course, the student should:",
+    "– understand the universe and constraints of social responsibility (and sustainable development) and the widening of managerial responsibilities,",
+    "– be able to recognize ethical problems and appreciate the tensions between the different levels of corporate responsibility,",
+    "– be able to draw on principles of ethical reasoning to analyze these problems,",
+    "– be able to formulate, analyze and defend decisions from an ethical standpoint,",
+    "– question their own sense of ethics and test it through exchanges with those around them."
+   ],
+   "prerequisites": [],
+   "content": [],
+   "methods": [],
+   "keywords": "human thought, philosophical reflection, conscience",
+   "references": [
+    "http://agsas-ad.fr/arch/ https://la-philosophie.com/films-philosophiques"
+   ]
+  },
+  "INP1052": {
+   "objectives": [
+    "Present the core concepts of object-oriented programming and their implementation in the Java language. This course gives participants a complete overview of its fields of application. This extremely practical course presents the main utility classes needed for basic algorithms, input/output management, interface creation and database access.",
+    "At the end of this Java course, participants will be able to deepen their knowledge on their own."
+   ],
+   "prerequisites": [
+    "Developers with little or no experience of object-oriented programming"
+   ],
+   "content": [
+    "Objectives of OOP",
+    "Comparison of procedural and object-oriented languages",
+    "The foundations of object-oriented programming",
+    "– Classes",
+    "– Objects",
+    "– Inheritance",
+    "– Polymorphism",
+    "Getting started with Java (installing the environment, JVM, etc.)",
+    "Data types and operators",
+    "– Primitive types",
+    "– Arithmetic and relational (comparison) operators",
+    "– Arrays",
+    "– Character strings (String)",
+    "Input/output management in Java",
+    "Control statements",
+    "– If, switch, while, for, break, continue",
+    "Classes, attributes and methods",
+    "– Access control to class members",
+    "– Keywords new, this, static",
+    "– Object references (object as a method parameter)",
+    "Inheritance and packages",
+    "Exception handling",
+    "Graphical interface: introduction to Swing (basic components)",
+    "Each part will be punctuated by programming exercises. The NetBeans or Eclipse IDEs are recommended for this purpose."
+   ],
+   "methods": [],
+   "keywords": "OOP, class, objects, Inheritance, polymorphism, primitive types",
+   "references": [
+    "Books: — Programmer en Java, e Edition, Claude Delannoy, Eyrolles, — the Java Tutorial : A Short Course on the Basics, th Edition, Collectif, Prentice Hall, — Effective Java, 2nd Edition, Joshua Bloch, Prentice Hall, — Java in a nutshell, 5th edition, David Flanagan, O’Reilly, Websites: — The official Java site, http://www.oracle.com/technetwork/java/index.html — The Java tutorial, http://docs.oracle.com/javase/tutorial/ — the JDK API, http://docs.oracle.com/javase/7/docs/api/ — A French developers' site, http://www.javafr.com/ — The JavaWorld site, http://www.javaworld.com — http://www.emse.fr/~picard/cours/1A/java"
+   ]
+  },
+  "INP1062": {
+   "objectives": [
+    "This teaching unit aims to introduce students to programming and structured design."
+   ],
+   "prerequisites": [],
+   "content": [
+    "A little history",
+    "Compilation",
+    "The elementary components of C",
+    "Structure of a C program",
+    "Predefined types",
+    "Constants",
+    "Operators",
+    "Conditional branching instructions",
+    "Loops",
+    "Unconditional branching instructions",
+    "Standard input-output functions",
+    "Composite types",
+    "Files",
+    "Pointers"
+   ],
+   "methods": [],
+   "keywords": "Compiler, operators, loops, functions, files, pointers",
+   "references": [
+    "MILLER, Lawrence H. and Alexander E. QUILICI. The Joy of C – Programming in C, 3rd edition, John Wiley & Sons. 1997. KOENIG, Andrew. C traps and pitfalls, 5th edition, Addison-Wesley, 1989. HARBISON III, P. SAMUEL & Guy L. STEELE Jr. C – A reference manual, 5th edition, Prentice Hall, 2002."
+   ]
+  },
+  "INP1082": {
+   "objectives": [
+    "Introduction to the design and implementation of abstract data types and to the complexity analysis of data structures. Particular attention will be given to abstraction."
+   ],
+   "prerequisites": [],
+   "content": [
+    "1. Search algorithms",
+    "2. SORTING ALGORITHMS",
+    "– Selection sort",
+    "– Insertion sort",
+    "– Bubble sort",
+    "– Other sorts",
+    "3. Stacks",
+    "4. Queues",
+    "5. Lists",
+    "6. Trees",
+    "7. Graphs"
+   ],
+   "methods": [],
+   "keywords": "Search, Sorts, stacks, queues, linked lists, trees, graphs",
+   "references": [
+    "Informatique et algorithmique, Prentice-Hall International, InterEditions, 1986, GOLDSCHLAGER, Andrew LISTER, ISBN: 2-7296-0127-9. Algorithms & Data Structure, Prentice-Hall International Editions, 1986, Niklaus WIRTH, ISBN: 0-13-021999-1. Structures de données et algorithmes, Addison-Wesley Europe, InterEditions, 1987, Alfred AHO, John HOPCROFT, Jeffrey ULLMAN, ISBN: 2-7296-0194-5. Design Patterns – Elements of Reusable Object-Oriented Software, Addison-Wesley, 1995, Erich GAMMA, Richard HELM, Ralph JOHNSON, John VLISSIDES, ISBN: 0-201-63361-2"
+   ]
+  },
+  "INP1072": {
+   "objectives": [
+    "Our society is in the information age, and the engineer must be able to draw all the practical consequences from this in his or her activities within the company. The objective of this course is to provide the future manager/engineer with the conceptual and practical knowledge that will enable him or her to better understand the information systems (IS) encountered in the company, but also to propose changes to these systems or even to seize the opportunity to design new ones, better suited to supporting his or her professional activities. After introducing the concept of IS, proposing a typology and defining the specific features of their engineering, the course deals with an IS design method: Merise. The modeling framework and the approach recommended by this method for specifying ISs are presented and their implementation is illustrated by a case study. Finally, the course addresses object-oriented specification with an introduction to the OMT method and the UML notation, whose implementation is also illustrated on a case."
+   ],
+   "prerequisites": [],
+   "content": [
+    "1. Information systems (review)",
+    "2. Notion of system (review)",
+    "3. Application to the company",
+    "4. IS: definition, representation, architecture",
+    "5. The Merise model",
+    "6. Conceptual data model",
+    "7. Processing design model",
+    "8. Organizational processing model",
+    "9. Validation",
+    "10. Logical relational data model",
+    "11. Case study"
+   ],
+   "methods": [],
+   "keywords": "IS, IS architecture, Merise, UML",
+   "references": [
+    "1. D. NANCI, B. ESPINASSE with the collaboration of B. COHEN, H. HECKENROTH, J-C ASSELBORN, “Ingénierie des systèmes d'information : MERISE 2°génération”, 4th edition, 2001, Vuibert Informatique éditeur (ISBN: 2-7117-8674-9).",
+    "2. P.-A. MULLER and N. GAERTNER, “Modélisation objet avec UML”, Eyrolles, 1997-2000 (ISBN: 2-212-091222).",
+    "3. J. RUMBAUGH, M. BLAHA, W. PREMERLANI, F. EDDY, W. LORENSEN, “OMT : Modélisation et conception orientées objet”, Masson, 1994 (ISBN: 2-225-84684-7)."
+   ]
+  },
+  "INP1092": {
+   "objectives": [
+    "Identify the components of Boolean algebra",
+    "Read and write a Boolean logic function",
+    "Reduce logic equations",
+    "Use Karnaugh maps"
+   ],
+   "prerequisites": [],
+   "content": [
+    "Definition",
+    "Introduction",
+    "Logic functions (AND, OR, NOT)",
+    "Rules of Boolean algebra",
+    "De Morgan's theorem",
+    "Simplification of logic functions"
+   ],
+   "methods": [],
+   "keywords": "Combinational logic. Elementary logic gates. Sequential logic, De Morgan's theorem",
+   "references": [
+    "1. Brown & Vranesic, “Fundamentals of Digital Logic with VHDL Design”. McGraw-Hill 2000.",
+    "2. Harvey & Sawan, “Systèmes logiques 1”. Polytechnique 1999. (manual from a former course / available on the Internet site)",
+    "3. Mano, “Digital Design”, 3rd edition. Prentice-Hall 2002.",
+    "4. Marcovitz, “Introduction to Logic Design”, 2nd edition. McGraw-Hill 2005.",
+    "5. Roth, “Fundamentals of Logic Design”, 5th edition. Thomson Brooks-Cole 2004."
+   ]
+  },
+  "MAP1032": {
+   "objectives": [
+    "The aim of the course is to deepen the foundations of discrete mathematics. It enables the student to master the discrete mathematics concepts encountered in the Bachelor's cycle. This course continues the first-year course. At the end of the course, the student will master permutations, combinations, graphs and generating series."
+   ],
+   "prerequisites": [],
+   "content": [
+    "1. Recurrence methods",
+    "– 1.1 Motivation",
+    "– 1.2 Solving recurrence equations",
+    "– 1.3 Stirling's formula",
+    "– 1.4 Generating series",
+    "2. Congruences",
+    "– 2.1 Bézout's identity, integers modulo n",
+    "– 2.2 The multiplicative group (Z*n, .n), modular arithmetic",
+    "– 2.3 Chinese remainder theorems, power of an element",
+    "– 2.4 Solving modular linear equations",
+    "3. Graph theory",
+    "– 3.1 Definitions",
+    "– 3.2 Representation of graphs",
+    "– 3.3 Paths and connectivity",
+    "– 3.4 Trees and arborescences",
+    "– 3.5 Planar graphs",
+    "– 3.6 Graph coloring, cliques and stable sets",
+    "– 3.7 Graph traversals",
+    "– 3.8 Shortest paths",
+    "– 3.9 Minimum spanning trees"
+   ],
+   "methods": [],
+   "keywords": "recurrence, generating series, graph",
+   "references": [
+    "1. Cours de Mathématiques. Jean Marie ARMAUDIEZ, DUNOD (1991). 2. Éléments d’Analyse. Jean Marie MONIER DUNOD (2008).",
+    "3. Les méthodes et exercices de Mathématiques MPSI. Jean Marie Monier, (2008)",
+    "4. Exercices résolus des compléments d’analyse du cours de Mathématiques. Jean Marie ARMAUDIEZ, DUNOD (1995).",
+    "5. Cours de Mathématiques Spéciales, topologie, Tome",
+    "3. Rami E Deschamps, C. Odoux Masson (1991).",
+    "6. Mathématiques analyse en 30 fiches, Daniel Fredon, Frederic Bertrand DUNOD (2009)"
+   ]
+  },
+  "COP1012": {
+   "objectives": [
+    "Upon completion of the training, students will be able to:",
+    "– Differentiate between the various modes of communication and their respective effectiveness",
+    "– List the various media that can be used and the context in which each is appropriately used",
+    "– Differentiate between the conditions of use of the various languages and codes",
+    "– Communicate effectively orally in different contexts (small group, class, assembly, etc.); thesis defense, recruitment, conference, etc.",
+    "– Correctly draft the documents expected of a manager in an organization: briefing note, meeting minutes, survey report, preliminary study, etc.",
+    "– Choose the right audio-scripto-visual codes according to the nature of the communication (Website, PowerPoint presentation, video clip, etc.)"
+   ],
+   "prerequisites": [],
+   "content": [
+    "The notion of language",
+    "The functions of language",
+    "Language and Code",
+    "Code and media",
+    "Typology of available media and the originality of digital media",
+    "The audio-scripto-visual and its rules",
+    "Oral communication and its basic rules",
+    "Written communication and its basic rules",
+    "Multimedia communication and its basic rules"
+   ],
+   "methods": [
+    "Critical work in small groups on documents to acquire basic notions",
+    "Presentations in varied contexts, writing of various kinds of written documents, design and production of multimedia documents or applications.",
+    "Interaction with professionals (administrators, journalists, consultants, artists, graphic designers, etc.)"
+   ],
+   "keywords": "",
+   "references": []
+  },
+  "LAP1022": {
+   "objectives": [
+    "take ownership of and consolidate B1-level vocabulary and grammatical structures",
+    "know how to communicate in familiar everyday situations"
+   ],
+   "prerequisites": [],
+   "content": [
+    "Be able to:",
+    "understand the main points when clear, standard language is used and the subjects are familiar ones concerning work, school, leisure, etc.",
+    "understand texts written mainly in everyday language",
+    "take part, without preparation, in a conversation on familiar subjects, subjects of personal interest or those concerning daily life",
+    "briefly give reasons and explanations for my opinions or plans",
+    "write a simple, coherent text on familiar subjects or subjects of personal interest"
+   ],
+   "methods": [],
+   "keywords": "Reading, communicating fluently, writing",
+   "references": [
+    "Apprendre l'Anglais : Niveau débutants-A2 by Anthony Bulger, 17 August 2017 Cahier d'exercices en anglais : Faux-Débutants by Collectif, 9 April 2019"
+   ]
+  },
+  "HUP1022": {
+   "objectives": [
+    "This course aims to introduce students to taking the ethical dimension into account in the management of companies embedded in a complex, dynamic and global environment. At the end of this course, the student should:",
+    "understand the universe and constraints of social responsibility (and sustainable development) and the widening of managerial responsibilities,",
+    "be able to recognize ethical problems and appreciate the tensions between the different levels of corporate responsibility,",
+    "be able to draw on principles of ethical reasoning to analyze these problems,",
+    "be able to formulate, analyze and defend decisions from an ethical standpoint,",
+    "question their own sense of ethics and test it through exchanges with those around them."
+   ],
+   "prerequisites": [],
+   "content": [],
+   "methods": [],
+   "keywords": "human thought, philosophical reflection, conscience",
+   "references": [
+    "http://agsas-ad.fr/arch/ https://la-philosophie.com/films-philosophiques"
+   ]
+  },
+  "INP2103": {
+   "objectives": [
+    "The comparison of algorithms is approached through the introduction of complexity-measurement tools. More elaborate abstract data structures are covered. The sorting and searching problems are treated as a whole to illustrate the notions of complexity and data structure."
+   ],
+   "prerequisites": [],
+   "content": [
+    "1. Introduction to complexity (Landau notation, time complexity, space complexity, models for measuring complexity)",
+    "2. Tools for measuring asymptotic complexity",
+    "3. The complexity computation model",
+    "4. Analysis and comparison of search algorithms (simple and advanced) in arrays or linked lists.",
+    "5. Comparison of implementations of abstract data structures (stack, queue, etc.)",
+    "6. Analysis and comparison of sorting algorithms (simple and advanced, counting sort, Shell sort, merge sort, quicksort, heapsort)",
+    "7. Abstract data structures (binary trees, n-ary trees, binary search trees, heaps) and complexity of the algorithms that manipulate abstract structures"
+   ],
+   "methods": [],
+   "keywords": "Complexity, abstract type, Sorts",
+   "references": [
+    "Cormen, Leiserson, Rivest, “Introduction à l’algorithmique”, (available at the university library) a reference work in algorithmics, C. Durr, J-J Vie, “Programmation Efficace. Les 128 Algorithmes Qu’Il Faut Avoir Compris et Codés en Python au Cours de sa Vie” J. Kleinberg & E. Tardos, “Algorithm design”"
+   ]
+  },
+  "INP2113": {
+   "objectives": [
+    "The aim of this course is to present the main stages of an approach to modeling an enterprise information system. It is organized around learning a process for modeling information systems. In particular, the course deals with how to derive the architecture of the environment (i.e. the specification of user usages) and the functional architecture (i.e. the organization of internal functionalities) of an information system. It relies on the UML (Unified Modelling Language) language to represent these various architectural views."
+   ],
+   "prerequisites": [],
+   "content": [
+    "1 Introduction",
+    "2 Methodology: what is it for?",
+    "– Problems and constraints of software engineering",
+    "– Development cycles",
+    "– Division into activities",
+    "– Life-cycle models",
+    "– Conclusion on methodology",
+    "3 General presentation of UML",
+    "– Unified: history of design methods",
+    "– Modeling: analysis and design (Analysis; Design; Modeling)",
+    "– Language: methodology or modeling language",
+    "– The different UML views and diagrams",
+    "4 The use case diagram (functional view)",
+    "– Use cases",
+    "– Links between use cases: uses and extends",
+    "5 The class diagram (structural view)",
+    "– Introduction to the class diagram",
+    "– The different levels of description",
+    "– Package diagrams",
+    "– Description of a class",
+    "– Attributes",
+    "– Operations",
+    "– Interfaces",
+    "– Associations",
+    "– Cardinalities (or multiplicities)",
+    "– Attributes and association classes; qualifiers",
+    "– Derived associations and attributes",
+    "– Adding constraints and rules",
+    "– Subtypes and generalization",
+    "– Aggregation and composition",
+    "– Parametric classes",
+    "6 Sequence diagrams (functional view)",
+    "7 State diagrams (dynamic view)",
+    "– States and transitions",
+    "– Actions and activities",
+    "– Example: state diagram of an alarm clock",
+    "– Special events",
+    "– Scheduling",
+    "– Hierarchical diagrams",
+    "– Parallelism and synchronization",
+    "– The activity diagram (dynamic view)",
+    "8 Approach to using UML",
+    "– Using the language to model",
+    "– An iterative process",
+    "– Use cases, class diagrams and packages",
+    "– A language that is too rich?",
+    "– Skeleton generation",
+    "– Reverse engineering",
+    "– Notation conventions and clean coding of a class",
+    "– Notation conventions",
+    "– Comments",
+    "– Extending UML: stereotypes",
+    "– Conclusion"
+   ],
+   "methods": [],
+   "keywords": "UML, Class diagram, use case diagram, state transition, sequence and state diagram",
+   "references": [
+    "UML 2 par la pratique : Etudes de cas et exercices corrigés, Pascal Roques, Eyrolles, 2009 UML 2 Analyse et conception, Josepha Gabay, David Gabay, Dunod, 2008. UML en action, par Pascal Roques, Franck Vallée ; ISBN 2-212-09127-3 ; Editions Eyrolles Modélisation objet avec UML ; par Pierre-Alain Muller ; ISBN 2-212-08966-X ; Editions Eyrolles De Merise à UML ; par N. Kettani, D. Mignet, P. Paré, C. Rosenthal-Sabroux ; ISBN 2-212-08997-X ; Editions Eyrolles"
+   ]
+  },
+  "INP2123": {
+   "objectives": [
+    "This course aims to give the student an applied knowledge of programming and of the object-oriented philosophy. Applied knowledge will mean both the knowledge needed to understand how systems developed according to the principles of the object-oriented model work, and the know-how required to benefit from them oneself in a development context."
+   ],
+   "prerequisites": [],
+   "content": [
+    "Interfaces",
+    "Input/Output management",
+    "– Character streams",
+    "– Sequential and direct-access files",
+    "Database access (JDBC)",
+    "Threads",
+    "– Creation",
+    "– Synchronization",
+    "– Inter-thread communication",
+    "JavaFX: concept and use"
+   ],
+   "methods": [],
+   "keywords": "",
+   "references": [
+    "The Java Programming language fourth edition AW Ken Arnold, James Gosling, David Holmes http://mindview.net/Books/TIJ4 http://java.sun.com/docs/index.html"
+   ]
+  },
+  "MAP2043": {
+   "objectives": [
+    "The general objective of the course is to familiarize the student with the basic concepts and tools of matrix algebra and of linear algebra. You should be able to use them in the different contexts in which they appear. In particular, you must learn to solve systems of linear equations using different matrix methods. The objective of the course is also to ensure that the notions studied in the course are well understood by the students."
+   ],
+   "prerequisites": [],
+   "content": [
+    "1. Matrix calculus",
+    "2. Solving systems of linear equations",
+    "3. Finite-dimensional vector spaces and linear maps",
+    "4. Geometric transformations",
+    "5. Examples of matrix reduction",
+    "6. Cost and robustness of pivoting methods"
+   ],
+   "methods": [],
+   "keywords": "Matrix, linear system, vector space",
+   "references": [
+    "Hage, Algèbre linéaire M 121; cours et exercices; Libanographe. Jacques Pichon, Algèbre linéaire, cours et conseils de travail, Exercices et problèmes corrigés; Collection Ellipses. Claude Deschamps, André Warusfel et al., Mathématiques 2eme année MP, MPSI, PC, cours et exercices corrigés; collection J'intègre, Ed. Dunod."
+   ]
+  },
+  "INP2133": {
+   "objectives": [
+    "The aim of this course is to introduce the concept of a database and the DBMS (Database Management System) tool. The focus is essentially on “relational” databases and DBMSs. Emphasis is placed on the design of a good schema for a centralized (non-distributed) relational database and on the use of DBMSs to implement and exploit it. After reviewing the different types of file organization and exploitation, the benefits of databases and the objectives of DBMSs are developed. With reference to the ANSI/SPARC report, the different levels of description of a database (conceptual, logical and physical) are defined. The Entity-Relationship model is then presented, followed, in more detail, by CODD's Relational model, with emphasis on the design of a good database schema (functional dependencies, normalization theory, etc.). The transition from the Entity-Relationship model to the Relational model is studied. Data manipulation in the Relational model is then addressed by presenting relational algebra and calculus as well as the resulting languages, QUEL, QBE and above all SQL."
+   ],
+   "prerequisites": [],
+   "content": [
+    "The relational model (concepts, integrity constraints, functional dependencies)",
+    "Relational algebra",
+    "SQL (Structured Query Language): data manipulation language, data definition language",
+    "Approach to database design: conceptual data model and translation to the relational model",
+    "Elements on query testing Implementation arrangements:",
+    "Rely on a database management system (DBMS) and its tools (loading, data dictionary, etc.)"
+   ],
+   "methods": [],
+   "keywords": "DBMS, CDM, Relational algebra, SQL",
+   "references": [
+    "1 - Gardarin G., “Bases de données objet et relationnel”, Edition Eyrolles, 1999 (ISBN: 2-212-09060-9). 2 - Nanci D., Espinasse B., “Ingénierie des systèmes d'information : MERISE 2°génération”, Vuibert Informatique, 4°édition, 2001 (ISBN: 2-7117-8674-9)."
+   ]
+  },
+  "REP2013": {
+   "objectives": [
+    "The aim of this course is to give you the essential notions for a good understanding of networks. By the end of this module you must be able to explain what a network is, what it is made of, how computers can communicate with each other, describe the different types of media, and describe network equipment and how it operates. You must also be able to set up a basic local and wireless network, define a routing protocol and troubleshoot a local network. To do so, it is essential to work frequently. For good understanding, hands-on work with real equipment is indispensable."
+   ],
+   "prerequisites": [],
+   "content": [
+    "Chapter 1: Computer network concepts",
+    "Chapter 2: Main elements of a network",
+    "Chapter 3: Network technology",
+    "Chapter 4: Transmission media",
+    "Chapter 5: The OSI and TCP/IP models",
+    "Chapter 6: MAN and WAN network protocols",
+    "Chapter 7: Middle- and upper-layer protocols",
+    "Chapter 8: Network services",
+    "Chapter 9: Network troubleshooting",
+    "In the labs, the following tools are required:",
+    "Virtualization: VirtualBox, VMware",
+    "Network emulator: GNS3",
+    "Operating systems: Windows (7, 2008R2 Server and 8.1), Ubuntu 16.04 LTS and Ubuntu 16.04 Server"
+   ],
+   "methods": [],
+   "keywords": "LAN, MAN and WAN networks, Topology, OSI, ISO, TCP/IP",
+   "references": [
+    "Claude Servin, Réseaux et Télécoms, Ed. Dunod 2009 Guy Pujolle, Les réseaux, Ed. Eyrolles 2014 Romain Guichard, Apprenez le fonctionnement des réseaux TCP/IP 2013 José Dordoigne, Réseaux informatiques. Ed. eni 6ème Editions 2016"
+   ]
+  },
+  "INP2143": {
+   "objectives": [
+    "This course aims to give the student knowledge of the basic functions of an operating system and the skills to operate in a modern system."
+   ],
+   "prerequisites": [],
+   "content": [
+    "1. Multiprogramming",
+    "2. Heavyweight and lightweight processes",
+    "3. Problems of resource access, deadlock and inter-process communication",
+    "4. Process scheduling",
+    "5. Classic operating-system problems: the dining philosophers problem, the readers/writers problem, the sleeping barber problem",
+    "6. Distributed file systems, virtual file systems",
+    "7. Peripheral management: hardware and software aspects",
+    "8. Security in operating systems",
+    "9. Operating systems for embedded systems: characteristics and constraints",
+    "10. Notion of hardware and software server",
+    "11. Hardware characteristics of servers, installation, disk configuration, network configuration, advanced partitioning, RAID",
+    "12. Software servers: user management, task automation, disk and file management (file access, access rights, disk quotas), logs, archiving and backup, brief review of TCP/IP, DHCP service, DNS service, e-mail, HTTP service, file sharing, FTP service, NFS service, directory service, proxy service, Windows-Linux sharing with SAMBA, print service, collaborative work: CVS, virtualization, network filtering: the iptables tool",
+    "16. Windows-Linux with SAMBA, print service, collaborative work: CVS, virtualization, study and description of a large distributed/multi-user system (UNIX/Linux or NETWARE)",
+    "17. In-depth study of a multitasking system (WINDOWS-2012/2015 type) with emphasis on system administration options.",
+    "18. Advanced study and description of a single-user system (DOS/home Windows type, Mac OS, etc.)"
+   ],
+   "methods": [],
+   "keywords": "linux, Unix, resource management, process management, raid, security, processor",
+   "references": [
+    "Modern operating Systems, 3rd edition, Andrew S. Tanenbaum, published by Pearson Education, Prentice-Hall, 2008. Systèmes d’exploitation, 3ième édition, A. S. Tanenbaum, published by Pearson Education, Prentice Hall, 2008 Operating System Concepts, A. Silberschatz, P.B. Galvin & G. Gagne, published by John-Wiley, 2001. Principes appliqués des systèmes d’exploitation avec Java, A. Silberschatz, P. B. Galvin & G. Gagne"
+   ]
+  },
+  "LAP2033": {
+   "objectives": [
+    "improve one's ability to express oneself in English in everyday and professional communication situations in predictable circumstances",
+    "Express an argument and defend an opinion",
+    "Give a professional presentation (project, product, service)",
+    "Communicate independently with native speakers in meetings.",
+    "Understand and use the media (print press, Internet).",
+    "acquire more advanced vocabulary and grammatical structures"
+   ],
+   "prerequisites": [],
+   "content": [
+    "ORAL",
+    "Present one's professional environment; handle files in one's field of activity by telephone; speak effectively in meetings",
+    "WRITTEN",
+    "Understand a press article in a professional field; write meeting minutes. Translate professional documents into French.",
+    "LEARNING METHODS",
+    "Alternation of theoretical explanations and practical applications: pronunciation and oral communication exercises; role plays.",
+    "VOCABULARY AND STRUCTURES",
+    "Use and understand vocabulary related to the field of activity or the assignment performed; complex language structures."
+   ],
+   "methods": [],
+   "keywords": "Expression, argumentation, communication, grammar",
+   "references": [
+    "Le Vocabulaire Anglais Courant B1 pré-intermédiaire - B2 Intermédiaire - lycéens, étudiants, adultes Guide simplifié de la phonétique anglaise - livre broché - 4èmes, 3èmes, lycéens, étudiants, adultes, enseignants"
+   ]
+  },
+  "HUP2033": {
+   "objectives": [
+    "Our modes of development, the globalization of trade, environmental, social or financial disorders, the hopes or fears raised by technological innovations... these are all subjects that increasingly give rise to individual or collective debates and to personal or societal ethical questioning.",
+    "This course aims to give the student all the ethical foundations for a good education, a good understanding and a complete human formation.",
+    "It addresses good and evil, and the values and behaviors of individuals or communities. However, it stresses the relations between people with regard to goods and services on the one hand, and the relations between people themselves when grouped in associations, clubs and development mutual societies on the other."
+   ],
+   "prerequisites": [],
+   "content": [
+    "Ethical foundations and development for a good education and a complete human formation.",
+    "General presentation of the problem of development and of the ethical issues it raises. Problems of: global warming, depletion of resources, water shortage, geostrategic consequences, technology transfer, the situation of the countries of the South, globalization of the economy, degrowth theory, etc."
+   ],
+   "methods": [],
+   "keywords": "ethics, sustainable development, good, evil, common good",
+   "references": [
+    "Ethique et développement et économie générale pour BTS 2 - Annales BTS et épreuves corrigés, by Lucas Pony Petit cours d'éthique et politique; Martin Provencher (Author), published February 2009, Essay (paperback)"
+   ]
+  },
+  "STP2033": {
+   "objectives": [],
+   "prerequisites": [],
+   "content": [
+    "A compulsory 4-week discovery internship, carried out during the first year.",
+    "It concerns all students admitted to INSTITUT SAINT JEAN after the baccalaureate and constitutes a first contact with professional life. During this internship, the student must hold a position and take part in a technical task. The internship is the subject of a written report and an oral presentation. The award of the credit unit takes into account the appraisal of the host company or university, the report and the oral presentation. OBJECTIVES:",
+    "The “technical internship” aims to allow the student to discover working life, the company, its organization and its modes of operation. It gives the student his or her first professional experience. Through the deliverables, it develops written and oral communication. PROGRAM:",
+    "be able to integrate into a professional environment and a work team",
+    "be able to carry out the requested activities professionally",
+    "be able to seek information on one's work environment (observation, exchanges) in order to understand how a company operates and, if possible, the role of an engineer",
+    "be able to present one's experience, in writing and orally, in a concise and clear manner"
+   ],
+   "methods": [],
+   "keywords": "",
+   "references": []
+  },
+  "MAP2054": {
+   "objectives": [
+    "The general objective of the course is to familiarize the student with the basic concepts and tools of matrix algebra and of linear algebra. You should be able to use them in the different contexts in which they appear. In particular, you must learn to solve systems of linear equations using different matrix methods. The objective of the course is also to ensure that the notions studied in the course are well understood by the students. The assimilation of theoretical knowledge goes hand in hand with the practical knowledge of the course. This course should foster the formation of a quick mind and the development of rigor, creativity and intellectual curiosity. These values will be of capital importance throughout your studies."
+   ],
+   "prerequisites": [],
+   "content": [
+    "1. Set theory",
+    "2. Group and subgroup theory",
+    "3. Monoids and Monads",
+    "4. Ring theory",
+    "5. Field theory",
+    "6. Coalgebra"
+   ],
+   "methods": [],
+   "keywords": "groups, subgroups; sets, Rings, Fields",
+   "references": [
+    "F Liret and D Martinais, Algèbre 1re année, 2ème édition, Dunod (2003) F Liret and D Martinais, Algèbre et Géométrie 2e année, 2ème édition, Dunod (2003)"
+   ]
+  },
+  "INP2154": {
+   "objectives": [
+    "In this course, an introduction to object-oriented programming in a “hybrid” language (C++) is given. At the end of the course the student must be able not only to propose an OO model for simple problems but also to translate any OO conceptual model into C++ code."
+   ],
+   "prerequisites": [],
+   "content": [
+    "Introduction",
+    "– History of C++",
+    "– Compilers",
+    "– the technical aspect",
+    "General concepts of programming",
+    "– The logic of programming",
+    "– The program: a sequence of instructions",
+    "– Processor, memory, binary language... the PC",
+    "Chapter 1: First steps in C++",
+    "– A very first program: the unavoidable “Hello World!”",
+    "– Variables and calculations",
+    "– Expressions",
+    "– Selection structures: first approach; going a little further",
+    "– Loops",
+    "– Functions",
+    "– scope of a variable",
+    "– Recursion",
+    "Chapter 2: Pushing C/C++ a little further...",
+    "– Arrays",
+    "– Structures, unions and enumerations of data",
+    "– Pointers",
+    "– Dynamic memory management",
+    "– The power of pointers: linked lists; trees",
+    "– Character strings",
+    "– Function overloading",
+    "– Basic file handling",
+    "– Splitting a program into several source files",
+    "– FriendOfMine: my personal address book",
+    "Chapter 3: C++ and Object-Oriented Programming",
+    "– Introduction: seeing the world in objects",
+    "– The concept of encapsulation",
+    "– Defining objects: classes",
+    "– Construction and destruction of an object",
+    "– Operator overloading",
+    "– Inheritance",
+    "– Virtual functions",
+    "– Polymorphism",
+    "– FriendOfMine 2: the object version"
+   ],
+   "methods": [],
+   "keywords": "",
+   "references": [
+    "ALBAHARI, JOSEPH & ALBAHARI, BEN; C# In a Nutshell, The Definitive Reference 5th Edition, O’Reilly, 2012. ISBN 978-1-449-32010-2 FREEMAN, ERIC & FREEMAN ELISABETH & AL.; Head First Design Patterns, O’Reilley Media, 2004. ISBN 978-05-96007126. http://www.research.att.com/~bs/whatis.pdf http://java.sun.com/docs/books/tutorial/java/concepts/index.html"
+   ]
+  },
+  "INP2164": {
+   "objectives": [
+    "This course presents the technologies for building dynamic websites, on the client side (JavaScript, Ruby on Rails) and on the server side (PHP, Ruby). Database and file management in the PHP and Ruby languages is covered."
+   ],
+   "prerequisites": [],
+   "content": [
+    "1. JavaScript",
+    "2. JavaScript event handling",
+    "3. Manipulation of JavaScript objects",
+    "4. Controlling forms with JavaScript",
+    "5. Understanding the syntax of the XML language",
+    "6. Writing well-formed and valid XML documents",
+    "7. The Apache project",
+    "8. MySQL, a few concepts",
+    "9. PHP",
+    "10. Ruby / Ruby on Rails",
+    "11. Web hosting",
+    "12. Website administration"
+   ],
+   "methods": [],
+   "keywords": "client-side web, server-side web, javascript, XML, php, mysql",
+   "references": [
+    "Programmation Web avec PHP – C. Lacroix, N. Leprince, C. Boggero, C. Lauer – éditions Eyrolles Vos premiers pas avec PHP 4 – J. Engels – éditions Eyrolles Grand livre PHP4 & MySQL – G. Leierer, R. Stoll – éditions Eyrolles http://www.php.net/ (Official PHP site) http://www.mysql.org/ (Official MySQL site)"
+   ]
+  },
+  "ECP2034": {
+   "objectives": [
+    "Here the student must understand what the digital economy is and grasp its legal, economic and technical challenges.",
+    "The skills in this field must enable the student to define the digital economy (including its size), to know its major players as well as the regulations. The student must be able to understand the necessary adaptation of law to technological change, in his or her field of competence, and to keep abreast of changes.",
+    "Finally, the student must master the various tools that are essential to the digital economy.",
+    "To this end, three stages are necessary: a general presentation, a presentation of the players and a presentation of the tools. The aim is to enable the student to identify the challenges, to understand the problems raised and to be able to adapt his or her response to these problems throughout his or her professional life."
+   ],
+   "prerequisites": [],
+   "content": [
+    "1. Basic notions",
+    "– a. Basic notions of microeconomics: organization of markets, notion of perfect competition, imperfect competition",
+    "– b. Some notions of financial and cost accounting, how the available data are constructed, analysis of companies",
+    "2. Principles of the digital economy",
+    "– a. Market organizations are considered, notably the organization of content markets.",
+    "– b. The principles of distribution are described.",
+    "– c. The investment approach is discussed and information is given on the specific features of investment in the digital economy.",
+    "– d. Description of the main business models of the digital economy",
+    "3. Some companies and some sectors of the digital economy",
+    "– a. The case of a few sectors or companies of the digital economy is studied more precisely.",
+    "– b. The case of Google, a company-sector",
+    "– c. The attempts at online banks",
+    "– d. History and organization of the telecommunications sector",
+    "4. Putting the organization of the digital economy into perspective",
+    "– a. The current organization of the digital economy rests on a set of factors, some historical, others technological, etc.",
+    "– b. Audience measurement, its role, the impact of advertising",
+    "– c. Content distribution, the current organization and its limits",
+    "Some questions addressed",
+    "1. Is there really a new economy?",
+    "2. How should the pricing of a digital service/good be set?",
+    "3. What is the advantage of being the first entrant?",
+    "4. How can an Internet business plan be validated?",
+    "5. How do the distribution of a service via the Internet and via traditional channels complement or compete with each other?",
+    "6. How can the profitability of an investment be assessed?"
+   ],
+   "methods": [],
+   "keywords": "",
+   "references": [
+    "Parkin, M., R. Bade et P. Gonzalez, Introduction à la microéconomie moderne, Éditions du renouveau pédagogique, 4e édition, 2010. Bailly JL. Et Buridant J., 2008, Histoire de la pensée économique, Bréal Cauchy M. et Dostaler G., 2015, Les grands auteurs de la pensée économique, Les petits matins éditions. Deleplace G. et Lavialle C., 2008, Histoire de la pensée économique, Dunod Deleplace G., 2009, Histoire de la pensée économique, Dunod Denis H., 2008, Histoire de la pensée économique, PUF thémis Généreux J., 2014, Economie politique",
+    "1. Introduction à l’analyse économique ;",
+    "2. Microéconomie ;",
+    "3. Macroéconomie, Hachette"
+   ]
+  },
+  "ECP2024": {
+   "objectives": [
+    "discover and understand, at the start of the program, how the various parts of the company operate",
+    "understand how organizations (particularly companies) function through their environment, structures and functions",
+    "understand the development and implementation of a company strategy",
+    "acquire the fundamentals of business management, including the basics of general accounting"
+   ],
+   "prerequisites": [],
+   "content": [
+    "definition of the organization, its role and place in the environment, structures, culture and power",
+    "the major functions of the company",
+    "diagnosis and strategic choices",
+    "review of themes covering all aspects of everyday applications for an industrial or commercial company: VAT, purchase and sales invoices, bills of exchange, depreciation, disposals, provisions, income statements, balance sheet, notes, intermediate management balances (SIG), self-financing capacity, working capital, working capital requirement",
+    "illustration through numerous real cases concerning the everyday life of a company"
+   ],
+   "methods": [],
+   "keywords": "",
+   "references": [
+    "Gérard CHARREAUX: Gestion financière, LITEC Alain MIKOL: Gestion comptable et financière, Que sais-je ? PUF Juliette PILVERDIER-LATREYTE: Finance d'entreprise, ECONOMICA Bruno SOLNIK: Gestion financière, NATHAN Hervé STOLOWY: Les tableaux de financement et de flux, Que sais-je ? PUF Pierre VERNIMMEN: Finance d'entreprise, DALLOZ"
+   ]
+  },
+  "INP2174": {
+   "objectives": [
+    "Students will be able to know: – The latest hacking techniques, to act and to protect oneself; – The techniques hackers use to enslave computers, smartphones and tablets; – Network attacks, and explain how they work; – The difference between a virus, a worm, a Trojan horse, etc. – The mechanisms for drawing up a security policy."
+   ],
+   "prerequisites": [],
+   "content": [
+    "Chapter 1: Computer threats",
+    "Chapter 2: Malware",
+    "Chapter 3: Attack and hacking techniques",
+    "Chapter 4: Wireless network security",
+    "Chapter 5: Web application security",
+    "Chapter 6: Security of laptops, smartphones and tablets",
+    "Chapter 7: Information systems security in the enterprise",
+    "In the labs, the following tools are required:",
+    "Virtualization: VirtualBox",
+    "Network emulator: GNS3",
+    "Operating systems: Kali Linux Rolling, Fedora Security 26, Windows 7 and 8, and Ubuntu 16.04 LTS"
+   ],
+   "methods": [],
+   "keywords": "Security, Virus, Network worms, Trojan horses, Logic bombs, Firewall, proxy, IDS, SSL, SSH, Secure http protocols, Certificates and electronic signature, IP address spoofing, Denial-of-service attacks",
+   "references": [
+    "S. Ghernaouti, Sécurité informatique et réseaux, 4ème édition, Dunod, 2013. J-F. Pillou, J-P. Bay, Tout sur la Sécurité informatique, 3ème édition, Dunod, 2013. M. T. Simpson, K. Backman, J. E. Corley, Hands-On Ethical Hacking and Network Defense, Course Technology, 2012. Mark Ciampa, Security+ Guide to Network Security Fundamentals. 4th edition. 2011. R. Panko, Sécurité des systèmes d’information et des réseaux, Pearson Education, 2004. D. Salomon, Foundations of Computer Security, Springer, 2006. H. F. Tipton, M. Krause, Information security management handbook, 5th edition, Auerbach, 2004. M. Bishop, Computer security: Art and science. Addison-Wesley, 2002. E. Skoudis, Counter hack: A step-by-step Guide to Computer Attacks and Effective Defenses, Prentice Hall, 2002. W. Stallings, Network security essentials, 2nd edition, Prentice-Hall, 2003. D. R. Stinson, Cryptography: Theory and practice. 2nd edition, CRC Press, 2002."
+   ]
+  },
+  "INP2184": {
+   "objectives": [
+    "Development of the student's autonomy and initiative skills",
+    "Development of teamwork abilities"
+   ],
+   "prerequisites": [],
+   "content": [
+    "The project must be of realistic scope so as to bring into play all the activities, tasks and constraints of running an industrial or service project, namely:",
+    "Drafting of specifications",
+    "Forming a team",
+    "Allocation and planning of tasks",
+    "Time and deadline management",
+    "Use of project management software and scheduling tools",
+    "Identification of constraints",
+    "Documentation, thesis and oral presentation",
+    "Content specific to the specialization:",
+    "Use of version control tools",
+    "Computer applications (website, mobile application, desktop application)",
+    "Implementation arrangements:",
+    "Progressively use the skills acquired in your training",
+    "In teams, projects of 4 to 8 students to experiment with the distribution of tasks"
+   ],
+   "methods": [],
+   "keywords": "empowerment, initiative, teamwork, specifications, deadline management",
+   "references": [
+    "http://users.polytech.unice.fr/~rey/cours/pt_s2t.html https://blogdummi.fr/tutoriel/reussir-projet-tutore-recette/"
+   ]
+  },
+  "LAP2034": {
+   "objectives": [
+    "Development of your lexical and grammatical skills.",
+    "Reach a solid level of communication in writing as well as orally.",
+    "Gain fluency in expressing the language as well as natural ease in speaking.",
+    "Instantly understand written texts or audio recordings of moderate difficulty."
+   ],
+   "prerequisites": [],
+   "content": [
+    "Writing:",
+    "– Writing exercises",
+    "– Production of professional documents (e-mails, letters, etc.)",
+    "– Grammar exercises",
+    "Reading:",
+    "– Reinforcement of vocabulary related to the ICT field",
+    "– Reading comprehension exercises (reading texts, questions / answers)",
+    "Speaking:",
+    "– Design of role plays",
+    "– Phonetics exercises",
+    "– Exchanging in a professional environment",
+    "Listening:",
+    "– Listening comprehension exercises",
+    "– Listening exercises",
+    "– Phonetics refresher"
+   ],
+   "methods": [],
+   "keywords": "Writing, Listening, Reading, Speaking",
+   "references": [
+    "www.GRAMMAIREANGLAISE.FR"
+   ]
+  },
+  "HUP2044": {
+   "objectives": [
+    "This course aims to give the student all the ethical foundations for a good education and a complete human formation."
+   ],
+   "prerequisites": [],
+   "content": [
+    "General introduction to the objectives of the course and to applied ethics. Illustration of the main paradigms of normative ethics in the field of ICT.",
+    "Ethical and philosophical foundations for a good education and a complete human formation.",
+    "Ethics and social justice in the field of Health"
+   ],
+   "methods": [],
+   "keywords": "Ethics, philosophy, human formation",
+   "references": [
+    "Problèmes d’éthique appliquée, editor of the collection: R. Chung"
+   ]
+  },
+  "INP3195": {
+   "objectives": [
+    "Master complex queries in SQL (Structured Query Language) and know how to program on the DBMS side (stored procedures),",
+    "Get started with data administration and security Targeted skills:",
+    "Technical design of an IT solution",
+    "Implementation of an IT solution",
+    "Administration of systems, software and networks"
+   ],
+   "prerequisites": [],
+   "content": [
+    "SQL and procedural extension",
+    "Cursors",
+    "DBMS administration: users, roles, rights, views",
+    "SQL embedded in a programming language Implementation arrangements:",
+    "Rely on a procedural extension of SQL (PL/SQL, etc.)",
+    "Make the link with programming: loops, conditions",
+    "Highlight the link with modeling: states, transitions, activities, etc."
+   ],
+   "methods": [],
+   "keywords": "Relational model; SQL; PL/SQL; Conceptual model",
+   "references": [
+    "Principles of database systems ; J.D. Ullman ; Computer Science Press, 1997 A First course in database systems ; J.D. Ullman and J. Widom ; Publisher: Prentice Hall, 1997 Fundamentals of database systems, 6th edition ; R. Elmasri and S.B. Navathe ; Addison-Wesley, 2010 SQL pour Oracle 5e edition ; Christian Soutou ; Eyrolles ; Noire ; 2005"
+   ]
+  },
+  "INP3256": {
+   "objectives": [
+    "The objectives of this course are, on the one hand, the acquisition of an effective programming methodology and, on the other hand, the practice of at least two languages. C was chosen as a language because it is one of the most widely used scientific languages. It allows high-level programming (control structures, data types, recursion, etc.) and lends itself well to separate compilation."
+   ],
+   "prerequisites": [],
+   "content": [
+    "1. Presentation of the .NET platform: Architecture, IL language, JIT compilation, Assemblies, WinForms / ASP.NET Web applications, Web services, Framework Class Library",
+    "2. Presentation of the Visual Studio IDE: Tools; Organization of an application",
+    "– Solutions / Projects; Windows / console / Web applications; RAD and event-driven programming",
+    "– Windows",
+    "– Events",
+    "– Standard controls",
+    "– Event handlers",
+    "3. The C# language: Syntax, base classes, namespaces, assemblies",
+    "4. Practical work: Use of standard controls; analysis of auto-generated code (identification of the different files); analysis of demo programs with C# code",
+    "5. Database access with ADO.NET: connected/disconnected modes; use of the IDE wizards",
+    "– DataSet designer, data-binding mechanism; analysis of auto-generated code",
+    "6. SQL Server",
+    "7. Database application according to a use case"
+   ],
+   "methods": [],
+   "keywords": ".NET platform, C#, ADO.NET, SQL Server",
+   "references": [
+    "C# et .NET Versions 1 à 4 – Gérard Leblanc – Editions Eyrolles C# Développez avec Visual Studio 2008 – Thierry Groussard – Editions ENI Visual C# 2005 – How to program C# – Deitel – Prentice Hall Apprentissage du Langage C# 2008 et du Framework .NET 3.5 – Serge Tahé – Istia – Université d'Angers – Mai 2008 (Tutorial Développez.com) Documentation MSDN de Visual Studio Express 2008 C# versus Java: http://www.dotnetguru.org/articles/CShartpVsJava.htm"
+   ]
+  },
+  "INP3205": {
+   "objectives": [
+    "Master the criteria of good software"
+   ],
+   "prerequisites": [],
+   "content": [
+    "Life cycle (definition, description, life-cycle models, comparison)",
+    "Quality (quality criteria)",
+    "Specification (software diagram, Petri nets, data-flow diagram, finite-state automata, Grafcet)",
+    "Ergonomics (human-machine interface, visual design of an application)",
+    "Tests (black-box, white-box, regression testing)",
+    "Requirements management (feasibility study, opportunity study)",
+    "Development management (workload estimation, Gantt planning, PERT)",
+    "Mini project (practical case study, version control)",
+    "Use of a formal specification language (Z, VDM, LOTOS, etc.)",
+    "Software maintenance (corrective, evolutive, adaptive maintenance)",
+    "Development models (P2P, Extreme programming, collaborative work)",
+    "Types of licence and notion of free software",
+    "Practical work on a CASE tool (AGL): WINDEV"
+   ],
+   "methods": [],
+   "keywords": "Life cycle, Quality, Ergonomics, Petri net, black box, white box, regression testing, workload estimation, Gantt planning, PERT",
+   "references": [
+    "Reference book: I. Sommerville, “Software Engineering”, Pearson, 2015. Additional books: E.J. Braude and M.E. Bernstein, “Software Engineering, modern approaches”, Wiley, 2010. L. Audibert, “UML 2, de l’apprentissage à la pratique”, Ellipses, 2014. J. Printz and J.F. Pradat-Peyre, “Pratique des tests logiciels”, Dunod, 2014. A. Durand, “Maîtrise d’œuvre des projets informatiques”, Dunod, 2004. J. Gabay, “Maîtrise d’ouvrage des projets informatiques”, Dunod, 2014."
+   ]
+  },
+  "INP3215": {
+   "objectives": [
+    "Understand the challenges of massive data processing",
+    "Have a grounding in the design and deployment of Big Data applications, notably with applications of the Hadoop framework",
+    "Have a grounding in what a NoSQL database is and where this technology can be used"
+   ],
+   "prerequisites": [],
+   "content": [
+    "Part I",
+    "– Basic notions of distributed computing",
+    "– Chapter 1: Introduction to big data, limits of relational databases",
+    "– Chapter 2: Architecture terminology",
+    "– Chapter 3: Performance metrics",
+    "Part II",
+    "– Distribution and parallelization of data processing",
+    "– Chapter 4: Parallelization schemes",
+    "– Chapter 5: Hadoop technology",
+    "– Chapter 6: Map-Reduce algorithmics",
+    "Part III",
+    "– NoSQL databases",
+    "– Chapter 7: Emergence and principles of NoSQL",
+    "– Chapter 8: NoSQL engine technologies"
+   ],
+   "methods": [],
+   "keywords": "",
+   "references": [
+    "(none listed)"
+   ]
+  },
+  "INP3286": {
+   "objectives": [
+    "Introduce the interface elements for programming applications on Android-type mobile phones."
+   ],
+   "prerequisites": [],
+   "content": [
+    "1- Introduction to Android development",
+    "– a. Features of the platform",
+    "– b. Architecture of an application",
+    "– c. Installing the development environment and the Android SDK",
+    "2- Structure of an Android application",
+    "– a. The “Manifest” file, resources, source code",
+    "3- User interface",
+    "– a. “Activity” windows (life cycle and behavior)",
+    "– b. Design of controls and positioning, adapters",
+    "– c. Menus and submenus",
+    "– d. Relationship between resources and source code (layouts, images, themes)",
+    "– e. Managing navigation (“Intent”)",
+    "4- Exchanges and inter-application communication",
+    "– a. Resolution of implicit intents",
+    "– b. Services, broadcast receivers",
+    "5- Data storage and management",
+    "– a. Files, databases",
+    "– b. Data sharing between applications (“Content Provider”)",
+    "– c. Connecting to a JSON / REST and SOAP web service",
+    "6- Location and use of GPS",
+    "– a. Location provider, locating oneself",
+    "– b. Geocoding (reverse and forward)",
+    "– c. Google Maps API",
+    "7- Advanced interactions with the Android mobile platform",
+    "– a. Access to the information of basic applications: telephone number, contacts, etc.",
+    "– b. Using telephony and SMS functions",
+    "– c. Using the camera",
+    "– d. Unit testing with Android Unit"
+   ],
+   "methods": [],
+   "keywords": "Object programming, Packages, Interfaces, Java-API, Android, Mobile Devices, Interactions",
+   "references": [
+    "http://developer.android.com http://tahe.developpez.com/android/exemples-intellij-aa"
+   ]
+  },
+  "INP3225": {
+   "objectives": [
+    "In this course the student learns to set up network data protection mechanisms. To do so, the student backs up user data as well as system files. The student analyzes the different fault-tolerance systems, installs a firewall and a connection-sharing system, learns and applies data encryption mechanisms and, finally, explores the use of digital certificates."
+   ],
+   "prerequisites": [],
+   "content": [
+    "Chapter 1: Footprinting",
+    "Chapter 2: Elements of social engineering",
+    "Chapter 3: Methodology of an attack",
+    "Chapter 4: The different vulnerabilities: physical, application, web, network, system",
+    "Chapter 5: Cloud Computing",
+    "Chapter 6: Some notions of cryptography",
+    "Chapter 6 : Forensics",
+    "Chapter 7: Writing a security audit",
+    "Students will be able to:",
+    "1- Find and exploit unmaintained, misconfigured or out-of-date systems.",
+    "2- Carry out reconnaissance and find useful information about your target.",
+    "3- Bypass antivirus and control systems (IDS/IPS)",
+    "4- Use Scapy, Nmap, NeXpose, Beef, Maltego, Snort and Nessus",
+    "5- Write your own Metasploit modules and post-exploitation scripts",
+    "6- Detect an attack and set up countermeasures.",
+    "In the labs, the following tools are required:",
+    "Virtualization: VirtualBox, VMware;",
+    "Network emulator: GNS3;",
+    "Operating systems: Kali Linux, Parrot, Windows 2008 server, Windows 7, Windows 8, Metasploitablelinux and Ubuntu 16.04 LTS."
+   ],
+   "methods": [],
+   "keywords": "Security, Cryptography, vulnerabilities, network, application",
+   "references": [
+    "– Justin Hutch Kali linux Network scanning Cookbook Ed. Packt 2014 – Rahul Singh Kali linux Social Engineering Ed. Packt 2013 – Marco Alamanni, Kali Wireless Penetration, Ed. Packt 2015 – Bo Weaver, Kali linux 2: Windows Penetration testing, Ed. 28 June 2016 – Daniel W. Dieter Basic Security Testing with Kali 2 Ed. 2016 – Marion Agé, Franck Ebek, Sécurité informatique Ethical hacking Ed. 3rd edition 2016 – ACISSI Apprendre l'attaque pour mieux se défendre Ed. Epsilon 2016"
+   ]
+  },
+  "MAP3065": {
+   "objectives": [
+    "This course offers an introduction to operations research (OR) and decision support. Several classical aspects of operations research will be addressed: reference problems (the traveling salesman problem, the knapsack problem, a voting problem), various types of modeling (linear programming in binary variables, graphs), and general combinatorial optimization methods (branch-and-bound methods, dynamic programming, Lagrangian relaxation, simulated annealing, etc.) allowing these problems to be handled exactly or approximately."
+   ],
+   "prerequisites": [],
+   "content": [
+    "1) LINEAR PROGRAMMING",
+    "– 1.1) Theoretical approach",
+    "– 1.1.1) Standard, canonical program",
+    "– 1.1.2) Solving in dimension 2",
+    "– 1.1.3) The simplex algorithm",
+    "– 1.1.4) Dual program",
+    "– 1.1.5) Marginal interpretation",
+    "2) Operational approach",
+    "– 2.1) Modeling",
+    "– 2.2) Solving with Excel (SOLVER) and interpretation",
+    "3) SHORT-TERM FORECASTING: EXPONENTIAL SMOOTHING METHODS",
+    "– 3.1) One-parameter models: simple and double smoothing",
+    "– 3.2) Two-parameter models: HOLT model",
+    "– 3.3) Three-parameter models: WINTER model",
+    "– 3.4) Applications: Excel, SPSS, XLSTAT",
+    "Implementation: The tutorials will enable students to: understand the different types of problems that can be analyzed by linear programming, formulate linear programming problems and solve them using geometry and linear algebra techniques, and use mathematical software to solve linear programming problems."
+   ],
+   "methods": [],
+   "keywords": "Algorithm, Simplex, Dual program, Solver",
+   "references": [
+    "V. Chvatal - Linear Programming, W.H. Freeman, New York, 1983. J. F. Phelizon, Méthodes et modèles de la recherche opérationnelle, Economica, 1998. C. Gueret, C. Prins and M. Sevaux - Programmation linéaire : 65 problèmes d’optimisation modélisés et résolus avec Visual Xpress, Eyrolles, 2000. D. Dewolf, cours de Recherche opérationnelle, université du littoral Dunkerque, 2006. R. J. Vanderbei - Linear Programming, Foundations and Extensions, Springer-Verlag, 2008. F. Bastin, Modèles de Recherche Opérationnelle, Département d’Informatique et de Recherche Opérationnelle, Université de Montréal, 2010. C. Prins and M. Sevaux - Programmation linéaire avec Excel : 55 problèmes d’optimisation modélisés pas à pas et résolus avec Excel, Eyrolles, 2011."
+   ]
+  },
+  "COP3025": {
+   "objectives": [
+    "Provide the foundations of communication in the enterprise, whether interpersonal or external. The course will address person-to-person, face-to-face communication: using verbal and non-verbal communication with the right timing, using one's body to communicate, understanding universal codes and gestures. Respecting everyone's territories and zones."
+   ],
+   "prerequisites": [],
+   "content": [
+    "Interpersonal communication",
+    "1. General points",
+    "– 1.1 What is communicating?",
+    "– 1.2 The mirror effect",
+    "– 1.3 The echo effect",
+    "– 1.4 What types of communication?",
+    "– 1.5 Our interaction sensors",
+    "– 1.6 Our relational sensors D.I.R.C.O.M",
+    "– 1.7 Communicating well means first of all listening",
+    "– 1.8 The transmission of the message",
+    "– 1.9 Substance and form",
+    "– 1.10 Communicating means sharing",
+    "2. Non-verbal communication",
+    "– 2.1 What is non-verbal communication?",
+    "– 2.2 How do others see you?",
+    "– 2.3 A silent language that speaks loudly",
+    "– 2.4 Decoding methods and means",
+    "3. Territories",
+    "– 3.1 We organize our territory",
+    "– 3.2 Three types of territory",
+    "– 3.3 Territorial, relational and cultural decoding",
+    "– 3.4 Interaction zones",
+    "– 3.5 Five questions to ask oneself",
+    "4. Postures, gestures and faces",
+    "– 4.1 Postures",
+    "– 4.2 Body grimaces",
+    "– 4.3 The game of palms",
+    "External communication",
+    "1. Introduction",
+    "– 1.1 Definitions",
+    "– 1.2 Place of communication in the marketing mix",
+    "2. The communication strategy",
+    "– 2.1 The fundamentals",
+    "– 2.2 The different strategies",
+    "3. The communication toolbox",
+    "– 3.1 Media tools",
+    "– 3.2 Non-media tools",
+    "– 3.3 Internet/ICT, integrated communication tools",
+    "Nature of the work:",
+    "Presentations, role-playing situations",
+    "Course questions, mini cases"
+   ],
+   "methods": [],
+   "keywords": "Verbal communication, Non-verbal communication, communication strategy",
+   "references": [
+    "Lendrevie and Brochand “Publicitor” (Dunod) Marie-Hélène Westphalen “Communicator” (Dunod) KOTLER, P., KELLER, K., DUBOIS, B. and MANCEAU, D. (2009), Marketing Management, 13th ed., Paris, Pearson Education."
+   ]
+  },
+  "STP2025": {
+   "objectives": [],
+   "prerequisites": [],
+   "content": [
+    "The internship constitutes an important part of the student's training. This first contact, lasting 8 weeks (minimum), with the reality of the profession must enable the student to synthesize the knowledge acquired at I.S.J., to become aware of the socio-professional environment and to clarify his or her personal aptitudes. The subject of the internship must be identified by the company and validated by the institute after consultation.",
+    "During the internship, the institute monitors the internship, which requires exchanges of information between the company and Institut Saint Jean. This monitoring must, as far as possible, be carried out through visits by teachers to the internship site.",
+    "At the end of the internship, the student must defend a thesis or internship report before a jury comprising, for example, the internship supervisor in the company, the student's tutor-teacher and another permanent teacher of the institute. This report and this defense are formal in nature and each gives rise to a qualitative and quantitative evaluation."
+   ],
+   "methods": [],
+   "keywords": "",
+   "references": []
+  },
+  "INP3246": {
+   "objectives": [
+    "At the end of the course, the student should be able to:",
+    "Install a J2EE web server",
+    "Deploy a J2EE application",
+    "Describe the structure of a J2EE application",
+    "Use MAVEN and Gradle to automate the build of an application.",
+    "Design and develop a J2EE web application using:",
+    "– o entities using ORMs built with JPA",
+    "– o session beans and MDB beans",
+    "– o transactions",
+    "– o security",
+    "Use the Eclipse environment to develop one's J2EE application",
+    "Build JUnit unit tests",
+    "Create and run tests with JMeter",
+    "Use Spring MVC to design and develop the presentation layer",
+    "Use GIT to share one's sources"
+   ],
+   "prerequisites": [],
+   "content": [
+    "BASIC PRINCIPLES OF J2EE WEB SERVERS",
+    "– How J2EE servers work: architecture; application deployment",
+    "– Installing a J2EE server",
+    "IDE FOR J2EE",
+    "– Eclipse WTP",
+    "– Associating a J2EE server with WTP",
+    "– Creating J2EE projects with WTP",
+    "ADVANCED ECLIPSE",
+    "– Projects, perspectives, views, ...",
+    "– Tips and tricks to go faster",
+    "– How to add plugins",
+    "BUILD AUTOMATION: MAVEN, GRADLE",
+    "– for development",
+    "– use of Gradle",
+    "– use of Maven",
+    "WHAT IS JEE",
+    "– Notion of components",
+    "– Standard API",
+    "– Principle",
+    "SESSION BEAN",
+    "– What it is for",
+    "– Principle",
+    "– Implementation",
+    "ORM-PERSISTENCE",
+    "– JPA, Hibernate",
+    "PERSISTENCE",
+    "– Using JPA in a JEE container",
+    "SPRING",
+    "– Spring MVC",
+    "– a presentation layer",
+    "SECURITY",
+    "MESSAGE-DRIVEN BEANS (MDB)",
+    "TRANSACTIONS",
+    "LOAD TESTING",
+    "JMX"
+   ],
+   "methods": [],
+   "keywords": "J2EE, web server, Eclipse, MVC, Security",
+   "references": [
+    "JavaServer Pages. Hans Bergsten; ed O'Reilly. ISBN 1-56592-746-X Technologie Apache/Tomcat at http://jakarta.apache.org Apprenez à programmer en Java - Cyrille Herby - Collection OpenClassrooms-Eyrolles - 788 pages, published 06/12/2018 (3rd edition) Programmer en Java Couvre Java 9 - Claude Delannoy - Collection Noire-Eyrolles - 984 pages, published 23/11/2017 (10th edition)"
+   ]
+  },
+  "INP3235": {
+   "objectives": [
+    "Estimate the time needed to complete each task.",
+    "Students will be made particularly aware of the issues of planning, budgeting and costing, and scope restriction."
+   ],
+   "prerequisites": [],
+   "content": [
+    "Part 1: Organization and Steering",
+    "1. Project organization",
+    "– Project scope",
+    "– Project team",
+    "– Tasks, milestones, deliverables",
+    "– Project planning",
+    "– Gantt, PERT, predecessors",
+    "– Budgeting",
+    "– Project management software",
+    "2. Project steering",
+    "– Resource monitoring",
+    "– Steering indicators",
+    "– Quality approach",
+    "3. Project communication",
+    "– Communication plan",
+    "– Technologies and media",
+    "– Relevant project information",
+    "Part 2: Project planning techniques",
+    "1- Network formalism",
+    "– 1-1- The 4 types of links",
+    "– 1-2- Lead and lag times",
+    "– 1-3- Example of a network",
+    "2- Planning techniques based on durations",
+    "– 2-1- PERT-time",
+    "– 2-1-1- Examples (case studies)",
+    "– 2-1-2- Date constraints",
+    "– 2-2- PERT-workload",
+    "– 2-2-1- Resource graph",
+    "– 2-2-2- Leveling",
+    "– 2-2-2-1- Leveling by durations",
+    "– 2-2-2-2- Leveling by workloads",
+    "3- Planned cost",
+    "4- Applications:",
+    "– > define the work to be done,",
+    "– > set objectives,",
+    "– > coordinate actions,",
+    "– > control the means,",
+    "– > reduce risks,",
+    "– > monitor ongoing actions,",
+    "– > report on the progress of the project."
+   ],
+   "methods": [],
+   "keywords": "Planning, Budgeting, Costing, Scope restriction, Tools, Methods, Scheduling",
+   "references": [
+    "CNRS, DSI (http://www.dsi.cnrs.fr/conduite-projet/Default.htm) Association Francophone de la gestion de projet (http://www.afitep.fr/Default.htm) Project Management Institute (PMI) (http://www.pmi.org/) Software Engineering Institute (SEI) (http://www.sei.cmu.edu/) IEEE Software Engineering Group (http://standards.ieee.org/software/) Guide to the Software Engineering Body of Knowledge (http://www.swebok.org/) Cost estimation tools: http://www.retisoft.com/SCEPFeatures.html ; http://www.construx.com/estimate Choosing a project management tool: http://www.4pm.com/articles/selpmsw.html ; http://www.infogoal.com/pmc/pmcswr.htm Project management tools: http://www.startwright.com/project1.htm ; http://www.kidasa.com ; http://www.criticaltools.com/pertmain.htm ; http://www.guysoftware.com/planbee.htm ; http://www.minutemansystems.com ; http://www.microsoft.com/office/project/prodinfo/default.mspx ; http://www.eclipse-plugins.info/eclipse/plugins.jsp?category=Project+management"
+   ]
+  },
+  "INP3266": {
+   "objectives": [
+    "This course will explore the leading-edge concepts, principles and methods for successfully integrating enterprise resource planning (ERP) systems into existing enterprise architectures. The course will help functional managers and IT managers understand the respective roles of users, enterprise architects, developers and managers in the selection, preparation, implementation and management of large, complex enterprise applications. This program is built around an ERP tool; it is rather a precursor to deeper involvement in the management, implementation and, if necessary, administration of the ERP."
+   ],
+   "prerequisites": [],
+   "content": [
+    "1. Conceptual foundations of IS and ERP",
+    "– IS concepts and the ERP issue",
+    "– ERP functions",
+    "– etc…",
+    "2. ERP architecture",
+    "– Client-server",
+    "– The Database Management System",
+    "– Documentation",
+    "3. Presentation of some ERPs: comparative study of functionalities and architectures",
+    "– OpenERP",
+    "– SAP/ERP",
+    "– Microsoft Dynamics",
+    "4. Detailed study of an example ERP: OpenERP",
+    "– Installation",
+    "– Configuration",
+    "– Development of an add-on module",
+    "The study focuses on a specific component such as project management, sales, points of sale, purchasing, human resources, or accounting",
+    "5. Practical projects carried out by the students"
+   ],
+   "methods": [],
+   "keywords": "Enterprise Information System, Planning, redundancy, OpenERP SAP/ERP or Microsoft Dynamics",
+   "references": [
+    "Ptak, C., and Schragenheim, E., ERP Tools, Techniques, and Applications for Integrating the Supply Chain, (New York: The St. Lucie Press), 2003. Simha R., Magal and Jeffrey Word, Business Processes Integration with SAP ERP, (USA: Epistemy Press), 2013. https://www.cms.gov/dashboard/downloads/partAdash.asp?agree=yes&next=Accept http://www.accessdata.fda.gov/drugsatfda_docs/nda/98/020785s000_Thalidomide_MedR.pdf"
+   ]
+  },
+  "INP3276": {
+   "objectives": [
+    "Put into practice, autonomously or semi-autonomously, the knowledge acquired during the training",
+    "Learn to work in a team",
+    "Learn to use design, project management and business creation methods (definition of objectives, meeting commitments in terms of functionality and deadlines)",
+    "Know how to present one's work in the form of a written report and an oral presentation"
+   ],
+   "prerequisites": [],
+   "content": [
+    "Carrying out, during the training, one or more projects, if possible in partnership with a company or an institution, on a theme related to the specialization. The tutored projects must develop in the student the ability to work in a group and to take initiative and responsibility."
+   ],
+   "methods": [],
+   "keywords": "Empowerment, teamwork, meeting deadlines",
+   "references": [
+    "La Gestion de projet pour les Nuls ; Sandrine SAGE, Stanley E PORTNY ; 1st Edition La Boîte à outils du Chef de projet - 2nd ed.: 74 outils et méthodes - By Jérôme Maes, François Debois"
+   ]
+  },
+  "HUP3055": {
+   "objectives": [
+    "Scientific training involves learning a certain number of knowledge items and skills relating to the disciplines concerned. Beyond the acquisition of this knowledge, it is desirable that the scientist, during his or her training, be given the means to develop a critical analysis of the nature of what he or she is learning. The point here is not to rule on the truth or interest of the content of the courses taught, but to understand what science is and to see in what way this form of knowledge of the world around us is particular."
+   ],
+   "prerequisites": [],
+   "content": [
+    "Technological advancement and the idea of progress",
+    "Technical progress and moral progress",
+    "The stages in the constitution of the exact sciences and the human sciences",
+    "Science and philosophy: a common origin",
+    "The “turning point” of modern science",
+    "Science and religion",
+    "Science and the problem of values",
+    "The human sciences and the project of scientificity",
+    "The power and limits of science"
+   ],
+   "methods": [],
+   "keywords": "",
+   "references": [
+    "Laude Thierry, Leçons de culture générale - Sagesse, Science, Savoir ; Collection : Optimum J.P. Vernant, Les origines de la pensée grecque, Paris, PUF, 1969, p. 133."
+   ]
+  },
+  "STP3036": {
+   "objectives": [
+    "This module aims to lead the student to carry out a concrete project and possibly to be confronted with the professional world. The student must therefore draft specifications and a quotation, carry out his or her project from start to finish and defend it before a jury.",
+    "- Acquire a third experience in the professional world",
+    "- Put the knowledge acquired into practice"
+   ],
+   "prerequisites": [],
+   "content": [
+    "The practical internship in a company is an important part of the student's training. This contact with the reality of the profession must enable the student to synthesize the knowledge acquired at ISJ, to become aware of the socio-professional environment and to clarify his or her personal aptitudes.",
+    "The student must:",
+    "be able to integrate into a new professional context",
+    "be able to mobilize the knowledge and know-how acquired in training to bring added value to the host organization",
+    "be able to carry out, autonomously and with the required level of responsibility, activities within his or her field of competence",
+    "be able to showcase the activities carried out, the results obtained and the new skills acquired, both in writing and orally"
+   ],
+   "methods": [],
+   "keywords": "",
+   "references": []
+  },
+  "HUP3066": {
+   "objectives": [],
+   "prerequisites": [],
+   "content": [],
+   "methods": [],
+   "keywords": "",
+   "references": []
+  },
+  "ECP3045": {
+   "objectives": [
+    "This course aims to give the student all the foundations in entrepreneurship and business creation."
+   ],
+   "prerequisites": [],
+   "content": [
+    "Fundamentals of finance",
+    "Introduction to finance: What is a balance sheet?",
+    "Understanding the company's cycles with the economic balance sheet",
+    "What is an income statement by nature?",
+    "What is an income statement by function or by purpose?",
+    "What are intermediate management balances used for?",
+    "Understanding the principles of consolidation",
+    "The main principles of corporate taxation",
+    "The basics of financial analysis",
+    "How is an income statement by nature analyzed?",
+    "How is an income statement by function analyzed?",
+    "What is the scissors effect?",
+    "How is a company's break-even level calculated? What is the break-even effect?",
+    "What is working capital requirement? Financial analysis of working capital requirement",
+    "What is the cash-flow statement?",
+    "How is a cash-flow statement analyzed?",
+    "Understanding financial instruments",
+    "What is a share?",
+    "How is a share valued?",
+    "What is a bond?",
+    "The principles of bond valuation",
+    "What is an option?",
+    "The determinants of an option's value"
+   ],
+   "methods": [],
+   "keywords": "Finance, Balance sheet, corporate taxation, Cash-flow statement",
+   "references": [
+    "Business Model Canvas, A. Osterwalder & Y. Pigneur Value Proposition Design, A. Osterwalder & Y. Pigneur The art of the Start, Guy Kawasaki Lean Startup, Eric Ries Designing Organizations, Jay Galbraith."
+   ]
+  },
+  "ECP3055": {
+   "objectives": [
+    "Improve the foundations for a good understanding of the IT market from the supply and demand points of view;",
+    "Improve the future manager's aptitude for IT communication."
+   ],
+   "prerequisites": [],
+   "content": [
+    "Technical-sales function in IT",
+    "Quality animation;",
+    "IT promotion and advertising",
+    "Negotiation",
+    "– selling",
+    "Sales approach",
+    "Negotiation",
+    "– buying"
+   ],
+   "methods": [],
+   "keywords": "Finance, Balance sheet, Cash-flow statement",
+   "references": [
+    "La boîte à outils du Marketing digital - Livre et ebook Marketing ; Collection : BàO La Boîte à Outils, Dunod ; October 2017 Le Grand Livre du Marketing digital (French) paperback – 24 January 2018 by Rémy Marrone (Author), Claire Gallic (Author)"
+   ]
+  }
+ },
+ "fr": {
+  "INP1011": {
+   "objectives": [
+    "Acquérir la « culture » des systèmes d'information (SI) :",
+    "– Maîtriser la notion d'information",
+    "– Savoir ce qu'est un système d'information, ses formes d'organisation possibles et ses principales fonctions.",
+    "– Connaître les principales stratégies d'externalisation dans le domaine des systèmes d'information.",
+    "– Connaître les principales caractéristiques du secteur informatique",
+    "– Disposer des connaissances techniques nécessaires pour mieux comprendre les problématiques de plus bas niveau"
+   ],
+   "prerequisites": [],
+   "content": [
+    "Les principaux fondements de la discipline",
+    "Les systèmes d'information des organisations",
+    "L'évolution du rôle des systèmes d'information",
+    "Technologie et systèmes d'information",
+    "La place des systèmes d'information dans le management des organisations",
+    "Les systèmes d'information au service de la stratégie",
+    "Systèmes d'information et systèmes d'aide à la décision",
+    "Management des systèmes d'information",
+    "Conduite du changement dans un projet SI",
+    "Les projets de systèmes d'information",
+    "Audit des systèmes d'information",
+    "Les grands enjeux",
+    "Sécurité des systèmes d'information",
+    "Les systèmes d'information, soutien indéfectible du contrôle interne",
+    "Dimensions juridique et fiscale des systèmes d'information",
+    "Éthique et impact social des systèmes d'information"
+   ],
+   "methods": [],
+   "keywords": "SI, rôle du SI, Organisation, flux, Sécurité, contrôle, prise de décision, Éthique",
+   "references": [
+    "1. Vidal P., Petit V., et al., “Systèmes d'Information Organisationnels”, Pearson Edition, 2009.",
+    "2. Nanci D., Espinasse B., et al., “Ingénierie des systèmes d'information : MERISE 2°génération”, Vuibert, 4°édition, 2001 (ISBN: 2-7117-8674-9). Available for download at: http://www.lsis.org/espinasseb/",
+    "3. Laudon K., Laudon J., “Management des systèmes d'information”, 13° édition, Pearson Edition, 2013.",
+    "4. Dictionnaire des systèmes d’information, R. Reix, 1999, Vuibert, 167 p.",
+    "5. Systèmes d’information. Le point de vue des gestionnaires, J-L. Peaucelle, 1999, Economica, 232 p.",
+    "6. Le travail en groupe à l’âge des réseaux, M. Favier Ed., 1998, Economica, 276 p. 7. http://www.emse.fr/~zimmermann/Teaching/CSI/"
+   ]
+  },
+  "INP1021": {
+   "objectives": [
+    "Familiariser l'étudiant avec la structure des ordinateurs modernes. Présenter le fonctionnement interne et l'organisation des composants. Classification des architectures. Structure des ordinateurs parallèles, pipelinés, matriciels et multiprocesseurs. Fonctionnement d'un processeur. Unité de traitement : étude comparative des catégories d'instructions, unité de commande, UAL. Mémoires : architecture, fonctionnement, types. Entrées/sorties : adressage des composants, synchronisation, interfaces, canaux. Pipeline : principe, arithmétique et instructions, fonctionnement. Traitement vectoriel : caractéristiques et exemples. Multiprocesseurs : structures fonctionnelles, réseaux d'interconnexion, organisation de la mémoire parallèle, logiciel d'exploitation."
+   ],
+   "prerequisites": [],
+   "content": [
+    "1. Présentation générale d'un ordinateur",
+    "2. Fonctionnement d'un ordinateur",
+    "3. Codage et transmission de l'information",
+    "4. Microprocesseur",
+    "5. Éléments intervenant dans le séquencement des macro-instructions (unité de commande)",
+    "6. Unité arithmétique et logique (UAL)",
+    "7. Compteur ordinal, registres internes (adresse, instruction, etc.)",
+    "8. Code opération",
+    "9. La fonction mémoire",
+    "10. Mémoire principale : technologies, caractéristiques (ROM, RAM, etc.)",
+    "11. Organisation (pages, segmentation, bancs de mémoire, mémoire virtuelle, hiérarchie mémoire (registres, caches, etc.))",
+    "12. Mémoires de masse : technologie et caractéristiques des disques et bandes magnétiques, et des disques optiques numériques",
+    "13. Registres, mémoires et espace adressable",
+    "14. Architectures nouvelles et spécialisées : présenter aux étudiants les architectures plus spécialisées et les nouvelles tendances.",
+    "15. Notions de langage d'assemblage."
+   ],
+   "methods": [],
+   "keywords": "Codage, Microprocesseur, UAL, ROM, RAM, Registres, Mémoire, Architecture, Assembleur",
+   "references": [
+    "1.",
+    "VO PATTERSON, D.A. and Hennessy, J.L. -- Computer Organisation and Design -- Morgan Kaufmann Publishers, Inc. Fifth Edition, 2013. ISBN 978-0124077263.",
+    "2.",
+    "VC STALLINGS, W. -- Organisation et architecture de l'ordinateur -- 6e édition, Pearson Education, 2003. ISBN 2-7440-7007-6",
+    "3.",
+    "VC STALLINGS, W. -- Computer Organization and Architecture -- 6th edition. Prentice Hall, 2003. ISBN 0-13035119-9",
+    "4.",
+    "C HENNESSY, J.L. and PATTERSON, D.A. -- Computer Organisation and Design -- Morgan Kaufmann Publishers, Inc. Second Edition, 1998. ISBN 1-55-860-428-6.",
+    "5.",
+    "VC TANENBAUM, A.S. -- Architecture de l'ordinateur -- 3e édition, Paris InterEdition, 1996.",
+    "6.",
+    "VC BARON, R.J. and L. HIGBIE -- Computer Architecture -- Addison-Wesley Publishing Company, 1992"
+   ]
+  },
+  "INP1031": {
+   "objectives": [
+    "À la fin de ce cours, l'étudiant sera capable de :",
+    "– créer, structurer et modifier des pages Web ;",
+    "– insérer des scripts dans une page Web ;",
+    "– résoudre un problème sous forme algorithmique ;",
+    "– utiliser un langage de script, JavaScript ;",
+    "– faire interpréter et exécuter un script par l'ordinateur ;",
+    "– développer une application Web fonctionnelle avec le langage de programmation orientée objet Java et le framework applicatif Wicket ;",
+    "– utiliser une approche de développement en spirale et des outils d'aide au développement tels qu'Eclipse, JUnit, Assembla et Subversion."
+   ],
+   "prerequisites": [],
+   "content": [
+    "1. Introduction au langage de balisage HTML ;",
+    "2. Modification des éléments constituant une page Web ;",
+    "3. CSS",
+    "4. Insertion de scripts dans une page Web ;",
+    "5. Introduction aux éléments de base du langage de script (JavaScript) ;",
+    "6. Définition et utilisation de fonctions ;",
+    "7. Utilisation des structures de contrôle ;",
+    "8. Définition et utilisation de tableaux ;",
+    "9. Utilisation d'un gestionnaire d'événements ;",
+    "10. Utilisation des objets prédéfinis du langage ;",
+    "11. Ajout d'animations à une page Web ;",
+    "12. Validation de formulaires ;",
+    "13. Utilisation de bibliothèques JavaScript ;",
+    "14. Exécution et débogage d'un script.",
+    "15. Étude des CMS : Joomla, WordPress ou Drupal"
+   ],
+   "methods": [],
+   "keywords": "Web, HTML, CSS, JavaScript, CMS",
+   "references": [
+    "VR Reg Braithwaite -- JavaScript Allongé, the “Six” Edition",
+    "VR David Sklar -- Learning PHP, A Gentle Introduction to the Web's Most Popular Language O'Reilly Media, 2016. (Available online, after a free subscription, at BAnQ)?",
+    "VR FELKE-MORRIS, Terry -- Web Development and Design Foundations with XHTML -- 5/e. Addison-Wesley, 2010. Highly recommended.",
+    "VR SEBESTA, Robert -- Programming the World Wide Web -- 5/e. Addison-Wesley, 2010.",
+    "VR LEMAINQUE, Fabrice -- HTML, XHTML, CSS, Scripts, Le guide Complet -- Editions Micro Application, 2008.",
+    "VR NEBRA, Mathieu -- Réussir son site Web avec XHTML et CSS -- Eyrolles, 2010"
+   ]
+  },
+  "INP1041": {
+   "objectives": [
+    "Le cours présente de manière abstraite, dans un pseudo-langage proche du Pascal, les principes et techniques de base de la programmation. L'objectif du cours est de familiariser les étudiants avec le raisonnement algorithmique, à savoir a) évaluer leur capacité à concevoir efficacement un algorithme pour résoudre un problème donné, et b) aborder sur des bases solides l'étude d'un ou de plusieurs langages de programmation."
+   ],
+   "prerequisites": [],
+   "content": [
+    "Chapitre 1. Concepts fondamentaux",
+    "– Données et résultats d'un programme",
+    "– Fonctionnement d'un ordinateur",
+    "– Notions d'algorithme et d'algorithmique",
+    "– Définitions",
+    "– Pratique de l'algorithmique",
+    "– Problèmes fondamentaux en algorithmique",
+    "Chapitre 2. Notions et instructions de base",
+    "– Variables, constantes et types",
+    "– Définitions, déclaration des variables",
+    "– Opérateurs algorithmiques",
+    "– Syntaxe générale d'un algorithme",
+    "– Instructions élémentaires : entrée, sortie (affichage), affectation",
+    "– Simulation d'un algorithme",
+    "Chapitre 3. Structures de contrôle et itérations",
+    "– Structures conditionnelles : conditionnelle simple, conditionnelles imbriquées, sélection à choix multiples",
+    "– Itérations : la boucle « Pour » ; la structure « Tant que … Faire » ; la structure « Répéter … Jusqu'à » ou « Répéter … tant que »",
+    "– Le problème d'une boucle : il faut y entrer et, surtout, en sortir",
+    "Chapitre 4. Sous-programmes",
+    "– Présentation et terminologie",
+    "– Procédures et fonctions",
+    "– Variables locales et globales",
+    "– Paramètres formels (en entrée et/ou en sortie)",
+    "– Intérêt des sous-programmes : programmation modulaire ; débogage facilité des programmes",
+    "Chapitre 5. Tableaux",
+    "– Exemples introductifs",
+    "– Tableaux à une dimension : définition ; déclaration ; tableau constant ; définition d'un type tableau (synonyme) ; utilisation des tableaux par les indices",
+    "– Tableaux à deux dimensions : définition et déclaration ; utilisation",
+    "Chapitre 6. Types structurés et enregistrements",
+    "– Introduction",
+    "– Déclaration d'un type structuré",
+    "– Manipulation des enregistrements : accès aux champs d'un enregistrement ; un enregistrement comme champ d'une structure ; un tableau comme champ d'une structure ; tableaux d'enregistrements (ou tables) ; une table comme champ d'une structure",
+    "– 6.5 Enregistrements comme paramètres",
+    "Chapitre 7. Problèmes de recherche",
+    "Chapitre 8. Fichiers",
+    "– Définition et organisation",
+    "– Types de fichiers",
+    "– Structure des enregistrements",
+    "– Opérations sur les fichiers (création, lecture/écriture)",
+    "– Utilisation de données structurées"
+   ],
+   "methods": [],
+   "keywords": "Algorithmique, Algorithme, Instruction, structure, type, type abstrait",
+   "references": [
+    "http://www.pise.info/algo/introduction.htm http://serecom.univ-tln.fr/cours/index.php/Algorithmie Course by J. Henriet: http://julienhenriet.olympe-network.com/Algo.html http://xkcd.com, http://xkcd.free.fr"
+   ]
+  },
+  "ECP1011": {
+   "objectives": [
+    "À l'issue du cours, les étudiants seront capables de :",
+    "– Définir la notion d'économie numérique et ses principales composantes ;",
+    "– Énumérer les atouts des médias et services numériques par rapport aux médias et services analogiques ;",
+    "– Décrire les applications interactives à valeur ajoutée qui provoquent des ruptures numériques ;",
+    "– Évaluer le chiffre d'affaires relatif des différentes applications numériques par secteur ;",
+    "– Apprécier la manière dont les différentes réglementations du domaine favorisent ou contraignent le développement des innovations ;",
+    "– Analyser les enjeux spécifiques pour le Cameroun et le continent africain."
+   ],
+   "prerequisites": [],
+   "content": [
+    "Le passage de l'analogique au numérique",
+    "– Les atouts du numérique par rapport à l'analogique",
+    "Les trois secteurs de l'économie numérique",
+    "– L'industrie informatique et des télécommunications",
+    "– Les services à coût marginal nul",
+    "– La rupture numérique dans les secteurs traditionnels",
+    "Les nouveaux secteurs de croissance de l'économie numérique",
+    "Les services numériques à coût marginal nul (audiovisuel numérique, commerce électronique, mobile money, réseaux sociaux, etc.)",
+    "La rupture numérique dans les secteurs traditionnels (agriculture, transport, tourisme, santé, éducation, administration, etc.)",
+    "Étude comparative de différents pays : la « fracture numérique »",
+    "Les enjeux propres à l'Afrique",
+    "– Les réussites africaines",
+    "– Les applications gagnantes",
+    "– Un « plan numérique » pour le Cameroun ?",
+    "Secteurs concernés, avec niches d'emplois et de profits :",
+    "– Communication marketing ; Distribution, GRH, Consommation, P2P"
+   ],
+   "methods": [
+    "Études de cas",
+    "Utilisation comparée d'applications interactives",
+    "Recherches dans des bases de données",
+    "Interventions de professionnels sur l'impact de l'économie numérique dans leur secteur",
+    "– Entreprises : MTN, Orange, Banques (UBA, Société Générale), Assurances (Activa), Technologie (CFAO), GICAM, Chambre de Commerce, Guichet Unique du Commerce Extérieur, Instituts culturels (IFC, Goethe Institut).",
+    "– Institutions publiques : MINPOSTEL, ART.",
+    "– (Liste non exhaustive)."
+   ],
+   "keywords": "économie, passage de l'analogique au numérique, atouts du numérique par rapport à l'analogique, enjeux",
+   "references": [
+    "https://cours.unjf.fr/course/view.php?id=137 https://www.reseaucerta.org/sites/default/files/scenarioTh13EcoNumerique_professeur_0.pdf http://rdorat.free.fr/Enseignement/EcoNum/I_Intro/Introduction.pdf http://www.assisesdunumerique.fr/"
+   ]
+  },
+  "MAP1011": {
+   "objectives": [
+    "Ce cours présente les outils d'analyse mathématique utilisés en informatique."
+   ],
+   "prerequisites": [],
+   "content": [
+    "1. Suites de nombres réels ou complexes",
+    "2. Limites et continuité",
+    "3. Dérivées, formule de Taylor, etc.",
+    "4. Intégration de Riemann",
+    "5. Quelques fonctions usuelles",
+    "6. Calcul de primitives",
+    "7. Intégrales impropres",
+    "8. Courbes paramétrées et développements limités",
+    "9. Équations différentielles",
+    "10. Fonctions de plusieurs variables",
+    "11. Rappels et compléments de calcul intégral (changement de variable, intégrales multiples, etc.)",
+    "12. Espaces vectoriels normés : topologie et convergence",
+    "13. Espaces de fonctions",
+    "14. Séries et suites de fonctions",
+    "15. Séries entières, séries de Fourier. Transformée de Fourier, transformée de Fourier discrète et transformée en z.",
+    "16. Application à l'échantillonnage des fonctions et théorème de Shannon"
+   ],
+   "methods": [],
+   "keywords": "suite, Taylor, primitive, limites, espace vectoriel",
+   "references": [
+    "Mathématiques pour l'informatique - Exercices & Problèmes, paperback, 9 July 2008, by Jacques Vélu, Geneviève Avérous, Isabelle Gil, Françoise Santi. Mathématiques pour l'informatique - Licence 1 & 2 Informatique, paperback, 25 October 2013, by Skander Belhaj, Anis Ben Aïssa"
+   ]
+  },
+  "MAP1021": {
+   "objectives": [
+    "L'objectif du cours est de donner aux étudiants les fondements du raisonnement mathématique. À la fin du cours, l'étudiant sera capable de mener une preuve directe, une preuve indirecte (par l'absurde et par contraposition) et une preuve par récurrence. L'étudiant sera également capable de mener un raisonnement combinatoire."
+   ],
+   "prerequisites": [],
+   "content": [
+    "1. Logique des énoncés composés",
+    "2. Logique des énoncés quantifiés",
+    "3. Méthodes de preuve et théorie des nombres",
+    "4. Récurrence mathématique",
+    "5. Combinatoire",
+    "– 5.1 Principes",
+    "– 5.2 Principe d'inégalité",
+    "– 5.3 Principe d'inclusion-exclusion",
+    "– 5.4 Méthode d'addition et de soustraction"
+   ],
+   "methods": [],
+   "keywords": "Logique, Preuve",
+   "references": [
+    "Hassan Boualem, Robert Brouzet, Bernhard Elsner, Laurent Kaczemarek, and Denis Pennequin. Mathématiques L1. Pearson education, 2007. Daniel Lascar and René Cori. Logique mathématique. Masson, 1993."
+   ]
+  },
+  "LAP1011": {
+   "objectives": [
+    "Introduction et consolidation des structures lexicales et grammaticales de base de la langue anglaise, afin d'atteindre le socle de compétences langagières et d'interaction attendu au niveau pré-intermédiaire."
+   ],
+   "prerequisites": [],
+   "content": [
+    "utiliser une série de phrases ou d'expressions pour décrire en termes simples ma famille et d'autres personnes, mes conditions de vie, ma formation actuelle ou récente",
+    "communiquer lors de tâches simples et habituelles ne demandant qu'un échange d'informations simple et direct sur des sujets et des activités familiers",
+    "comprendre des expressions et un vocabulaire très fréquents relatifs à ce qui me concerne de très près",
+    "trouver des informations prévisibles dans des documents contemporains ; écrire des messages courts et simples liés à la vie quotidienne"
+   ],
+   "methods": [],
+   "keywords": "Lecture, communiquer avec aisance, écriture",
+   "references": [
+    "Apprendre l'Anglais : Niveau débutants-A2 by Anthony Bulger, 17 August 2017 Cahier d'exercices en anglais : Faux-Débutants by Collectif, 9 April 2019"
+   ]
+  },
+  "HUP1011": {
+   "objectives": [
+    "Ce cours vise à initier les étudiants à la prise en compte de la dimension éthique dans la gestion des entreprises inscrites dans un environnement complexe, dynamique et mondialisé. À la fin de ce cours, l'étudiant devrait :",
+    "– comprendre l'univers et les contraintes de la responsabilité sociale (et du développement durable) ainsi que l'élargissement des responsabilités managériales,",
+    "– être capable de reconnaître les problèmes éthiques et d'apprécier les tensions entre les différents niveaux de responsabilité de l'entreprise,",
+    "– être capable de s'appuyer sur des principes de raisonnement éthique pour analyser ces problèmes,",
+    "– être capable de formuler, d'analyser et de défendre des décisions d'un point de vue éthique,",
+    "– interroger son propre sens de l'éthique et l'éprouver au contact de son entourage."
+   ],
+   "prerequisites": [],
+   "content": [],
+   "methods": [],
+   "keywords": "pensée humaine, réflexion philosophique, conscience",
+   "references": [
+    "http://agsas-ad.fr/arch/ https://la-philosophie.com/films-philosophiques"
+   ]
+  },
+  "INP1052": {
+   "objectives": [
+    "Présenter les concepts fondamentaux de la programmation orientée objet et leur mise en œuvre dans le langage Java. Ce cours donne aux participants une vue d'ensemble complète de ses domaines d'application. Ce cours extrêmement pratique présente les principales classes utilitaires nécessaires aux algorithmes de base, à la gestion des entrées/sorties, à la création d'interfaces et à l'accès aux bases de données.",
+    "À l'issue de ce cours Java, les participants seront en mesure d'approfondir seuls leurs connaissances."
+   ],
+   "prerequisites": [
+    "Développeurs ayant peu ou pas d'expérience de la programmation orientée objet"
+   ],
+   "content": [
+    "Objectifs de la POO",
+    "Comparaison des langages procéduraux et orientés objet",
+    "Les fondements de la programmation orientée objet",
+    "– Classes",
+    "– Objets",
+    "– Héritage",
+    "– Polymorphisme",
+    "Prise en main de Java (installation de l'environnement, JVM, etc.)",
+    "Types de données et opérateurs",
+    "– Types primitifs",
+    "– Opérateurs arithmétiques et relationnels (de comparaison)",
+    "– Tableaux",
+    "– Chaînes de caractères (String)",
+    "Gestion des entrées/sorties en Java",
+    "Instructions de contrôle",
+    "– If, switch, while, for, break, continue",
+    "Classes, attributs et méthodes",
+    "– Contrôle d'accès aux membres d'une classe",
+    "– Mots-clés new, this, static",
+    "– Références d'objets (objet comme paramètre d'une méthode)",
+    "Héritage et packages",
+    "Gestion des exceptions",
+    "Interface graphique : introduction à Swing (composants de base)",
+    "Chaque partie sera ponctuée d'exercices de programmation. Les environnements de développement NetBeans ou Eclipse sont recommandés à cet effet."
+   ],
+   "methods": [],
+   "keywords": "POO, classe, objets, Héritage, polymorphisme, types primitifs",
+   "references": [
+    "Books: — Programmer en Java, e Edition, Claude Delannoy, Eyrolles, — the Java Tutorial : A Short Course on the Basics, th Edition, Collectif, Prentice Hall, — Effective Java, 2nd Edition, Joshua Bloch, Prentice Hall, — Java in a nutshell, 5th edition, David Flanagan, O’Reilly, Websites: — The official Java site, http://www.oracle.com/technetwork/java/index.html — The Java tutorial, http://docs.oracle.com/javase/tutorial/ — the JDK API, http://docs.oracle.com/javase/7/docs/api/ — A French developers' site, http://www.javafr.com/ — The JavaWorld site, http://www.javaworld.com — http://www.emse.fr/~picard/cours/1A/java"
+   ]
+  },
+  "INP1062": {
+   "objectives": [
+    "Cette unité d'enseignement vise à initier les étudiants à la programmation et à la conception structurée."
+   ],
+   "prerequisites": [],
+   "content": [
+    "Un peu d'histoire",
+    "Compilation",
+    "Les composants élémentaires du C",
+    "Structure d'un programme C",
+    "Types prédéfinis",
+    "Constantes",
+    "Opérateurs",
+    "Instructions de branchement conditionnel",
+    "Boucles",
+    "Instructions de branchement inconditionnel",
+    "Fonctions standard d'entrée-sortie",
+    "Types composés",
+    "Fichiers",
+    "Pointeurs"
+   ],
+   "methods": [],
+   "keywords": "Compilateur, opérateurs, boucles, fonctions, fichiers, pointeurs",
+   "references": [
+    "MILLER, Lawrence H. and Alexander E. QUILICI. The Joy of C – Programming in C, 3rd edition, John Wiley & Sons. 1997. KOENIG, Andrew. C traps and pitfalls, 5th edition, Addison-Wesley, 1989. HARBISON III, P. SAMUEL & Guy L. STEELE Jr. C – A reference manual, 5th edition, Prentice Hall, 2002."
+   ]
+  },
+  "INP1082": {
+   "objectives": [
+    "Introduction à la conception et à l'implémentation des types abstraits de données et à l'analyse de la complexité des structures de données. Une attention particulière sera accordée à l'abstraction."
+   ],
+   "prerequisites": [],
+   "content": [
+    "1. Algorithmes de recherche",
+    "2. ALGORITHMES DE TRI",
+    "– Tri par sélection",
+    "– Tri par insertion",
+    "– Tri à bulles",
+    "– Autres tris",
+    "3. Piles",
+    "4. Files",
+    "5. Listes",
+    "6. Arbres",
+    "7. Graphes"
+   ],
+   "methods": [],
+   "keywords": "Recherche, Tris, piles, files, listes chaînées, arbres, graphes",
+   "references": [
+    "Informatique et algorithmique, Prentice-Hall International, InterEditions, 1986, GOLDSCHLAGER, Andrew LISTER, ISBN: 2-7296-0127-9. Algorithms & Data Structure, Prentice-Hall International Editions, 1986, Niklaus WIRTH, ISBN: 0-13-021999-1. Structures de données et algorithmes, Addison-Wesley Europe, InterEditions, 1987, Alfred AHO, John HOPCROFT, Jeffrey ULLMAN, ISBN: 2-7296-0194-5. Design Patterns – Elements of Reusable Object-Oriented Software, Addison-Wesley, 1995, Erich GAMMA, Richard HELM, Ralph JOHNSON, John VLISSIDES, ISBN: 0-201-63361-2"
+   ]
+  },
+  "INP1072": {
+   "objectives": [
+    "Notre société est entrée dans l'ère de l'information, et l'ingénieur doit pouvoir en tirer toutes les conséquences pratiques dans ses activités au sein de l'entreprise. L'objectif de ce cours est de fournir au futur cadre/ingénieur les connaissances conceptuelles et pratiques qui lui permettront de mieux comprendre les systèmes d'information (SI) rencontrés dans l'entreprise, mais aussi de proposer des évolutions de ces systèmes, voire de saisir l'opportunité d'en concevoir de nouveaux, mieux adaptés au soutien de ses activités professionnelles. Après avoir introduit le concept de SI, proposé une typologie et défini les spécificités de leur ingénierie, le cours traite d'une méthode de conception de SI : Merise. Le cadre de modélisation et la démarche préconisés par cette méthode pour la spécification des SI sont présentés et leur mise en œuvre est illustrée par une étude de cas. Enfin, le cours aborde la spécification orientée objet avec une introduction à la méthode OMT et à la notation UML, dont la mise en œuvre est également illustrée sur un cas."
+   ],
+   "prerequisites": [],
+   "content": [
+    "1. Systèmes d'information (rappels)",
+    "2. Notion de système (rappels)",
+    "3. Application à l'entreprise",
+    "4. SI : définition, représentation, architecture",
+    "5. Le modèle Merise",
+    "6. Modèle conceptuel des données",
+    "7. Modèle conceptuel des traitements",
+    "8. Modèle organisationnel des traitements",
+    "9. Validation",
+    "10. Modèle logique de données relationnel",
+    "11. Étude de cas"
+   ],
+   "methods": [],
+   "keywords": "SI, architecture du SI, Merise, UML",
+   "references": [
+    "1. D. NANCI, B. ESPINASSE with the collaboration of B. COHEN, H. HECKENROTH, J-C ASSELBORN, “Ingénierie des systèmes d'information : MERISE 2°génération”, 4th edition, 2001, Vuibert Informatique éditeur (ISBN: 2-7117-8674-9).",
+    "2. P.-A. MULLER and N. GAERTNER, “Modélisation objet avec UML”, Eyrolles, 1997-2000 (ISBN: 2-212-091222).",
+    "3. J. RUMBAUGH, M. BLAHA, W. PREMERLANI, F. EDDY, W. LORENSEN, “OMT : Modélisation et conception orientées objet”, Masson, 1994 (ISBN: 2-225-84684-7)."
+   ]
+  },
+  "INP1092": {
+   "objectives": [
+    "Identifier les composants de l'algèbre de Boole",
+    "Lire et écrire une fonction logique booléenne",
+    "Réduire des équations logiques",
+    "Utiliser les tableaux de Karnaugh"
+   ],
+   "prerequisites": [],
+   "content": [
+    "Définition",
+    "Introduction",
+    "Fonctions logiques (ET, OU, NON)",
+    "Règles de l'algèbre de Boole",
+    "Théorème de De Morgan",
+    "Simplification des fonctions logiques"
+   ],
+   "methods": [],
+   "keywords": "Logique combinatoire. Portes logiques élémentaires. Logique séquentielle, théorème de De Morgan",
+   "references": [
+    "1. Brown & Vranesic, “Fundamentals of Digital Logic with VHDL Design”. McGraw-Hill 2000.",
+    "2. Harvey & Sawan, “Systèmes logiques 1”. Polytechnique 1999. (manual from a former course / available on the Internet site)",
+    "3. Mano, “Digital Design”, 3rd edition. Prentice-Hall 2002.",
+    "4. Marcovitz, “Introduction to Logic Design”, 2nd edition. McGraw-Hill 2005.",
+    "5. Roth, “Fundamentals of Logic Design”, 5th edition. Thomson Brooks-Cole 2004."
+   ]
+  },
+  "MAP1032": {
+   "objectives": [
+    "L'objectif du cours est d'approfondir les fondements des mathématiques discrètes. Il permet à l'étudiant de maîtriser les concepts de mathématiques discrètes rencontrés dans le cycle de Licence. Ce cours fait suite au cours de première année. À la fin du cours, l'étudiant maîtrisera les permutations, les combinaisons, les graphes et les séries génératrices."
+   ],
+   "prerequisites": [],
+   "content": [
+    "1. Méthodes de récurrence",
+    "– 1.1 Motivation",
+    "– 1.2 Résolution des équations de récurrence",
+    "– 1.3 Formule de Stirling",
+    "– 1.4 Séries génératrices",
+    "2. Congruences",
+    "– 2.1 Identité de Bézout, entiers modulo n",
+    "– 2.2 Le groupe multiplicatif (Z*n, .n), arithmétique modulaire",
+    "– 2.3 Théorèmes chinois des restes, puissance d'un élément",
+    "– 2.4 Résolution d'équations linéaires modulaires",
+    "3. Théorie des graphes",
+    "– 3.1 Définitions",
+    "– 3.2 Représentation des graphes",
+    "– 3.3 Chemins et connexité",
+    "– 3.4 Arbres et arborescences",
+    "– 3.5 Graphes planaires",
+    "– 3.6 Coloration de graphes, cliques et stables",
+    "– 3.7 Parcours de graphes",
+    "– 3.8 Plus courts chemins",
+    "– 3.9 Arbres couvrants de poids minimal"
+   ],
+   "methods": [],
+   "keywords": "récurrence, séries génératrices, graphe",
+   "references": [
+    "1. Cours de Mathématiques. Jean Marie ARMAUDIEZ, DUNOD (1991). 2. Éléments d’Analyse. Jean Marie MONIER DUNOD (2008).",
+    "3. Les méthodes et exercices de Mathématiques MPSI. Jean Marie Monier, (2008)",
+    "4. Exercices résolus des compléments d’analyse du cours de Mathématiques. Jean Marie ARMAUDIEZ, DUNOD (1995).",
+    "5. Cours de Mathématiques Spéciales, topologie, Tome",
+    "3. Rami E Deschamps, C. Odoux Masson (1991).",
+    "6. Mathématiques analyse en 30 fiches, Daniel Fredon, Frederic Bertrand DUNOD (2009)"
+   ]
+  },
+  "COP1012": {
+   "objectives": [
+    "À l'issue de la formation, les étudiants seront capables de :",
+    "– Distinguer les différents modes de communication et leur efficacité respective",
+    "– Énumérer les différents médias utilisables et le contexte dans lequel chacun est utilisé de manière appropriée",
+    "– Distinguer les conditions d'utilisation des différents langages et codes",
+    "– Communiquer efficacement à l'oral dans différents contextes (petit groupe, classe, assemblée, etc.) ; soutenance de thèse, recrutement, conférence, etc.",
+    "– Rédiger correctement les documents attendus d'un cadre dans une organisation : note de synthèse, compte rendu de réunion, rapport d'enquête, étude préalable, etc.",
+    "– Choisir les codes audio-scripto-visuels adaptés à la nature de la communication (site Web, présentation PowerPoint, clip vidéo, etc.)"
+   ],
+   "prerequisites": [],
+   "content": [
+    "La notion de langage",
+    "Les fonctions du langage",
+    "Langage et code",
+    "Code et média",
+    "Typologie des médias disponibles et originalité des médias numériques",
+    "L'audio-scripto-visuel et ses règles",
+    "La communication orale et ses règles de base",
+    "La communication écrite et ses règles de base",
+    "La communication multimédia et ses règles de base"
+   ],
+   "methods": [
+    "Travail critique en petits groupes sur des documents pour acquérir les notions de base",
+    "Présentations dans des contextes variés, rédaction de divers types de documents écrits, conception et réalisation de documents ou d'applications multimédias.",
+    "Interaction avec des professionnels (administrateurs, journalistes, consultants, artistes, graphistes, etc.)"
+   ],
+   "keywords": "",
+   "references": []
+  },
+  "LAP1022": {
+   "objectives": [
+    "s'approprier et consolider le vocabulaire et les structures grammaticales du niveau B1",
+    "savoir communiquer dans des situations courantes de la vie quotidienne"
+   ],
+   "prerequisites": [],
+   "content": [
+    "Être capable de :",
+    "comprendre les points essentiels quand un langage clair et standard est utilisé et qu'il s'agit de sujets familiers concernant le travail, l'école, les loisirs, etc.",
+    "comprendre des textes rédigés essentiellement dans une langue courante",
+    "participer, sans préparation, à une conversation sur des sujets familiers, d'intérêt personnel ou concernant la vie quotidienne",
+    "donner brièvement les raisons et explications de mes opinions ou projets",
+    "écrire un texte simple et cohérent sur des sujets familiers ou d'intérêt personnel"
+   ],
+   "methods": [],
+   "keywords": "Lecture, communication aisée, écriture",
+   "references": [
+    "Apprendre l'Anglais : Niveau débutants-A2 by Anthony Bulger, 17 August 2017 Cahier d'exercices en anglais : Faux-Débutants by Collectif, 9 April 2019"
+   ]
+  },
+  "HUP1022": {
+   "objectives": [
+    "Ce cours vise à initier les étudiants à la prise en compte de la dimension éthique dans la gestion des entreprises inscrites dans un environnement complexe, dynamique et mondialisé. À la fin de ce cours, l'étudiant devra :",
+    "comprendre l'univers et les contraintes de la responsabilité sociale (et du développement durable) ainsi que l'élargissement des responsabilités managériales,",
+    "être capable de reconnaître les problèmes éthiques et d'apprécier les tensions entre les différents niveaux de responsabilité de l'entreprise,",
+    "être capable de s'appuyer sur des principes de raisonnement éthique pour analyser ces problèmes,",
+    "être capable de formuler, d'analyser et de défendre des décisions d'un point de vue éthique,",
+    "interroger son propre sens de l'éthique et le mettre à l'épreuve par des échanges avec son entourage."
+   ],
+   "prerequisites": [],
+   "content": [],
+   "methods": [],
+   "keywords": "pensée humaine, réflexion philosophique, conscience",
+   "references": [
+    "http://agsas-ad.fr/arch/ https://la-philosophie.com/films-philosophiques"
+   ]
+  },
+  "INP2103": {
+   "objectives": [
+    "La comparaison des algorithmes est abordée par l'introduction d'outils de mesure de la complexité. Des structures de données abstraites plus élaborées sont étudiées. Les problèmes de tri et de recherche sont traités dans leur ensemble pour illustrer les notions de complexité et de structure de données."
+   ],
+   "prerequisites": [],
+   "content": [
+    "1. Introduction à la complexité (notation de Landau, complexité en temps, complexité en espace, modèles de mesure de la complexité)",
+    "2. Outils de mesure de la complexité asymptotique",
+    "3. Le modèle de calcul de la complexité",
+    "4. Analyse et comparaison des algorithmes de recherche (simples et avancés) dans des tableaux ou des listes chaînées.",
+    "5. Comparaison des implémentations de structures de données abstraites (pile, file, etc.)",
+    "6. Analyse et comparaison des algorithmes de tri (simples et avancés, tri par dénombrement, tri de Shell, tri fusion, tri rapide, tri par tas)",
+    "7. Structures de données abstraites (arbres binaires, arbres n-aires, arbres binaires de recherche, tas) et complexité des algorithmes qui manipulent les structures abstraites"
+   ],
+   "methods": [],
+   "keywords": "Complexité, type abstrait, tris",
+   "references": [
+    "Cormen, Leiserson, Rivest, “Introduction à l’algorithmique”, (available at the university library) a reference work in algorithmics, C. Durr, J-J Vie, “Programmation Efficace. Les 128 Algorithmes Qu’Il Faut Avoir Compris et Codés en Python au Cours de sa Vie” J. Kleinberg & E. Tardos, “Algorithm design”"
+   ]
+  },
+  "INP2113": {
+   "objectives": [
+    "L'objectif de ce cours est de présenter les principales étapes d'une démarche de modélisation d'un système d'information d'entreprise. Il s'organise autour de l'apprentissage d'un processus de modélisation des systèmes d'information. Le cours traite en particulier de la manière de dériver l'architecture de l'environnement (c'est-à-dire la spécification des usages des utilisateurs) et l'architecture fonctionnelle (c'est-à-dire l'organisation des fonctionnalités internes) d'un système d'information. Il s'appuie sur le langage UML (Unified Modelling Language) pour représenter ces différentes vues architecturales."
+   ],
+   "prerequisites": [],
+   "content": [
+    "1 Introduction",
+    "2 Méthodologie : à quoi sert-elle ?",
+    "– Problèmes et contraintes du génie logiciel",
+    "– Cycles de développement",
+    "– Découpage en activités",
+    "– Modèles de cycle de vie",
+    "– Conclusion sur la méthodologie",
+    "3 Présentation générale d'UML",
+    "– Unified : historique des méthodes de conception",
+    "– Modeling : analyse et conception (Analyse ; Conception ; Modélisation)",
+    "– Language : méthodologie ou langage de modélisation",
+    "– Les différentes vues et les différents diagrammes UML",
+    "4 Le diagramme de cas d'utilisation (vue fonctionnelle)",
+    "– Les cas d'utilisation",
+    "– Liens entre cas d'utilisation : inclusion et extension",
+    "5 Le diagramme de classes (vue structurelle)",
+    "– Introduction au diagramme de classes",
+    "– Les différents niveaux de description",
+    "– Diagrammes de paquetages",
+    "– Description d'une classe",
+    "– Attributs",
+    "– Opérations",
+    "– Interfaces",
+    "– Associations",
+    "– Cardinalités (ou multiplicités)",
+    "– Attributs et classes d'association ; qualificatifs",
+    "– Associations et attributs dérivés",
+    "– Ajout de contraintes et de règles",
+    "– Sous-types et généralisation",
+    "– Agrégation et composition",
+    "– Classes paramétrées",
+    "6 Diagrammes de séquence (vue fonctionnelle)",
+    "7 Diagrammes d'états (vue dynamique)",
+    "– États et transitions",
+    "– Actions et activités",
+    "– Exemple : diagramme d'états d'un réveil",
+    "– Événements spéciaux",
+    "– Ordonnancement",
+    "– Diagrammes hiérarchiques",
+    "– Parallélisme et synchronisation",
+    "– Le diagramme d'activités (vue dynamique)",
+    "8 Démarche d'utilisation d'UML",
+    "– Utiliser le langage pour modéliser",
+    "– Un processus itératif",
+    "– Cas d'utilisation, diagrammes de classes et paquetages",
+    "– Un langage trop riche ?",
+    "– Génération de squelettes",
+    "– Rétro-ingénierie",
+    "– Conventions de notation et écriture propre d'une classe",
+    "– Conventions de notation",
+    "– Commentaires",
+    "– Extension d'UML : les stéréotypes",
+    "– Conclusion"
+   ],
+   "methods": [],
+   "keywords": "UML, diagramme de classes, diagramme de cas d'utilisation, transition d'états, diagrammes de séquence et d'états",
+   "references": [
+    "UML 2 par la pratique : Etudes de cas et exercices corrigés, Pascal Roques, Eyrolles, 2009 UML 2 Analyse et conception, Josepha Gabay, David Gabay, Dunod, 2008. UML en action, par Pascal Roques, Franck Vallée ; ISBN 2-212-09127-3 ; Editions Eyrolles Modélisation objet avec UML ; par Pierre-Alain Muller ; ISBN 2-212-08966-X ; Editions Eyrolles De Merise à UML ; par N. Kettani, D. Mignet, P. Paré, C. Rosenthal-Sabroux ; ISBN 2-212-08997-X ; Editions Eyrolles"
+   ]
+  },
+  "INP2123": {
+   "objectives": [
+    "Ce cours vise à donner à l'étudiant une connaissance appliquée de la programmation et de la philosophie orientée objet. La connaissance appliquée désignera à la fois les connaissances nécessaires pour comprendre le fonctionnement des systèmes développés selon les principes du modèle orienté objet, et le savoir-faire requis pour en tirer soi-même profit dans un contexte de développement."
+   ],
+   "prerequisites": [],
+   "content": [
+    "Interfaces",
+    "Gestion des entrées/sorties",
+    "– Flux de caractères",
+    "– Fichiers séquentiels et à accès direct",
+    "Accès aux bases de données (JDBC)",
+    "Threads",
+    "– Création",
+    "– Synchronisation",
+    "– Communication inter-threads",
+    "JavaFX : concept et utilisation"
+   ],
+   "methods": [],
+   "keywords": "",
+   "references": [
+    "The Java Programming language fourth edition AW Ken Arnold, James Gosling, David Holmes http://mindview.net/Books/TIJ4 http://java.sun.com/docs/index.html"
+   ]
+  },
+  "MAP2043": {
+   "objectives": [
+    "L'objectif général du cours est de familiariser l'étudiant avec les concepts et outils de base de l'algèbre matricielle et de l'algèbre linéaire. Vous devez être capable de les utiliser dans les différents contextes où ils apparaissent. En particulier, vous devez apprendre à résoudre des systèmes d'équations linéaires à l'aide de différentes méthodes matricielles. L'objectif du cours est également de s'assurer que les notions étudiées sont bien comprises par les étudiants."
+   ],
+   "prerequisites": [],
+   "content": [
+    "1. Calcul matriciel",
+    "2. Résolution de systèmes d'équations linéaires",
+    "3. Espaces vectoriels de dimension finie et applications linéaires",
+    "4. Transformations géométriques",
+    "5. Exemples de réduction de matrices",
+    "6. Coût et robustesse des méthodes de pivot"
+   ],
+   "methods": [],
+   "keywords": "Matrice, système linéaire, espace vectoriel",
+   "references": [
+    "Hage, Algèbre linéaire M 121; cours et exercices; Libanographe. Jacques Pichon, Algèbre linéaire, cours et conseils de travail, Exercices et problèmes corrigés; Collection Ellipses. Claude Deschamps, André Warusfel et al., Mathématiques 2eme année MP, MPSI, PC, cours et exercices corrigés; collection J'intègre, Ed. Dunod."
+   ]
+  },
+  "INP2133": {
+   "objectives": [
+    "L'objectif de ce cours est d'introduire le concept de base de données et l'outil SGBD (Système de Gestion de Bases de Données). L'accent est mis essentiellement sur les bases de données et les SGBD « relationnels ». L'insistance porte sur la conception d'un bon schéma pour une base de données relationnelle centralisée (non répartie) et sur l'utilisation des SGBD pour la mettre en œuvre et l'exploiter. Après un rappel des différents types d'organisation et d'exploitation des fichiers, les avantages des bases de données et les objectifs des SGBD sont développés. En référence au rapport ANSI/SPARC, les différents niveaux de description d'une base de données (conceptuel, logique et physique) sont définis. Le modèle Entité-Association est ensuite présenté, suivi, de façon plus détaillée, du modèle Relationnel de CODD, avec insistance sur la conception d'un bon schéma de base de données (dépendances fonctionnelles, théorie de la normalisation, etc.). Le passage du modèle Entité-Association au modèle Relationnel est étudié. La manipulation des données dans le modèle Relationnel est ensuite abordée en présentant l'algèbre et le calcul relationnels ainsi que les langages qui en découlent, QUEL, QBE et surtout SQL."
+   ],
+   "prerequisites": [],
+   "content": [
+    "Le modèle relationnel (concepts, contraintes d'intégrité, dépendances fonctionnelles)",
+    "L'algèbre relationnelle",
+    "SQL (Structured Query Language) : langage de manipulation de données, langage de définition de données",
+    "Démarche de conception d'une base de données : modèle conceptuel de données et traduction vers le modèle relationnel",
+    "Éléments sur le test des requêtes Modalités de mise en œuvre :",
+    "S'appuyer sur un système de gestion de bases de données (SGBD) et ses outils (chargement, dictionnaire de données, etc.)"
+   ],
+   "methods": [],
+   "keywords": "SGBD, MCD, algèbre relationnelle, SQL",
+   "references": [
+    "1 - Gardarin G., “Bases de données objet et relationnel”, Edition Eyrolles, 1999 (ISBN: 2-212-09060-9). 2 - Nanci D., Espinasse B., “Ingénierie des systèmes d'information : MERISE 2°génération”, Vuibert Informatique, 4°édition, 2001 (ISBN: 2-7117-8674-9)."
+   ]
+  },
+  "REP2013": {
+   "objectives": [
+    "L'objectif de ce cours est de vous donner les notions essentielles pour bien comprendre les réseaux. À la fin de ce module, vous devez être capable d'expliquer ce qu'est un réseau, de quoi il est constitué, comment les ordinateurs peuvent communiquer entre eux, de décrire les différents types de supports, ainsi que les équipements réseau et leur fonctionnement. Vous devez également être capable de mettre en place un réseau local et sans fil de base, de définir un protocole de routage et de dépanner un réseau local. Pour ce faire, un travail régulier est indispensable. Pour une bonne compréhension, la manipulation sur du matériel réel est indispensable."
+   ],
+   "prerequisites": [],
+   "content": [
+    "Chapitre 1 : Concepts des réseaux informatiques",
+    "Chapitre 2 : Principaux éléments d'un réseau",
+    "Chapitre 3 : Technologie des réseaux",
+    "Chapitre 4 : Supports de transmission",
+    "Chapitre 5 : Les modèles OSI et TCP/IP",
+    "Chapitre 6 : Protocoles des réseaux MAN et WAN",
+    "Chapitre 7 : Protocoles des couches moyennes et supérieures",
+    "Chapitre 8 : Services réseau",
+    "Chapitre 9 : Dépannage des réseaux",
+    "En travaux pratiques, les outils suivants sont requis :",
+    "Virtualisation : VirtualBox, VMware",
+    "Émulateur de réseau : GNS3",
+    "Systèmes d'exploitation : Windows (7, 2008R2 Server et 8.1), Ubuntu 16.04 LTS et Ubuntu 16.04 Server"
+   ],
+   "methods": [],
+   "keywords": "Réseaux LAN, MAN et WAN, topologie, OSI, ISO, TCP/IP",
+   "references": [
+    "Claude Servin, Réseaux et Télécoms, Ed. Dunod 2009 Guy Pujolle, Les réseaux, Ed. Eyrolles 2014 Romain Guichard, Apprenez le fonctionnement des réseaux TCP/IP 2013 José Dordoigne, Réseaux informatiques. Ed. eni 6ème Editions 2016"
+   ]
+  },
+  "INP2143": {
+   "objectives": [
+    "Ce cours vise à donner à l'étudiant la connaissance des fonctions de base d'un système d'exploitation et les compétences pour opérer dans un système moderne."
+   ],
+   "prerequisites": [],
+   "content": [
+    "1. Multiprogrammation",
+    "2. Processus lourds et légers",
+    "3. Problèmes d'accès aux ressources, interblocage et communication inter-processus",
+    "4. Ordonnancement des processus",
+    "5. Problèmes classiques des systèmes d'exploitation : le problème des philosophes, le problème des lecteurs/rédacteurs, le problème du barbier endormi",
+    "6. Systèmes de fichiers distribués, systèmes de fichiers virtuels",
+    "7. Gestion des périphériques : aspects matériels et logiciels",
+    "8. Sécurité dans les systèmes d'exploitation",
+    "9. Systèmes d'exploitation pour systèmes embarqués : caractéristiques et contraintes",
+    "10. Notion de serveur matériel et logiciel",
+    "11. Caractéristiques matérielles des serveurs, installation, configuration des disques, configuration réseau, partitionnement avancé, RAID",
+    "12. Serveurs logiciels : gestion des utilisateurs, automatisation des tâches, gestion des disques et des fichiers (accès aux fichiers, droits d'accès, quotas disque), journaux, archivage et sauvegarde, bref rappel de TCP/IP, service DHCP, service DNS, messagerie électronique, service HTTP, partage de fichiers, service FTP, service NFS, service d'annuaire, service proxy, partage Windows-Linux avec SAMBA, service d'impression, travail collaboratif : CVS, virtualisation, filtrage réseau : l'outil iptables",
+    "16. Windows-Linux avec SAMBA, service d'impression, travail collaboratif : CVS, virtualisation, étude et description d'un grand système distribué/multi-utilisateurs (UNIX/Linux ou NETWARE)",
+    "17. Étude approfondie d'un système multitâche (type WINDOWS-2012/2015) avec insistance sur les options d'administration du système.",
+    "18. Étude avancée et description d'un système mono-utilisateur (type DOS/Windows familial, Mac OS, etc.)"
+   ],
+   "methods": [],
+   "keywords": "linux, Unix, gestion des ressources, gestion des processus, raid, sécurité, processeur",
+   "references": [
+    "Modern operating Systems, 3rd edition, Andrew S. Tanenbaum, published by Pearson Education, Prentice-Hall, 2008. Systèmes d’exploitation, 3ième édition, A. S. Tanenbaum, published by Pearson Education, Prentice Hall, 2008 Operating System Concepts, A. Silberschatz, P.B. Galvin & G. Gagne, published by John-Wiley, 2001. Principes appliqués des systèmes d’exploitation avec Java, A. Silberschatz, P. B. Galvin & G. Gagne"
+   ]
+  },
+  "LAP2033": {
+   "objectives": [
+    "améliorer sa capacité à s'exprimer en anglais dans des situations de communication courante et professionnelle dans des circonstances prévisibles",
+    "Exprimer un argument et défendre une opinion",
+    "Faire une présentation professionnelle (projet, produit, service)",
+    "Communiquer de manière autonome avec des locuteurs natifs en réunion.",
+    "Comprendre et utiliser les médias (presse écrite, Internet).",
+    "acquérir un vocabulaire et des structures grammaticales plus avancés"
+   ],
+   "prerequisites": [],
+   "content": [
+    "ORAL",
+    "Présenter son environnement professionnel ; traiter des dossiers de son domaine d'activité par téléphone ; s'exprimer efficacement en réunion",
+    "ÉCRIT",
+    "Comprendre un article de presse dans un domaine professionnel ; rédiger un compte rendu de réunion. Traduire des documents professionnels en français.",
+    "MÉTHODES D'APPRENTISSAGE",
+    "Alternance d'explications théoriques et d'applications pratiques : exercices de prononciation et de communication orale ; jeux de rôle.",
+    "VOCABULAIRE ET STRUCTURES",
+    "Utiliser et comprendre le vocabulaire lié au domaine d'activité ou à la mission réalisée ; structures de langue complexes."
+   ],
+   "methods": [],
+   "keywords": "Expression, argumentation, communication, grammaire",
+   "references": [
+    "Le Vocabulaire Anglais Courant B1 pré-intermédiaire - B2 Intermédiaire - lycéens, étudiants, adultes Guide simplifié de la phonétique anglaise - livre broché - 4èmes, 3èmes, lycéens, étudiants, adultes, enseignants"
+   ]
+  },
+  "HUP2033": {
+   "objectives": [
+    "Nos modes de développement, la mondialisation des échanges, les désordres environnementaux, sociaux ou financiers, les espoirs ou les craintes suscités par les innovations technologiques... autant de sujets qui donnent de plus en plus lieu à des débats individuels ou collectifs et à des interrogations éthiques personnelles ou sociétales.",
+    "Ce cours vise à donner à l'étudiant l'ensemble des fondements éthiques nécessaires à une bonne éducation, à une bonne compréhension et à une formation humaine complète.",
+    "Il traite du bien et du mal, ainsi que des valeurs et des comportements des individus ou des communautés. Il insiste toutefois, d'une part, sur les relations entre les personnes à propos des biens et des services et, d'autre part, sur les relations des personnes entre elles lorsqu'elles sont regroupées en associations, clubs et mutuelles de développement."
+   ],
+   "prerequisites": [],
+   "content": [
+    "Fondements éthiques et développement pour une bonne éducation et une formation humaine complète.",
+    "Présentation générale de la problématique du développement et des enjeux éthiques qu'elle soulève. Problèmes du : réchauffement climatique, épuisement des ressources, pénurie d'eau, conséquences géostratégiques, transfert de technologie, situation des pays du Sud, mondialisation de l'économie, théorie de la décroissance, etc."
+   ],
+   "methods": [],
+   "keywords": "éthique, développement durable, bien, mal, bien commun",
+   "references": [
+    "Ethique et développement et économie générale pour BTS 2 - Annales BTS et épreuves corrigés, by Lucas Pony Petit cours d'éthique et politique; Martin Provencher (Author), published February 2009, Essay (paperback)"
+   ]
+  },
+  "STP2033": {
+   "objectives": [],
+   "prerequisites": [],
+   "content": [
+    "Stage de découverte obligatoire de 4 semaines, effectué au cours de la première année.",
+    "Il concerne tous les étudiants admis à l'INSTITUT SAINT JEAN après le baccalauréat et constitue un premier contact avec la vie professionnelle. Durant ce stage, l'étudiant doit occuper un poste et participer à une tâche technique. Le stage fait l'objet d'un rapport écrit et d'une soutenance orale. L'attribution de l'unité d'enseignement tient compte de l'appréciation de l'entreprise ou de l'université d'accueil, du rapport et de la soutenance orale. OBJECTIFS :",
+    "Le « stage technique » vise à permettre à l'étudiant de découvrir le monde du travail, l'entreprise, son organisation et ses modes de fonctionnement. Il lui apporte sa première expérience professionnelle. À travers les livrables, il développe la communication écrite et orale. PROGRAMME :",
+    "être capable de s'intégrer dans un environnement professionnel et au sein d'une équipe de travail",
+    "être capable de réaliser professionnellement les activités demandées",
+    "être capable de rechercher des informations sur son environnement de travail (observation, échanges) afin de comprendre le fonctionnement d'une entreprise et, si possible, le rôle d'un ingénieur",
+    "être capable de présenter son expérience, à l'écrit et à l'oral, de manière concise et claire"
+   ],
+   "methods": [],
+   "keywords": "",
+   "references": []
+  },
+  "MAP2054": {
+   "objectives": [
+    "L'objectif général du cours est de familiariser l'étudiant avec les concepts et les outils de base de l'algèbre matricielle et de l'algèbre linéaire. Vous devez être capable de les utiliser dans les différents contextes où ils interviennent. En particulier, vous devez apprendre à résoudre des systèmes d'équations linéaires à l'aide de différentes méthodes matricielles. L'objectif du cours est également de s'assurer que les notions étudiées sont bien comprises par les étudiants. L'assimilation des connaissances théoriques va de pair avec la connaissance pratique du cours. Ce cours doit favoriser la formation d'un esprit vif et le développement de la rigueur, de la créativité et de la curiosité intellectuelle. Ces valeurs seront d'une importance capitale tout au long de vos études."
+   ],
+   "prerequisites": [],
+   "content": [
+    "1. Théorie des ensembles",
+    "2. Théorie des groupes et des sous-groupes",
+    "3. Monoïdes et Monades",
+    "4. Théorie des anneaux",
+    "5. Théorie des corps",
+    "6. Coalgèbre"
+   ],
+   "methods": [],
+   "keywords": "groupes, sous-groupes ; ensembles, anneaux, corps",
+   "references": [
+    "F Liret and D Martinais, Algèbre 1re année, 2ème édition, Dunod (2003) F Liret and D Martinais, Algèbre et Géométrie 2e année, 2ème édition, Dunod (2003)"
+   ]
+  },
+  "INP2154": {
+   "objectives": [
+    "Ce cours propose une introduction à la programmation orientée objet dans un langage « hybride » (C++). À la fin du cours, l'étudiant doit être capable non seulement de proposer un modèle OO pour des problèmes simples, mais aussi de traduire tout modèle conceptuel OO en code C++."
+   ],
+   "prerequisites": [],
+   "content": [
+    "Introduction",
+    "– Historique du C++",
+    "– Compilateurs",
+    "– l'aspect technique",
+    "Concepts généraux de la programmation",
+    "– La logique de la programmation",
+    "– Le programme : une suite d'instructions",
+    "– Processeur, mémoire, langage binaire... le PC",
+    "Chapitre 1 : Premiers pas en C++",
+    "– Un tout premier programme : l'incontournable « Hello World ! »",
+    "– Variables et calculs",
+    "– Expressions",
+    "– Structures de sélection : première approche ; aller un peu plus loin",
+    "– Boucles",
+    "– Fonctions",
+    "– portée d'une variable",
+    "– Récursivité",
+    "Chapitre 2 : Aller un peu plus loin en C/C++...",
+    "– Tableaux",
+    "– Structures, unions et énumérations de données",
+    "– Pointeurs",
+    "– Gestion dynamique de la mémoire",
+    "– La puissance des pointeurs : listes chaînées ; arbres",
+    "– Chaînes de caractères",
+    "– Surcharge de fonctions",
+    "– Gestion élémentaire des fichiers",
+    "– Découpage d'un programme en plusieurs fichiers source",
+    "– FriendOfMine : mon carnet d'adresses personnel",
+    "Chapitre 3 : C++ et programmation orientée objet",
+    "– Introduction : voir le monde en objets",
+    "– Le concept d'encapsulation",
+    "– Définition des objets : les classes",
+    "– Construction et destruction d'un objet",
+    "– Surcharge d'opérateurs",
+    "– Héritage",
+    "– Fonctions virtuelles",
+    "– Polymorphisme",
+    "– FriendOfMine 2 : la version objet"
+   ],
+   "methods": [],
+   "keywords": "",
+   "references": [
+    "ALBAHARI, JOSEPH & ALBAHARI, BEN; C# In a Nutshell, The Definitive Reference 5th Edition, O’Reilly, 2012. ISBN 978-1-449-32010-2 FREEMAN, ERIC & FREEMAN ELISABETH & AL.; Head First Design Patterns, O’Reilley Media, 2004. ISBN 978-05-96007126. http://www.research.att.com/~bs/whatis.pdf http://java.sun.com/docs/books/tutorial/java/concepts/index.html"
+   ]
+  },
+  "INP2164": {
+   "objectives": [
+    "Ce cours présente les technologies de construction de sites web dynamiques, côté client (JavaScript, Ruby on Rails) et côté serveur (PHP, Ruby). La gestion des bases de données et des fichiers dans les langages PHP et Ruby y est abordée."
+   ],
+   "prerequisites": [],
+   "content": [
+    "1. JavaScript",
+    "2. Gestion des événements en JavaScript",
+    "3. Manipulation des objets JavaScript",
+    "4. Contrôle des formulaires avec JavaScript",
+    "5. Comprendre la syntaxe du langage XML",
+    "6. Écrire des documents XML bien formés et valides",
+    "7. Le projet Apache",
+    "8. MySQL, quelques notions",
+    "9. PHP",
+    "10. Ruby / Ruby on Rails",
+    "11. Hébergement web",
+    "12. Administration d'un site web"
+   ],
+   "methods": [],
+   "keywords": "web côté client, web côté serveur, javascript, XML, php, mysql",
+   "references": [
+    "Programmation Web avec PHP – C. Lacroix, N. Leprince, C. Boggero, C. Lauer – éditions Eyrolles Vos premiers pas avec PHP 4 – J. Engels – éditions Eyrolles Grand livre PHP4 & MySQL – G. Leierer, R. Stoll – éditions Eyrolles http://www.php.net/ (Official PHP site) http://www.mysql.org/ (Official MySQL site)"
+   ]
+  },
+  "ECP2034": {
+   "objectives": [
+    "L'étudiant doit ici comprendre ce qu'est l'économie numérique et en saisir les enjeux juridiques, économiques et techniques.",
+    "Les compétences dans ce domaine doivent permettre à l'étudiant de définir l'économie numérique (y compris son poids), d'en connaître les principaux acteurs ainsi que la réglementation. L'étudiant doit être capable de comprendre l'adaptation nécessaire du droit au changement technologique, dans son domaine de compétence, et de se tenir informé des évolutions.",
+    "Enfin, l'étudiant doit maîtriser les différents outils indispensables à l'économie numérique.",
+    "Pour cela, trois étapes sont nécessaires : une présentation générale, une présentation des acteurs et une présentation des outils. L'objectif est de permettre à l'étudiant d'identifier les enjeux, de comprendre les problèmes soulevés et de savoir adapter sa réponse à ces problèmes tout au long de sa vie professionnelle."
+   ],
+   "prerequisites": [],
+   "content": [
+    "1. Notions de base",
+    "– a. Notions de base de microéconomie : organisation des marchés, notion de concurrence parfaite, concurrence imparfaite",
+    "– b. Quelques notions de comptabilité financière et analytique, construction des données disponibles, analyse des entreprises",
+    "2. Principes de l'économie numérique",
+    "– a. Les organisations de marché sont considérées, notamment l'organisation des marchés de contenus.",
+    "– b. Les principes de la distribution sont décrits.",
+    "– c. La démarche d'investissement est discutée et des informations sont données sur les spécificités de l'investissement dans l'économie numérique.",
+    "– d. Description des principaux modèles économiques de l'économie numérique",
+    "3. Quelques entreprises et quelques secteurs de l'économie numérique",
+    "– a. Le cas de quelques secteurs ou entreprises de l'économie numérique est étudié plus précisément.",
+    "– b. Le cas de Google, entreprise-secteur",
+    "– c. Les tentatives de banques en ligne",
+    "– d. Histoire et organisation du secteur des télécommunications",
+    "4. Mise en perspective de l'organisation de l'économie numérique",
+    "– a. L'organisation actuelle de l'économie numérique repose sur un ensemble de facteurs, les uns historiques, les autres technologiques, etc.",
+    "– b. La mesure d'audience, son rôle, l'impact de la publicité",
+    "– c. La distribution de contenus, l'organisation actuelle et ses limites",
+    "Quelques questions abordées",
+    "1. Existe-t-il vraiment une nouvelle économie ?",
+    "2. Comment fixer le prix d'un service/bien numérique ?",
+    "3. Quel est l'avantage d'être le premier entrant ?",
+    "4. Comment valider un plan d'affaires Internet ?",
+    "5. Comment la distribution d'un service via Internet et via les canaux traditionnels se complètent-elles ou se concurrencent-elles ?",
+    "6. Comment évaluer la rentabilité d'un investissement ?"
+   ],
+   "methods": [],
+   "keywords": "",
+   "references": [
+    "Parkin, M., R. Bade et P. Gonzalez, Introduction à la microéconomie moderne, Éditions du renouveau pédagogique, 4e édition, 2010. Bailly JL. Et Buridant J., 2008, Histoire de la pensée économique, Bréal Cauchy M. et Dostaler G., 2015, Les grands auteurs de la pensée économique, Les petits matins éditions. Deleplace G. et Lavialle C., 2008, Histoire de la pensée économique, Dunod Deleplace G., 2009, Histoire de la pensée économique, Dunod Denis H., 2008, Histoire de la pensée économique, PUF thémis Généreux J., 2014, Economie politique",
+    "1. Introduction à l’analyse économique ;",
+    "2. Microéconomie ;",
+    "3. Macroéconomie, Hachette"
+   ]
+  },
+  "ECP2024": {
+   "objectives": [
+    "découvrir et comprendre, dès le début du cursus, le fonctionnement des différentes parties de l'entreprise",
+    "comprendre le fonctionnement des organisations (en particulier les entreprises) à travers leur environnement, leurs structures et leurs fonctions",
+    "comprendre l'élaboration et la mise en œuvre d'une stratégie d'entreprise",
+    "acquérir les fondamentaux de la gestion d'entreprise, y compris les bases de la comptabilité générale"
+   ],
+   "prerequisites": [],
+   "content": [
+    "définition de l'organisation, son rôle et sa place dans l'environnement, structures, culture et pouvoir",
+    "les grandes fonctions de l'entreprise",
+    "diagnostic et choix stratégiques",
+    "révision de thèmes couvrant tous les aspects des applications quotidiennes d'une entreprise industrielle ou commerciale : TVA, factures d'achat et de vente, effets de commerce, amortissements, cessions, provisions, comptes de résultat, bilan, annexes, soldes intermédiaires de gestion (SIG), capacité d'autofinancement, fonds de roulement, besoin en fonds de roulement",
+    "illustration par de nombreux cas réels concernant la vie quotidienne d'une entreprise"
+   ],
+   "methods": [],
+   "keywords": "",
+   "references": [
+    "Gérard CHARREAUX: Gestion financière, LITEC Alain MIKOL: Gestion comptable et financière, Que sais-je ? PUF Juliette PILVERDIER-LATREYTE: Finance d'entreprise, ECONOMICA Bruno SOLNIK: Gestion financière, NATHAN Hervé STOLOWY: Les tableaux de financement et de flux, Que sais-je ? PUF Pierre VERNIMMEN: Finance d'entreprise, DALLOZ"
+   ]
+  },
+  "INP2174": {
+   "objectives": [
+    "Les étudiants seront capables de connaître : – Les dernières techniques de piratage, pour agir et se protéger ; – Les techniques utilisées par les pirates pour asservir ordinateurs, smartphones et tablettes ; – Les attaques réseau, et d'expliquer leur fonctionnement ; – La différence entre un virus, un ver, un cheval de Troie, etc. – Les mécanismes d'élaboration d'une politique de sécurité."
+   ],
+   "prerequisites": [],
+   "content": [
+    "Chapitre 1 : Les menaces informatiques",
+    "Chapitre 2 : Les logiciels malveillants",
+    "Chapitre 3 : Techniques d'attaque et de piratage",
+    "Chapitre 4 : Sécurité des réseaux sans fil",
+    "Chapitre 5 : Sécurité des applications web",
+    "Chapitre 6 : Sécurité des ordinateurs portables, smartphones et tablettes",
+    "Chapitre 7 : Sécurité des systèmes d'information en entreprise",
+    "En travaux pratiques, les outils suivants sont requis :",
+    "Virtualisation : VirtualBox",
+    "Émulateur de réseau : GNS3",
+    "Systèmes d'exploitation : Kali Linux Rolling, Fedora Security 26, Windows 7 et 8, et Ubuntu 16.04 LTS"
+   ],
+   "methods": [],
+   "keywords": "Sécurité, Virus, Vers réseau, Chevaux de Troie, Bombes logiques, Pare-feu, proxy, IDS, SSL, SSH, Protocoles http sécurisés, Certificats et signature électronique, Usurpation d'adresse IP, Attaques par déni de service",
+   "references": [
+    "S. Ghernaouti, Sécurité informatique et réseaux, 4ème édition, Dunod, 2013. J-F. Pillou, J-P. Bay, Tout sur la Sécurité informatique, 3ème édition, Dunod, 2013. M. T. Simpson, K. Backman, J. E. Corley, Hands-On Ethical Hacking and Network Defense, Course Technology, 2012. Mark Ciampa, Security+ Guide to Network Security Fundamentals. 4th edition. 2011. R. Panko, Sécurité des systèmes d’information et des réseaux, Pearson Education, 2004. D. Salomon, Foundations of Computer Security, Springer, 2006. H. F. Tipton, M. Krause, Information security management handbook, 5th edition, Auerbach, 2004. M. Bishop, Computer security: Art and science. Addison-Wesley, 2002. E. Skoudis, Counter hack: A step-by-step Guide to Computer Attacks and Effective Defenses, Prentice Hall, 2002. W. Stallings, Network security essentials, 2nd edition, Prentice-Hall, 2003. D. R. Stinson, Cryptography: Theory and practice. 2nd edition, CRC Press, 2002."
+   ]
+  },
+  "INP2184": {
+   "objectives": [
+    "Développement de l'autonomie et du sens de l'initiative de l'étudiant",
+    "Développement des capacités de travail en équipe"
+   ],
+   "prerequisites": [],
+   "content": [
+    "Le projet doit être d'une ampleur réaliste afin de mettre en jeu l'ensemble des activités, tâches et contraintes de la conduite d'un projet industriel ou de service, à savoir :",
+    "Rédaction du cahier des charges",
+    "Constitution d'une équipe",
+    "Répartition et planification des tâches",
+    "Gestion du temps et des délais",
+    "Utilisation de logiciels de gestion de projet et d'outils de planification",
+    "Identification des contraintes",
+    "Documentation, mémoire et soutenance orale",
+    "Contenu spécifique à la spécialisation :",
+    "Utilisation d'outils de gestion de versions",
+    "Applications informatiques (site web, application mobile, application de bureau)",
+    "Modalités de mise en œuvre :",
+    "Mobiliser progressivement les compétences acquises au cours de votre formation",
+    "En équipes, projets de 4 à 8 étudiants afin d'expérimenter la répartition des tâches"
+   ],
+   "methods": [],
+   "keywords": "responsabilisation, initiative, travail en équipe, cahier des charges, gestion des délais",
+   "references": [
+    "http://users.polytech.unice.fr/~rey/cours/pt_s2t.html https://blogdummi.fr/tutoriel/reussir-projet-tutore-recette/"
+   ]
+  },
+  "LAP2034": {
+   "objectives": [
+    "Développement de vos compétences lexicales et grammaticales.",
+    "Atteindre un niveau de communication solide à l'écrit comme à l'oral.",
+    "Acquérir de l'aisance dans l'expression de la langue ainsi qu'une facilité naturelle à parler.",
+    "Comprendre instantanément des textes écrits ou des enregistrements audio de difficulté moyenne."
+   ],
+   "prerequisites": [],
+   "content": [
+    "Expression écrite :",
+    "– Exercices de rédaction",
+    "– Production de documents professionnels (courriels, lettres, etc.)",
+    "– Exercices de grammaire",
+    "Lecture :",
+    "– Renforcement du vocabulaire lié au domaine des TIC",
+    "– Exercices de compréhension écrite (lecture de textes, questions / réponses)",
+    "Expression orale :",
+    "– Conception de jeux de rôle",
+    "– Exercices de phonétique",
+    "– Échanges en milieu professionnel",
+    "Compréhension orale :",
+    "– Exercices de compréhension orale",
+    "– Exercices d'écoute",
+    "– Remise à niveau en phonétique"
+   ],
+   "methods": [],
+   "keywords": "Expression écrite, Écoute, Lecture, Expression orale",
+   "references": [
+    "www.GRAMMAIREANGLAISE.FR"
+   ]
+  },
+  "HUP2044": {
+   "objectives": [
+    "Ce cours vise à donner à l'étudiant tous les fondements éthiques nécessaires à une bonne éducation et à une formation humaine complète."
+   ],
+   "prerequisites": [],
+   "content": [
+    "Introduction générale aux objectifs du cours et à l'éthique appliquée. Illustration des principaux paradigmes de l'éthique normative dans le domaine des TIC.",
+    "Fondements éthiques et philosophiques d'une bonne éducation et d'une formation humaine complète.",
+    "Éthique et justice sociale dans le domaine de la santé"
+   ],
+   "methods": [],
+   "keywords": "Éthique, philosophie, formation humaine",
+   "references": [
+    "Problèmes d’éthique appliquée, editor of the collection: R. Chung"
+   ]
+  },
+  "INP3195": {
+   "objectives": [
+    "Maîtriser les requêtes complexes en SQL (Structured Query Language) et savoir programmer côté SGBD (procédures stockées),",
+    "S'initier à l'administration et à la sécurité des données Compétences visées :",
+    "Conception technique d'une solution informatique",
+    "Mise en œuvre d'une solution informatique",
+    "Administration de systèmes, de logiciels et de réseaux"
+   ],
+   "prerequisites": [],
+   "content": [
+    "SQL et extension procédurale",
+    "Curseurs",
+    "Administration du SGBD : utilisateurs, rôles, droits, vues",
+    "SQL embarqué dans un langage de programmation Modalités de mise en œuvre :",
+    "S'appuyer sur une extension procédurale de SQL (PL/SQL, etc.)",
+    "Faire le lien avec la programmation : boucles, conditions",
+    "Mettre en évidence le lien avec la modélisation : états, transitions, activités, etc."
+   ],
+   "methods": [],
+   "keywords": "Modèle relationnel ; SQL ; PL/SQL ; Modèle conceptuel",
+   "references": [
+    "Principles of database systems ; J.D. Ullman ; Computer Science Press, 1997 A First course in database systems ; J.D. Ullman and J. Widom ; Publisher: Prentice Hall, 1997 Fundamentals of database systems, 6th edition ; R. Elmasri and S.B. Navathe ; Addison-Wesley, 2010 SQL pour Oracle 5e edition ; Christian Soutou ; Eyrolles ; Noire ; 2005"
+   ]
+  },
+  "INP3256": {
+   "objectives": [
+    "Les objectifs de ce cours sont, d'une part, l'acquisition d'une méthodologie de programmation efficace et, d'autre part, la pratique d'au moins deux langages. Le langage C a été choisi car il est l'un des langages scientifiques les plus utilisés. Il permet une programmation de haut niveau (structures de contrôle, types de données, récursivité, etc.) et se prête bien à la compilation séparée."
+   ],
+   "prerequisites": [],
+   "content": [
+    "1. Présentation de la plateforme .NET : Architecture, langage IL, compilation JIT, Assemblies, applications WinForms / ASP.NET Web, services Web, Framework Class Library",
+    "2. Présentation de l'IDE Visual Studio : Outils ; Organisation d'une application",
+    "– Solutions / Projets ; Applications Windows / console / Web ; RAD et programmation événementielle",
+    "– Fenêtres",
+    "– Événements",
+    "– Contrôles standard",
+    "– Gestionnaires d'événements",
+    "3. Le langage C# : Syntaxe, classes de base, espaces de noms, assemblies",
+    "4. Travaux pratiques : Utilisation des contrôles standard ; analyse du code généré automatiquement (identification des différents fichiers) ; analyse de programmes de démonstration avec du code C#",
+    "5. Accès aux bases de données avec ADO.NET : modes connecté/déconnecté ; utilisation des assistants de l'IDE",
+    "– Concepteur de DataSet, mécanisme de liaison de données (data-binding) ; analyse du code généré automatiquement",
+    "6. SQL Server",
+    "7. Application de base de données selon un cas d'utilisation"
+   ],
+   "methods": [],
+   "keywords": "plateforme .NET, C#, ADO.NET, SQL Server",
+   "references": [
+    "C# et .NET Versions 1 à 4 – Gérard Leblanc – Editions Eyrolles C# Développez avec Visual Studio 2008 – Thierry Groussard – Editions ENI Visual C# 2005 – How to program C# – Deitel – Prentice Hall Apprentissage du Langage C# 2008 et du Framework .NET 3.5 – Serge Tahé – Istia – Université d'Angers – Mai 2008 (Tutorial Développez.com) Documentation MSDN de Visual Studio Express 2008 C# versus Java: http://www.dotnetguru.org/articles/CShartpVsJava.htm"
+   ]
+  },
+  "INP3205": {
+   "objectives": [
+    "Maîtriser les critères d'un bon logiciel"
+   ],
+   "prerequisites": [],
+   "content": [
+    "Cycle de vie (définition, description, modèles de cycle de vie, comparaison)",
+    "Qualité (critères de qualité)",
+    "Spécification (schéma logiciel, réseaux de Petri, diagramme de flux de données, automates finis, Grafcet)",
+    "Ergonomie (interface homme-machine, conception visuelle d'une application)",
+    "Tests (boîte noire, boîte blanche, tests de non-régression)",
+    "Gestion des besoins (étude de faisabilité, étude d'opportunité)",
+    "Gestion du développement (estimation de la charge de travail, planification de Gantt, PERT)",
+    "Mini-projet (étude de cas pratique, gestion de versions)",
+    "Utilisation d'un langage de spécification formelle (Z, VDM, LOTOS, etc.)",
+    "Maintenance logicielle (maintenance corrective, évolutive, adaptative)",
+    "Modèles de développement (P2P, Extreme programming, travail collaboratif)",
+    "Types de licence et notion de logiciel libre",
+    "Travaux pratiques sur un outil CASE (AGL) : WINDEV"
+   ],
+   "methods": [],
+   "keywords": "Cycle de vie, Qualité, Ergonomie, Réseau de Petri, boîte noire, boîte blanche, tests de non-régression, estimation de la charge de travail, planification de Gantt, PERT",
+   "references": [
+    "Reference book: I. Sommerville, “Software Engineering”, Pearson, 2015. Additional books: E.J. Braude and M.E. Bernstein, “Software Engineering, modern approaches”, Wiley, 2010. L. Audibert, “UML 2, de l’apprentissage à la pratique”, Ellipses, 2014. J. Printz and J.F. Pradat-Peyre, “Pratique des tests logiciels”, Dunod, 2014. A. Durand, “Maîtrise d’œuvre des projets informatiques”, Dunod, 2004. J. Gabay, “Maîtrise d’ouvrage des projets informatiques”, Dunod, 2014."
+   ]
+  },
+  "INP3215": {
+   "objectives": [
+    "Comprendre les enjeux du traitement de données massives",
+    "Avoir des bases dans la conception et le déploiement d'applications Big Data, notamment avec des applications du framework Hadoop",
+    "Avoir des bases sur ce qu'est une base de données NoSQL et sur les cas où cette technologie peut être utilisée"
+   ],
+   "prerequisites": [],
+   "content": [
+    "Partie I",
+    "– Notions de base du calcul distribué",
+    "– Chapitre 1 : Introduction au big data, limites des bases de données relationnelles",
+    "– Chapitre 2 : Terminologie des architectures",
+    "– Chapitre 3 : Métriques de performance",
+    "Partie II",
+    "– Distribution et parallélisation des traitements de données",
+    "– Chapitre 4 : Schémas de parallélisation",
+    "– Chapitre 5 : La technologie Hadoop",
+    "– Chapitre 6 : Algorithmique Map-Reduce",
+    "Partie III",
+    "– Bases de données NoSQL",
+    "– Chapitre 7 : Émergence et principes du NoSQL",
+    "– Chapitre 8 : Technologies des moteurs NoSQL"
+   ],
+   "methods": [],
+   "keywords": "",
+   "references": [
+    "(none listed)"
+   ]
+  },
+  "INP3286": {
+   "objectives": [
+    "Présenter les éléments d'interface pour la programmation d'applications sur téléphones mobiles de type Android."
+   ],
+   "prerequisites": [],
+   "content": [
+    "1- Introduction au développement Android",
+    "– a. Caractéristiques de la plateforme",
+    "– b. Architecture d'une application",
+    "– c. Installation de l'environnement de développement et du SDK Android",
+    "2- Structure d'une application Android",
+    "– a. Le fichier « Manifest », les ressources, le code source",
+    "3- Interface utilisateur",
+    "– a. Fenêtres « Activity » (cycle de vie et comportement)",
+    "– b. Conception des contrôles et positionnement, adaptateurs",
+    "– c. Menus et sous-menus",
+    "– d. Relation entre ressources et code source (layouts, images, thèmes)",
+    "– e. Gestion de la navigation (« Intent »)",
+    "4- Échanges et communication inter-applications",
+    "– a. Résolution des intents implicites",
+    "– b. Services, broadcast receivers",
+    "5- Stockage et gestion des données",
+    "– a. Fichiers, bases de données",
+    "– b. Partage de données entre applications (« Content Provider »)",
+    "– c. Connexion à un service web JSON / REST et SOAP",
+    "6- Localisation et utilisation du GPS",
+    "– a. Fournisseur de localisation, se localiser",
+    "– b. Géocodage (inverse et direct)",
+    "– c. API Google Maps",
+    "7- Interactions avancées avec la plateforme mobile Android",
+    "– a. Accès aux informations des applications de base : numéro de téléphone, contacts, etc.",
+    "– b. Utilisation des fonctions de téléphonie et de SMS",
+    "– c. Utilisation de l'appareil photo",
+    "– d. Tests unitaires avec Android Unit"
+   ],
+   "methods": [],
+   "keywords": "Programmation objet, Packages, Interfaces, API Java, Android, Appareils mobiles, Interactions",
+   "references": [
+    "http://developer.android.com http://tahe.developpez.com/android/exemples-intellij-aa"
+   ]
+  },
+  "INP3225": {
+   "objectives": [
+    "Dans ce cours, l'étudiant apprend à mettre en place des mécanismes de protection des données du réseau. Pour ce faire, l'étudiant sauvegarde les données des utilisateurs ainsi que les fichiers système. Il analyse les différents systèmes de tolérance aux pannes, installe un pare-feu et un système de partage de connexion, apprend et applique des mécanismes de chiffrement des données et, enfin, explore l'utilisation des certificats numériques."
+   ],
+   "prerequisites": [],
+   "content": [
+    "Chapitre 1 : Footprinting",
+    "Chapitre 2 : Éléments d'ingénierie sociale",
+    "Chapitre 3 : Méthodologie d'une attaque",
+    "Chapitre 4 : Les différentes vulnérabilités : physiques, applicatives, web, réseau, système",
+    "Chapitre 5 : Cloud Computing",
+    "Chapitre 6 : Quelques notions de cryptographie",
+    "Chapitre 6 : Investigation numérique (Forensics)",
+    "Chapitre 7 : Rédaction d'un audit de sécurité",
+    "Les étudiants seront capables de :",
+    "1- Trouver et exploiter des systèmes non maintenus, mal configurés ou obsolètes.",
+    "2- Effectuer une reconnaissance et trouver des informations utiles sur sa cible.",
+    "3- Contourner les antivirus et les systèmes de contrôle (IDS/IPS)",
+    "4- Utiliser Scapy, Nmap, NeXpose, Beef, Maltego, Snort et Nessus",
+    "5- Écrire ses propres modules Metasploit et scripts de post-exploitation",
+    "6- Détecter une attaque et mettre en place des contre-mesures.",
+    "En travaux pratiques, les outils suivants sont requis :",
+    "Virtualisation : VirtualBox, VMware ;",
+    "Émulateur de réseau : GNS3 ;",
+    "Systèmes d'exploitation : Kali Linux, Parrot, Windows 2008 server, Windows 7, Windows 8, Metasploitablelinux et Ubuntu 16.04 LTS."
+   ],
+   "methods": [],
+   "keywords": "Sécurité, Cryptographie, vulnérabilités, réseau, application",
+   "references": [
+    "– Justin Hutch Kali linux Network scanning Cookbook Ed. Packt 2014 – Rahul Singh Kali linux Social Engineering Ed. Packt 2013 – Marco Alamanni, Kali Wireless Penetration, Ed. Packt 2015 – Bo Weaver, Kali linux 2: Windows Penetration testing, Ed. 28 June 2016 – Daniel W. Dieter Basic Security Testing with Kali 2 Ed. 2016 – Marion Agé, Franck Ebek, Sécurité informatique Ethical hacking Ed. 3rd edition 2016 – ACISSI Apprendre l'attaque pour mieux se défendre Ed. Epsilon 2016"
+   ]
+  },
+  "MAP3065": {
+   "objectives": [
+    "Ce cours propose une introduction à la recherche opérationnelle (RO) et à l'aide à la décision. Plusieurs aspects classiques de la recherche opérationnelle seront abordés : des problèmes de référence (le problème du voyageur de commerce, le problème du sac à dos, un problème de vote), divers types de modélisation (programmation linéaire en variables binaires, graphes), et des méthodes générales d'optimisation combinatoire (méthodes de séparation et évaluation, programmation dynamique, relaxation lagrangienne, recuit simulé, etc.) permettant de traiter ces problèmes de façon exacte ou approchée."
+   ],
+   "prerequisites": [],
+   "content": [
+    "1) PROGRAMMATION LINÉAIRE",
+    "– 1.1) Approche théorique",
+    "– 1.1.1) Programme standard, canonique",
+    "– 1.1.2) Résolution en dimension 2",
+    "– 1.1.3) L'algorithme du simplexe",
+    "– 1.1.4) Programme dual",
+    "– 1.1.5) Interprétation marginale",
+    "2) Approche opérationnelle",
+    "– 2.1) Modélisation",
+    "– 2.2) Résolution avec Excel (SOLVEUR) et interprétation",
+    "3) PRÉVISION À COURT TERME : MÉTHODES DE LISSAGE EXPONENTIEL",
+    "– 3.1) Modèles à un paramètre : lissage simple et double",
+    "– 3.2) Modèles à deux paramètres : modèle de HOLT",
+    "– 3.3) Modèles à trois paramètres : modèle de WINTER",
+    "– 3.4) Applications : Excel, SPSS, XLSTAT",
+    "Mise en œuvre : Les travaux dirigés permettront aux étudiants de : comprendre les différents types de problèmes pouvant être analysés par la programmation linéaire, formuler des problèmes de programmation linéaire et les résoudre à l'aide de techniques de géométrie et d'algèbre linéaire, et utiliser des logiciels mathématiques pour résoudre des problèmes de programmation linéaire."
+   ],
+   "methods": [],
+   "keywords": "Algorithme, Simplexe, Programme dual, Solveur",
+   "references": [
+    "V. Chvatal - Linear Programming, W.H. Freeman, New York, 1983. J. F. Phelizon, Méthodes et modèles de la recherche opérationnelle, Economica, 1998. C. Gueret, C. Prins and M. Sevaux - Programmation linéaire : 65 problèmes d’optimisation modélisés et résolus avec Visual Xpress, Eyrolles, 2000. D. Dewolf, cours de Recherche opérationnelle, université du littoral Dunkerque, 2006. R. J. Vanderbei - Linear Programming, Foundations and Extensions, Springer-Verlag, 2008. F. Bastin, Modèles de Recherche Opérationnelle, Département d’Informatique et de Recherche Opérationnelle, Université de Montréal, 2010. C. Prins and M. Sevaux - Programmation linéaire avec Excel : 55 problèmes d’optimisation modélisés pas à pas et résolus avec Excel, Eyrolles, 2011."
+   ]
+  },
+  "COP3025": {
+   "objectives": [
+    "Fournir les fondements de la communication en entreprise, qu'elle soit interpersonnelle ou externe. Le cours abordera la communication de personne à personne, en face à face : utiliser la communication verbale et non verbale au bon moment, utiliser son corps pour communiquer, comprendre les codes et les gestes universels. Respecter les territoires et les zones de chacun."
+   ],
+   "prerequisites": [],
+   "content": [
+    "Communication interpersonnelle",
+    "1. Généralités",
+    "– 1.1 Qu'est-ce que communiquer ?",
+    "– 1.2 L'effet miroir",
+    "– 1.3 L'effet d'écho",
+    "– 1.4 Quels types de communication ?",
+    "– 1.5 Nos capteurs d'interaction",
+    "– 1.6 Nos capteurs relationnels D.I.R.C.O.M",
+    "– 1.7 Bien communiquer, c'est d'abord écouter",
+    "– 1.8 La transmission du message",
+    "– 1.9 Le fond et la forme",
+    "– 1.10 Communiquer, c'est partager",
+    "2. La communication non verbale",
+    "– 2.1 Qu'est-ce que la communication non verbale ?",
+    "– 2.2 Comment les autres vous voient-ils ?",
+    "– 2.3 Un langage silencieux qui parle fort",
+    "– 2.4 Méthodes et moyens de décodage",
+    "3. Les territoires",
+    "– 3.1 Nous organisons notre territoire",
+    "– 3.2 Trois types de territoires",
+    "– 3.3 Décodage territorial, relationnel et culturel",
+    "– 3.4 Les zones d'interaction",
+    "– 3.5 Cinq questions à se poser",
+    "4. Postures, gestes et visages",
+    "– 4.1 Les postures",
+    "– 4.2 Les grimaces corporelles",
+    "– 4.3 Le jeu des paumes",
+    "Communication externe",
+    "1. Introduction",
+    "– 1.1 Définitions",
+    "– 1.2 Place de la communication dans le marketing mix",
+    "2. La stratégie de communication",
+    "– 2.1 Les fondamentaux",
+    "– 2.2 Les différentes stratégies",
+    "3. La boîte à outils de la communication",
+    "– 3.1 Les outils médias",
+    "– 3.2 Les outils hors médias",
+    "– 3.3 Internet/TIC, outils de communication intégrée",
+    "Nature des travaux :",
+    "Exposés, jeux de rôles",
+    "Questions de cours, mini-cas"
+   ],
+   "methods": [],
+   "keywords": "Communication verbale, Communication non verbale, stratégie de communication",
+   "references": [
+    "Lendrevie and Brochand “Publicitor” (Dunod) Marie-Hélène Westphalen “Communicator” (Dunod) KOTLER, P., KELLER, K., DUBOIS, B. and MANCEAU, D. (2009), Marketing Management, 13th ed., Paris, Pearson Education."
+   ]
+  },
+  "STP2025": {
+   "objectives": [],
+   "prerequisites": [],
+   "content": [
+    "Le stage constitue une part importante de la formation de l'étudiant. Ce premier contact, d'une durée de 8 semaines (minimum), avec la réalité du métier doit permettre à l'étudiant de synthétiser les connaissances acquises à l'I.S.J., de prendre conscience de l'environnement socioprofessionnel et de préciser ses aptitudes personnelles. Le sujet du stage doit être identifié par l'entreprise et validé par l'institut après concertation.",
+    "Pendant le stage, l'institut assure le suivi du stage, ce qui nécessite des échanges d'informations entre l'entreprise et l'Institut Saint Jean. Ce suivi doit, dans la mesure du possible, se faire par des visites des enseignants sur le lieu du stage.",
+    "À l'issue du stage, l'étudiant doit soutenir un mémoire ou un rapport de stage devant un jury comprenant, par exemple, le maître de stage en entreprise, l'enseignant-tuteur de l'étudiant et un autre enseignant permanent de l'institut. Ce rapport et cette soutenance revêtent un caractère officiel et donnent chacun lieu à une évaluation qualitative et quantitative."
+   ],
+   "methods": [],
+   "keywords": "",
+   "references": []
+  },
+  "INP3246": {
+   "objectives": [
+    "À la fin du cours, l'étudiant doit être capable de :",
+    "Installer un serveur web J2EE",
+    "Déployer une application J2EE",
+    "Décrire la structure d'une application J2EE",
+    "Utiliser MAVEN et Gradle pour automatiser la construction (build) d'une application.",
+    "Concevoir et développer une application web J2EE en utilisant :",
+    "– o des entités à l'aide d'ORM construits avec JPA",
+    "– o des session beans et des beans MDB",
+    "– o des transactions",
+    "– o la sécurité",
+    "Utiliser l'environnement Eclipse pour développer son application J2EE",
+    "Construire des tests unitaires JUnit",
+    "Créer et exécuter des tests avec JMeter",
+    "Utiliser Spring MVC pour concevoir et développer la couche de présentation",
+    "Utiliser GIT pour partager ses sources"
+   ],
+   "prerequisites": [],
+   "content": [
+    "PRINCIPES DE BASE DES SERVEURS WEB J2EE",
+    "– Fonctionnement des serveurs J2EE : architecture ; déploiement d'applications",
+    "– Installation d'un serveur J2EE",
+    "IDE POUR J2EE",
+    "– Eclipse WTP",
+    "– Associer un serveur J2EE à WTP",
+    "– Créer des projets J2EE avec WTP",
+    "ECLIPSE AVANCÉ",
+    "– Projets, perspectives, vues, ...",
+    "– Trucs et astuces pour aller plus vite",
+    "– Comment ajouter des plugins",
+    "AUTOMATISATION DE LA CONSTRUCTION : MAVEN, GRADLE",
+    "– pour le développement",
+    "– utilisation de Gradle",
+    "– utilisation de Maven",
+    "QU'EST-CE QUE JEE",
+    "– Notion de composants",
+    "– API standard",
+    "– Principe",
+    "SESSION BEAN",
+    "– À quoi il sert",
+    "– Principe",
+    "– Implémentation",
+    "ORM-PERSISTANCE",
+    "– JPA, Hibernate",
+    "PERSISTANCE",
+    "– Utiliser JPA dans un conteneur JEE",
+    "SPRING",
+    "– Spring MVC",
+    "– une couche de présentation",
+    "SÉCURITÉ",
+    "MESSAGE-DRIVEN BEANS (MDB)",
+    "TRANSACTIONS",
+    "TESTS DE CHARGE",
+    "JMX"
+   ],
+   "methods": [],
+   "keywords": "J2EE, serveur web, Eclipse, MVC, Sécurité",
+   "references": [
+    "JavaServer Pages. Hans Bergsten; ed O'Reilly. ISBN 1-56592-746-X Technologie Apache/Tomcat at http://jakarta.apache.org Apprenez à programmer en Java - Cyrille Herby - Collection OpenClassrooms-Eyrolles - 788 pages, published 06/12/2018 (3rd edition) Programmer en Java Couvre Java 9 - Claude Delannoy - Collection Noire-Eyrolles - 984 pages, published 23/11/2017 (10th edition)"
+   ]
+  },
+  "INP3235": {
+   "objectives": [
+    "Estimer le temps nécessaire à la réalisation de chaque tâche.",
+    "Les étudiants seront particulièrement sensibilisés aux enjeux de la planification, de la budgétisation et du chiffrage, ainsi qu'à la restriction du périmètre."
+   ],
+   "prerequisites": [],
+   "content": [
+    "Partie 1 : Organisation et pilotage",
+    "1. Organisation du projet",
+    "– Périmètre du projet",
+    "– Équipe projet",
+    "– Tâches, jalons, livrables",
+    "– Planification du projet",
+    "– Gantt, PERT, antécédents",
+    "– Budgétisation",
+    "– Logiciels de gestion de projet",
+    "2. Pilotage du projet",
+    "– Suivi des ressources",
+    "– Indicateurs de pilotage",
+    "– Démarche qualité",
+    "3. Communication du projet",
+    "– Plan de communication",
+    "– Technologies et médias",
+    "– Informations pertinentes du projet",
+    "Partie 2 : Techniques de planification de projet",
+    "1- Formalisme des réseaux",
+    "– 1-1- Les 4 types de liens",
+    "– 1-2- Avances et retards",
+    "– 1-3- Exemple de réseau",
+    "2- Techniques de planification basées sur les durées",
+    "– 2-1- PERT-temps",
+    "– 2-1-1- Exemples (études de cas)",
+    "– 2-1-2- Contraintes de dates",
+    "– 2-2- PERT-charge",
+    "– 2-2-1- Graphe des ressources",
+    "– 2-2-2- Lissage",
+    "– 2-2-2-1- Lissage par les durées",
+    "– 2-2-2-2- Lissage par les charges",
+    "3- Coût prévisionnel",
+    "4- Applications :",
+    "– > définir le travail à réaliser,",
+    "– > fixer des objectifs,",
+    "– > coordonner les actions,",
+    "– > maîtriser les moyens,",
+    "– > réduire les risques,",
+    "– > suivre les actions en cours,",
+    "– > rendre compte de l'avancement du projet."
+   ],
+   "methods": [],
+   "keywords": "Planification, Budgétisation, Chiffrage, Restriction du périmètre, Outils, Méthodes, Ordonnancement",
+   "references": [
+    "CNRS, DSI (http://www.dsi.cnrs.fr/conduite-projet/Default.htm) Association Francophone de la gestion de projet (http://www.afitep.fr/Default.htm) Project Management Institute (PMI) (http://www.pmi.org/) Software Engineering Institute (SEI) (http://www.sei.cmu.edu/) IEEE Software Engineering Group (http://standards.ieee.org/software/) Guide to the Software Engineering Body of Knowledge (http://www.swebok.org/) Cost estimation tools: http://www.retisoft.com/SCEPFeatures.html ; http://www.construx.com/estimate Choosing a project management tool: http://www.4pm.com/articles/selpmsw.html ; http://www.infogoal.com/pmc/pmcswr.htm Project management tools: http://www.startwright.com/project1.htm ; http://www.kidasa.com ; http://www.criticaltools.com/pertmain.htm ; http://www.guysoftware.com/planbee.htm ; http://www.minutemansystems.com ; http://www.microsoft.com/office/project/prodinfo/default.mspx ; http://www.eclipse-plugins.info/eclipse/plugins.jsp?category=Project+management"
+   ]
+  },
+  "INP3266": {
+   "objectives": [
+    "Ce cours explorera les concepts, principes et méthodes de pointe permettant d'intégrer avec succès les progiciels de gestion intégrés (ERP) dans les architectures d'entreprise existantes. Il aidera les responsables fonctionnels et les responsables informatiques à comprendre les rôles respectifs des utilisateurs, des architectes d'entreprise, des développeurs et des gestionnaires dans la sélection, la préparation, la mise en œuvre et la gestion d'applications d'entreprise vastes et complexes. Ce programme est construit autour d'un outil ERP ; il constitue plutôt un préalable à une implication plus approfondie dans la gestion, la mise en œuvre et, au besoin, l'administration de l'ERP."
+   ],
+   "prerequisites": [],
+   "content": [
+    "1. Fondements conceptuels des SI et des ERP",
+    "– Concepts de SI et problématique des ERP",
+    "– Fonctions des ERP",
+    "– etc…",
+    "2. Architecture des ERP",
+    "– Client-serveur",
+    "– Le système de gestion de base de données (SGBD)",
+    "– Documentation",
+    "3. Présentation de quelques ERP : étude comparative des fonctionnalités et des architectures",
+    "– OpenERP",
+    "– SAP/ERP",
+    "– Microsoft Dynamics",
+    "4. Étude détaillée d'un exemple d'ERP : OpenERP",
+    "– Installation",
+    "– Configuration",
+    "– Développement d'un module complémentaire",
+    "L'étude porte sur une composante spécifique telle que la gestion de projet, les ventes, les points de vente, les achats, les ressources humaines ou la comptabilité",
+    "5. Projets pratiques réalisés par les étudiants"
+   ],
+   "methods": [],
+   "keywords": "Système d'information d'entreprise, Planification, redondance, OpenERP SAP/ERP ou Microsoft Dynamics",
+   "references": [
+    "Ptak, C., and Schragenheim, E., ERP Tools, Techniques, and Applications for Integrating the Supply Chain, (New York: The St. Lucie Press), 2003. Simha R., Magal and Jeffrey Word, Business Processes Integration with SAP ERP, (USA: Epistemy Press), 2013. https://www.cms.gov/dashboard/downloads/partAdash.asp?agree=yes&next=Accept http://www.accessdata.fda.gov/drugsatfda_docs/nda/98/020785s000_Thalidomide_MedR.pdf"
+   ]
+  },
+  "INP3276": {
+   "objectives": [
+    "Mettre en pratique, de manière autonome ou semi-autonome, les connaissances acquises durant la formation",
+    "Apprendre à travailler en équipe",
+    "Apprendre à utiliser les méthodes de conception, de gestion de projet et de création d'entreprise (définition des objectifs, respect des engagements en termes de fonctionnalités et de délais)",
+    "Savoir présenter son travail sous la forme d'un rapport écrit et d'une présentation orale"
+   ],
+   "prerequisites": [],
+   "content": [
+    "Réalisation, durant la formation, d'un ou plusieurs projets, si possible en partenariat avec une entreprise ou une institution, sur un thème lié à la spécialisation. Les projets tutorés doivent développer chez l'étudiant la capacité à travailler en groupe, à prendre des initiatives et à assumer des responsabilités."
+   ],
+   "methods": [],
+   "keywords": "Responsabilisation, travail en équipe, respect des délais",
+   "references": [
+    "La Gestion de projet pour les Nuls ; Sandrine SAGE, Stanley E PORTNY ; 1st Edition La Boîte à outils du Chef de projet - 2nd ed.: 74 outils et méthodes - By Jérôme Maes, François Debois"
+   ]
+  },
+  "HUP3055": {
+   "objectives": [
+    "La formation scientifique implique l'apprentissage d'un certain nombre de connaissances et de compétences relatives aux disciplines concernées. Au-delà de l'acquisition de ces connaissances, il est souhaitable que le scientifique, au cours de sa formation, reçoive les moyens de développer une analyse critique de la nature de ce qu'il apprend. Il ne s'agit pas ici de statuer sur la vérité ou l'intérêt du contenu des cours dispensés, mais de comprendre ce qu'est la science et de voir en quoi cette forme de connaissance du monde qui nous entoure est particulière."
+   ],
+   "prerequisites": [],
+   "content": [
+    "L'avancée technologique et l'idée de progrès",
+    "Progrès technique et progrès moral",
+    "Les étapes de la constitution des sciences exactes et des sciences humaines",
+    "Science et philosophie : une origine commune",
+    "Le « tournant » de la science moderne",
+    "Science et religion",
+    "La science et le problème des valeurs",
+    "Les sciences humaines et le projet de scientificité",
+    "La puissance et les limites de la science"
+   ],
+   "methods": [],
+   "keywords": "",
+   "references": [
+    "Laude Thierry, Leçons de culture générale - Sagesse, Science, Savoir ; Collection : Optimum J.P. Vernant, Les origines de la pensée grecque, Paris, PUF, 1969, p. 133."
+   ]
+  },
+  "STP3036": {
+   "objectives": [
+    "Ce module vise à amener l'étudiant à réaliser un projet concret et, éventuellement, à être confronté au monde professionnel. L'étudiant doit donc rédiger un cahier des charges et un devis, mener son projet de bout en bout et le soutenir devant un jury.",
+    "- Acquérir une troisième expérience dans le monde professionnel",
+    "- Mettre en pratique les connaissances acquises"
+   ],
+   "prerequisites": [],
+   "content": [
+    "Le stage pratique en entreprise constitue une part importante de la formation de l'étudiant. Ce contact avec la réalité du métier doit permettre à l'étudiant de synthétiser les connaissances acquises à l'ISJ, de prendre conscience de l'environnement socioprofessionnel et de préciser ses aptitudes personnelles.",
+    "L'étudiant doit :",
+    "être capable de s'intégrer dans un nouveau contexte professionnel",
+    "être capable de mobiliser les connaissances et le savoir-faire acquis en formation pour apporter une valeur ajoutée à l'organisation d'accueil",
+    "être capable de mener, de manière autonome et avec le niveau de responsabilité requis, des activités relevant de son domaine de compétence",
+    "être capable de valoriser les activités réalisées, les résultats obtenus et les nouvelles compétences acquises, tant à l'écrit qu'à l'oral"
+   ],
+   "methods": [],
+   "keywords": "",
+   "references": []
+  },
+  "HUP3066": {
+   "objectives": [],
+   "prerequisites": [],
+   "content": [],
+   "methods": [],
+   "keywords": "",
+   "references": []
+  },
+  "ECP3045": {
+   "objectives": [
+    "Ce cours vise à donner à l'étudiant tous les fondements de l'entrepreneuriat et de la création d'entreprise."
+   ],
+   "prerequisites": [],
+   "content": [
+    "Fondamentaux de la finance",
+    "Introduction à la finance : qu'est-ce qu'un bilan ?",
+    "Comprendre les cycles de l'entreprise grâce au bilan économique",
+    "Qu'est-ce qu'un compte de résultat par nature ?",
+    "Qu'est-ce qu'un compte de résultat par fonction ou par destination ?",
+    "À quoi servent les soldes intermédiaires de gestion ?",
+    "Comprendre les principes de la consolidation",
+    "Les principes généraux de la fiscalité des entreprises",
+    "Les bases de l'analyse financière",
+    "Comment analyse-t-on un compte de résultat par nature ?",
+    "Comment analyse-t-on un compte de résultat par fonction ?",
+    "Qu'est-ce que l'effet de ciseaux ?",
+    "Comment calcule-t-on le seuil de rentabilité d'une entreprise ? Qu'est-ce que l'effet de seuil de rentabilité ?",
+    "Qu'est-ce que le besoin en fonds de roulement ? Analyse financière du besoin en fonds de roulement",
+    "Qu'est-ce que le tableau de flux de trésorerie ?",
+    "Comment analyse-t-on un tableau de flux de trésorerie ?",
+    "Comprendre les instruments financiers",
+    "Qu'est-ce qu'une action ?",
+    "Comment évalue-t-on une action ?",
+    "Qu'est-ce qu'une obligation ?",
+    "Les principes d'évaluation des obligations",
+    "Qu'est-ce qu'une option ?",
+    "Les déterminants de la valeur d'une option"
+   ],
+   "methods": [],
+   "keywords": "Finance, Bilan, fiscalité des entreprises, Tableau de flux de trésorerie",
+   "references": [
+    "Business Model Canvas, A. Osterwalder & Y. Pigneur Value Proposition Design, A. Osterwalder & Y. Pigneur The art of the Start, Guy Kawasaki Lean Startup, Eric Ries Designing Organizations, Jay Galbraith."
+   ]
+  },
+  "ECP3055": {
+   "objectives": [
+    "Améliorer les bases d'une bonne compréhension du marché informatique du point de vue de l'offre et de la demande ;",
+    "Améliorer l'aptitude du futur cadre à la communication informatique."
+   ],
+   "prerequisites": [],
+   "content": [
+    "Fonction technico-commerciale en informatique",
+    "Animation qualité ;",
+    "Promotion et publicité informatiques",
+    "Négociation",
+    "– vente",
+    "Démarche commerciale",
+    "Négociation",
+    "– achat"
+   ],
+   "methods": [],
+   "keywords": "Finance, Bilan, Tableau de flux de trésorerie",
+   "references": [
+    "La boîte à outils du Marketing digital - Livre et ebook Marketing ; Collection : BàO La Boîte à Outils, Dunod ; October 2017 Le Grand Livre du Marketing digital (French) paperback – 24 January 2018 by Rémy Marrone (Author), Claire Gallic (Author)"
+   ]
+  }
+ }
+}

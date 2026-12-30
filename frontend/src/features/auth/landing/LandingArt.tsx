@@ -6,8 +6,9 @@ import React, { useEffect, useRef, useState } from "react";
 import { AccessibilityInfo, Animated, Easing, Image, StyleSheet, Text, View, type StyleProp, type ViewStyle } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
-import Svg, { Circle, Defs, Path, Stop, LinearGradient as SvgGradient } from "react-native-svg";
+import Svg, { Path } from "react-native-svg";
 import { glass, type IconName } from "../../../ui/auth/AuthKit";
+import { tr, useLang } from "../../../core/i18n/i18n";
 
 export function useReducedMotion() {
   const [reduced, setReduced] = useState(false);
@@ -78,6 +79,7 @@ function GlassPane({ style, tint, children }: { style: ViewStyle; tint: readonly
 }
 
 export function GlassStack({ size = 300 }: { size?: number }) {
+  useLang();
   const k = size / 300;
   const tilt = (z: number) => [{ perspective: 900 }, { rotateX: "18deg" }, { rotateZ: `${z}deg` }];
   return (
@@ -88,11 +90,11 @@ export function GlassStack({ size = 300 }: { size?: number }) {
       <Float distance={7} duration={3800} delay={150} style={[s.abs, { left: 70 * k, top: 70 * k }]}>
         <GlassPane style={{ width: 175 * k, height: 210 * k, transform: tilt(-24) }} tint={["rgba(90,140,255,0.85)", "rgba(40,90,240,0.75)", "rgba(110,150,255,0.6)"]}>
           <View style={[s.paneContent, { padding: 18 * k }]}>
-            <Text style={[s.paneLabel, { fontSize: 11 * k }]}>INP3286 · CA 2</Text>
-            <Text style={[s.paneValue, { fontSize: 34 * k }]}>16/20</Text>
+            <Text style={[s.paneLabel, { fontSize: 11 * k }]}>{tr("ACADEMIC RECORD", "DOSSIER ACADÉMIQUE")}</Text>
+            <Text style={[s.paneValue, { fontSize: 30 * k }]}>{tr("Results", "Résultats")}</Text>
             <View style={s.publishedPill}>
-              <Ionicons name="checkmark-circle" size={14 * k} color="white" />
-              <Text style={[s.publishedText, { fontSize: 11 * k }]}>Published</Text>
+              <Ionicons name="shield-checkmark" size={14 * k} color="white" />
+              <Text style={[s.publishedText, { fontSize: 11 * k }]}>{tr("Private access", "Accès privé")}</Text>
             </View>
           </View>
         </GlassPane>
@@ -139,56 +141,9 @@ export function Annotation({ text, style }: { text: string; style?: ViewStyle })
   );
 }
 
-export function ProgressRing({ value, size = 58 }: { value: number; size?: number }) {
-  const r = (size - 8) / 2;
-  const c = 2 * Math.PI * r;
-  return (
-    <View style={{ width: size, height: size, alignItems: "center", justifyContent: "center" }}>
-      <Svg width={size} height={size} style={StyleSheet.absoluteFill}>
-        <Defs>
-          <SvgGradient id="ring" x1="0" y1="0" x2="1" y2="1">
-            <Stop offset="0" stopColor="#5B9BFF" />
-            <Stop offset="1" stopColor="#1F55F0" />
-          </SvgGradient>
-        </Defs>
-        <Circle cx={size / 2} cy={size / 2} r={r} stroke="rgba(30,91,255,0.12)" strokeWidth={6} fill="none" />
-        <Circle
-          cx={size / 2}
-          cy={size / 2}
-          r={r}
-          stroke="url(#ring)"
-          strokeWidth={6}
-          fill="none"
-          strokeLinecap="round"
-          strokeDasharray={`${c * value} ${c}`}
-          transform={`rotate(-90 ${size / 2} ${size / 2})`}
-        />
-      </Svg>
-      <Text style={{ fontSize: 13, fontWeight: "800", color: glass.ink }}>{Math.round(value * 100)}%</Text>
-    </View>
-  );
-}
-
-export function Sparkline({ width = 120, height = 40 }: { width?: number; height?: number }) {
-  const points = [0.55, 0.42, 0.6, 0.48, 0.7, 0.58, 0.82, 0.74, 0.9];
-  const step = width / (points.length - 1);
-  const d = points.map((p, i) => `${i ? "L" : "M"}${(i * step).toFixed(1)} ${(height - p * height).toFixed(1)}`).join(" ");
-  return (
-    <Svg width={width} height={height}>
-      <Defs>
-        <SvgGradient id="fade" x1="0" y1="0" x2="0" y2="1">
-          <Stop offset="0" stopColor="#3B82FF" stopOpacity={0.28} />
-          <Stop offset="1" stopColor="#3B82FF" stopOpacity={0} />
-        </SvgGradient>
-      </Defs>
-      <Path d={`${d} L${width} ${height} L0 ${height} Z`} fill="url(#fade)" />
-      <Path d={d} stroke="#2563FF" strokeWidth={2} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-    </Svg>
-  );
-}
-
 // ── Phone mock-up showing the student home ──────────────────────────────────
 export function PhoneMock({ width = 230 }: { width?: number }) {
+  useLang();
   const row = (icon: IconName, title: string, text: string, tone: string) => (
     <View style={s.mockRow}>
       <View style={[s.mockRowIcon, { backgroundColor: tone }]}>
@@ -215,18 +170,20 @@ export function PhoneMock({ width = 230 }: { width?: number }) {
           <Ionicons name="notifications-outline" size={16} color={glass.ink} />
         </View>
         <View>
-          <Text style={s.mockHello}>Good morning,</Text>
-          <Text style={s.mockName}>Amina</Text>
+          <Text style={s.mockHello}>{tr("Welcome back", "Bon retour")}</Text>
+          <Text style={s.mockName}>{tr("Student dashboard", "Tableau de bord étudiant")}</Text>
         </View>
-        <Text style={s.mockSection}>Today</Text>
-        {row("document-text", "INP3286 · CA 2", "Published · 16 / 20", "#2563FF")}
-        {row("ribbon", "Attestation of rank", "Signed · ready to download", "#5B5BD6")}
+        <Text style={s.mockSection}>{tr("Your studies", "Vos études")}</Text>
+        {row("document-text", tr("Published results", "Résultats publiés"), tr("Browse by batch and level", "Consultez par promotion et par niveau"), "#2563FF")}
+        {row("ribbon", tr("Class position", "Rang"), tr("Available when published", "Disponible après publication"), "#5B5BD6")}
         <View style={s.mockCard}>
-          <View style={{ flex: 1, gap: 4 }}>
-            <Text style={s.mockSection}>Semester progress</Text>
-            <Sparkline width={width * 0.42} height={34} />
+          <View style={[s.mockRowIcon, { backgroundColor: "#1D7A46" }]}>
+            <Ionicons name="school-outline" size={16} color="white" />
           </View>
-          <ProgressRing value={0.78} size={52} />
+          <View style={{ flex: 1, gap: 4 }}>
+            <Text style={s.mockSection}>{tr("Academic profile", "Profil académique")}</Text>
+            <Text style={s.mockRowText}>{tr("Batch · level · programme", "Promotion · niveau · programme")}</Text>
+          </View>
         </View>
         <View style={{ flex: 1 }} />
         <View style={s.mockTabs}>

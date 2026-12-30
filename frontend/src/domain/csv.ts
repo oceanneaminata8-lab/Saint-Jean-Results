@@ -1,3 +1,5 @@
+import { tr } from "../core/i18n/lang.ts";
+
 export function parseStudentCsv(input: string) {
   const rows: string[][] = [];
   let row: string[] = [],
@@ -22,12 +24,12 @@ export function parseStudentCsv(input: string) {
       cell = "";
     } else cell += c;
   }
-  if (quoted) throw new Error("The CSV contains an unclosed quoted field.");
+  if (quoted) throw new Error(tr("The CSV contains an unclosed quoted field.", "Le fichier CSV contient un champ entre guillemets non fermé."));
   const headers = rows.shift()?.map((h) => h.trim().toLowerCase()) || [];
   if (new Set(headers).size !== headers.length)
-    throw new Error("The CSV contains duplicate column headers.");
+    throw new Error(tr("The CSV contains duplicate column headers.", "Le fichier CSV contient des en-têtes de colonnes en double."));
   if (!headers.includes("matricule") || !(headers.includes("name") || ["firstname", "lastname"].every((h) => headers.includes(h))))
-    throw new Error("The CSV needs a matricule column and either name or firstName and lastName columns.");
+    throw new Error(tr("The CSV needs a matricule column and either name or firstName and lastName columns.", "Le fichier CSV doit contenir une colonne matricule ainsi que soit une colonne name, soit des colonnes firstName et lastName."));
   // Headers are case-insensitive; the API expects camelCase name keys.
   const KEYS: Record<string, string> = { firstname: "firstName", lastname: "lastName" };
   return rows.map((values) => {
@@ -42,7 +44,7 @@ export function parseStudentCsv(input: string) {
         Number(data.level) < 1 ||
         Number(data.level) > 6
       )
-        throw new Error("Student levels must be integers between 1 and 6.");
+        throw new Error(tr("Student levels must be integers between 1 and 6.", "Les niveaux des étudiants doivent être des entiers compris entre 1 et 6."));
     }
     if (data.courseids) {
       data.courseIds = String(data.courseids)

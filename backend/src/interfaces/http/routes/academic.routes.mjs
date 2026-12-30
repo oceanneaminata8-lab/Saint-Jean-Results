@@ -1,6 +1,6 @@
 // Academic: /api/academic, /api/years, /api/semesters, /api/programs,
 // /api/batches, /api/courses (FR5, FR6). Changes: Administrator. No DELETE.
-import { Router } from "express";
+import express, { Router } from "express";
 import { handle } from "../middleware/errors.mjs";
 import { authenticate } from "../middleware/authenticate.mjs";
 import { authorize } from "../middleware/authorize.mjs";
@@ -8,6 +8,8 @@ import * as academic from "../../../application/academic/academic.service.mjs";
 import * as courses from "../../../application/academic/courses.service.mjs";
 import * as curriculum from "../../../application/academic/curriculum.service.mjs";
 import * as courseAdmin from "../../../application/academic/course-admin.service.mjs";
+import { documentLang, requestLang } from "../../../shared/i18n.mjs";
+import { programmeContent } from "../../../infrastructure/database/curriculum/lp-adde-2019.content.mjs";
 import { writeProgramme } from "../../../infrastructure/pdf/documents.mjs";
 
 export function academicRoutes(ctx) {
@@ -22,15 +24,34 @@ export function academicRoutes(ctx) {
   r.patch("/semesters/:id/current", ...admin, handle((req) => academic.setCurrentSemester(ctx, req.user, req.params.id)));
   r.get("/programs", auth, handle((req) => academic.list(ctx, "programs", req.user)));
   r.post("/programs", ...admin, handle((req) => academic.createProgram(ctx, req.user, req.body)));
+  r.patch("/programs/:id/language", ...admin, handle((req) => academic.setProgramLanguage(ctx, req.user, req.params.id, req.body)));
   // The official curriculum: semesters S1–S6 → teaching units → courses (coefficient, hours).
-  r.get("/programs/:id/curriculum", auth, handle((req) => curriculum.getCurriculum(ctx, req.user, req.params.id)));
+  // With the narrative part of the official document (presentation, course descriptions) in the client's language.
+  const withContent = (req, data) => ({ ...data, content: programmeContent(data.program.code, requestLang(req)) });
+  r.get("/programs/:id/curriculum", auth, handle(async (req) => withContent(req, await curriculum.getCurriculum(ctx, req.user, req.params.id))));
   r.get("/programs/:id/versions", auth, handle((req) => curriculum.listProgrammeVersions(ctx, req.user, req.params.id)));
   r.post("/programs/:id/versions", ...admin, handle((req) => curriculum.createProgrammeVersion(ctx, req.user, req.params.id, req.body)));
-  r.get("/programme-versions/:id", auth, handle((req) => curriculum.getProgrammeVersion(ctx, req.user, req.params.id)));
+  // Official PDF upload: the raw PDF is the body, the year and file name travel in the query string.
+  r.post(
+    "/programs/:id/versions/document",
+    ...admin,
+    express.raw({ type: "application/pdf", limit: curriculum.MAX_PROGRAMME_PDF }),
+    handle((req) =>
+      curriculum.createProgrammeVersion(ctx, req.user, req.params.id, { yearId: req.query.yearId, fileName: req.query.fileName }, Buffer.isBuffer(req.body) ? req.body : null),
+    ),
+  );
+  r.get("/programme-versions/:id", auth, handle(async (req) => withContent(req, await curriculum.getProgrammeVersion(ctx, req.user, req.params.id))));
   r.get("/programme-versions/:id/programme.pdf", auth, async (req, res, next) => {
     try {
       const version = await curriculum.getProgrammeVersion(ctx, req.user, req.params.id);
       res.type("application/pdf");
+      if (version.document) {
+        const file = await ctx.repos.programmeDocuments.findById(version.id);
+        if (file) {
+          res.set("Content-Disposition", `attachment; filename="${file.fileName.replace(/[^\w.() -]/g, "_")}"`);
+          return res.send(Buffer.from(file.data.buffer ?? file.data));
+        }
+      }
       const filename = `${version.program.code}-${version.academicYearLabel}-programme-r${version.revision}.pdf`.replace(/[^\w.-]/g, "_");
       res.set("Content-Disposition", `attachment; filename="${filename}"`);
       writeProgramme(res, {
@@ -38,6 +59,7 @@ export function academicRoutes(ctx) {
         semesters: version.semesters,
         academicYearLabel: version.academicYearLabel,
         revision: version.revision,
+        lang: documentLang(req),
       });
     } catch (error) {
       next(error);
@@ -50,7 +72,7 @@ export function academicRoutes(ctx) {
       const data = await curriculum.getCurriculum(ctx, req.user, req.params.id);
       res.type("application/pdf");
       res.set("Content-Disposition", `attachment; filename="${data.program.code}-programme.pdf"`);
-      writeProgramme(res, data);
+      writeProgramme(res, { ...data, lang: documentLang(req) });
     } catch (error) {
       next(error);
     }
@@ -72,6 +94,7 @@ export function academicRoutes(ctx) {
   r.patch("/courses/:id", ...courseAdmins, handle((req) => courses.updateCourse(ctx, req.user, req.params.id, req.body)));
   r.delete("/courses/:id", ...courseAdmins, handle((req) => courseAdmin.deleteCourse(ctx, req.user, req.params.id)));
   r.get("/courses/:id/assessments", auth, authorize("marks:read"), handle((req) => courses.listAssessments(ctx, req.user, req.params.id)));
-  r.patch("/courses/:id/assessments", ...courseAdmins, handle((req) => courses.setCourseWeights(ctx, req.user, req.params.id, req.body)));
+  r.post("/courses/:id/assessment-proposal", auth, authorize("marks:enter"), handle((req) => courses.proposeAssessmentPlan(ctx, req.user, req.params.id, req.body)));
+  r.patch("/courses/:id/assessment-proposal", ...courseAdmins, handle((req) => courses.reviewAssessmentPlan(ctx, req.user, req.params.id, req.body)));
   return r;
 }

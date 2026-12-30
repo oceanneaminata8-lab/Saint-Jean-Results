@@ -16,9 +16,14 @@ export const PASS_MARK = 10;
 const round = (n) => Number(n.toFixed(4));
 
 // Every assessment with a weight above zero must be PUBLISHED (FR11: official only).
+// A published resit mark always replaces the Normal Session mark, higher or lower; an absence at the resit leaves it.
 export function courseMark({ student, course, assessments, marks }) {
   const inputs = [];
   let sum = 0;
+  let session;
+  const resitSlot = assessments.find((a) => a.type === "RESIT");
+  const resit = resitSlot && marks.find((m) => m.studentId === student._id && m.assessmentId === resitSlot._id && m.status === "PUBLISHED");
+  if (resit) inputs.push({ id: resit._id, version: resit.version });
   for (const a of assessments.filter((x) => x.weight > 0)) {
     const mark = marks.find((m) => m.studentId === student._id && m.assessmentId === a._id);
     requireThat(
@@ -27,7 +32,9 @@ export function courseMark({ student, course, assessments, marks }) {
       `A required mark is not published: ${student.matricule}, ${course.code}, ${a.label}.`,
       "MISSING_MARK",
     );
-    sum += ((mark.score / course.maxScore) * 20 * a.weight) / 100;
+    const replaced = a.type === "NORMAL_SESSION" && !!resit && !resit.absent;
+    if (replaced) session = "RESIT";
+    sum += (((replaced ? resit.score : mark.score) / course.maxScore) * 20 * a.weight) / 100;
     inputs.push({ id: mark._id, version: mark.version });
   }
   return {
@@ -38,6 +45,7 @@ export function courseMark({ student, course, assessments, marks }) {
       coefficient: course.coefficient,
       teachingUnitId: course.teachingUnit?.id ?? null,
       score: round(sum),
+      ...(session ? { session } : {}),
     },
     inputs,
   };
@@ -60,6 +68,10 @@ export function teachingUnitResults(summaries, courses) {
     })
     .sort((a, b) => a.code.localeCompare(b.code));
 }
+
+// Courses to resit: below the pass mark, inside a teaching unit that is not validated.
+export const resitCourses = (final) =>
+  final.teachingUnits.filter((u) => !u.validated).flatMap((u) => u.courses.filter((c) => c.score < PASS_MARK).map((c) => c.courseId));
 
 // Weighted mean of {score, credits} items (TU averages weighted by credits).
 export function creditWeightedAverage(items) {

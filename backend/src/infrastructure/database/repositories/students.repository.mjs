@@ -11,10 +11,6 @@ export class StudentRepository extends Repository {
   findByEmail(email, options) {
     return this.findOne({ email }, options);
   }
-  // FR2 + FR3: the matricule/email pair of an ACTIVE official record.
-  findActiveIdentity(matricule, email, options) {
-    return this.findOne({ matricule, email, enrolmentStatus: "ACTIVE" }, options);
-  }
   findEnrolledIn(courseId, options) {
     return this.find(
       { courseIds: courseId, enrolmentStatus: "ACTIVE" },

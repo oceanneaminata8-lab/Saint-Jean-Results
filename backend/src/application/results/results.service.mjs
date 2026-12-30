@@ -14,7 +14,6 @@ import {
 } from "../../domain/results/finalMark.mjs";
 import { toApi } from "../../container.mjs";
 import { audit, notify } from "../shared.mjs";
-import { applyWeights } from "../academic/courses.service.mjs";
 import { publicFinal } from "../students/students.service.mjs";
 
 async function period(ctx, session, body) {
@@ -41,6 +40,7 @@ export async function listFinals(ctx, query = {}) {
 }
 
 export async function compute(ctx, actor, body) {
+  requireThat(body.weights === undefined, 422, "Assessment weights must be approved from a teacher proposal.", "WEIGHTS_REQUIRE_APPROVAL");
   return ctx.tx(async (session) => {
     const { semester, batchId } = await period(ctx, session, body);
     const { students, courses, assessments, marks, finalResults } = ctx.repos;
@@ -54,15 +54,24 @@ export async function compute(ctx, actor, body) {
     // studying this semester, and members who joined the cohort later, are left out).
     const population = enrolled.filter((s) => semesterCourses.some((c) => s.courseIds.includes(c._id)));
     requireThat(population.length > 0, 422, "No courses in this semester for these students.");
-    if (body.weights !== undefined) await applyWeights(ctx, session, actor, semesterCourses.map((c) => c._id), body.weights);
     const allAssessments = await assessments.findForCourses(semesterCourses.map((c) => c._id), { session });
-    for (const course of semesterCourses) assertCourseWeights(course, allAssessments.filter((a) => a.courseId === course._id));
+    const resits = await assessments.findResits(semesterCourses.map((c) => c._id), { session });
+    for (const course of semesterCourses) {
+      const courseAssessments = allAssessments.filter((assessment) => assessment.courseId === course._id);
+      requireThat(
+        courseAssessments.every((assessment) => assessment.method && assessment.procedure),
+        422,
+        `The assessment plan for ${course.code} must be approved before calculation.`,
+        "ASSESSMENT_PLAN_NOT_APPROVED",
+      );
+      assertCourseWeights(course, courseAssessments);
+    }
     const allMarks = await marks.find({ semesterId: semester._id, studentId: { $in: population.map((s) => s._id) } }, { session });
     for (const student of population) {
       const own = semesterCourses.filter((c) => student.courseIds.includes(c._id));
       requireThat(own.length > 0, 422, `No courses in this semester for ${student.matricule}.`);
       const parts = own.map((course) =>
-        courseMark({ student, course, assessments: allAssessments.filter((a) => a.courseId === course._id), marks: allMarks }),
+        courseMark({ student, course, assessments: [...allAssessments, ...resits].filter((a) => a.courseId === course._id), marks: allMarks }),
       );
       const _id = finalResultId(student._id, semester._id);
       const before = await finalResults.findById(_id, { session });
@@ -109,7 +118,7 @@ export async function transition(ctx, actor, body, to) {
       requireThat(inputsAreCurrent(row, current), 409, "Assessment marks changed. Recalculate the final results.");
       await ctx.repos.finalResults.updateById(row._id, { status: to }, { session });
       await audit(ctx, session, actor, `FINAL_${to}`, row._id, { status: row.status }, { status: to });
-      if (to === FINAL_STATUS.PUBLISHED) await notify(ctx, session, row.studentId, "Final results published", semester.name);
+      if (to === FINAL_STATUS.PUBLISHED) await notify(ctx, session, row.studentId, { en: "Final results published", fr: "Résultats finaux publiés" }, semester.name, "FINAL", { screen: "FinalResults" });
     }
     return { updated: rows.length };
   });
